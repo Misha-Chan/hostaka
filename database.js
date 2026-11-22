@@ -8,8 +8,32 @@ if (!global._tursoClient) {
 }
 const db = global._tursoClient;
 
-function rows(r)  { return r.rows.map(row => Object.fromEntries(Object.entries(row))); }
-function first(r) { const row = r.rows[0]; return row ? Object.fromEntries(Object.entries(row)) : null; }
+// libSQL يعيد كائن الصف، وإذا تكرر اسم عمود (مثل r.* + alias) فإنه يحتفظ
+// بأول قيمة فقط. لذلك أسماء الأعمدة "الحية" في الاستعلامات تُسمّى live_*
+// ثم تُدمج هنا في الحقول القديمة، حتى لا تطغى القيمة المخزّنة وقت النشر
+// (r.user_avatar / rc.avatar ...) على صورة/اسم المستخدم الحالي.
+function normalizeRow(row) {
+  const o = Object.fromEntries(Object.entries(row));
+  const live = {
+    live_user_avatar: 'user_avatar',
+    live_avatar: 'avatar',
+    live_display_name: 'display_name',
+    live_username: 'username',
+    live_actor_avatar: 'actor_avatar',
+    live_actor_name: 'actor_name',
+    live_from_avatar: 'from_avatar',
+    live_from_name: 'from_name',
+  };
+  for (const [alias, target] of Object.entries(live)) {
+    if (Object.prototype.hasOwnProperty.call(o, alias)) {
+      o[target] = o[alias] != null ? o[alias] : (o[target] || '');
+      delete o[alias];
+    }
+  }
+  return o;
+}
+function rows(r)  { return r.rows.map(normalizeRow); }
+function first(r) { const row = r.rows[0]; return row ? normalizeRow(row) : null; }
 
 async function initDB() {
   await db.executeMultiple(`
@@ -547,6 +571,32 @@ const NEWS_POST_SELECT = `
   JOIN users u ON u.id = np.author_id
 `;
 
+// صورة/اسم الناشر "الحالي" للمنشور. المنشورات القديمة كانت تحفظ نسخة وقت
+// النشر (r.user_avatar / r.publisher)، فنفضّل بيانات المستخدم/الصفحة الحية،
+// ونرجع للنسخة القديمة فقط لو ما فيه مستخدم/صفحة مرتبطة. الأسماء live_*
+// عمداً حتى لا تتعارض مع r.* (انظر normalizeRow).
+const LIVE_POST_AVATAR = `CASE
+  WHEN r.page_id IS NOT NULL AND p.id IS NOT NULL THEN COALESCE(p.avatar,'')
+  WHEN u.id IS NOT NULL THEN COALESCE(u.avatar,'')
+  ELSE COALESCE(r.user_avatar,'')
+END`;
+const LIVE_POST_NAME = `CASE
+  WHEN r.page_id IS NOT NULL AND p.id IS NOT NULL THEN COALESCE(p.name, r.publisher, '')
+  ELSE COALESCE(u.display_name, u.username, r.publisher, '')
+END`;
+const LIVE_POST_VERIFIED = `CASE
+  WHEN r.page_id IS NOT NULL AND p.id IS NOT NULL THEN COALESCE(p.verified, 0)
+  ELSE COALESCE(u.verified, 0)
+END`;
+const LIVE_COMMENT_AVATAR = `CASE
+  WHEN u.id IS NOT NULL THEN COALESCE(u.avatar,'')
+  ELSE COALESCE(rc.avatar,'')
+END`;
+const LIVE_COMMENT_NAME = `CASE
+  WHEN u.id IS NOT NULL THEN COALESCE(u.display_name,'')
+  ELSE COALESCE(rc.display_name,'')
+END`;
+
 const q = {
   // ── Users ──
   getUserByEmail:   (email)    => db.execute({ sql:'SELECT * FROM users WHERE email=?', args:[email] }).then(first),
@@ -713,10 +763,10 @@ const q = {
     if (limit) { tail += ' LIMIT ? OFFSET ?'; args.push(limit, offset || 0); }
     return db.execute({ sql: `
     SELECT r.*,
-           COALESCE(u.avatar, r.user_avatar, '') as user_avatar,
-           COALESCE(u.display_name, u.username, r.publisher, '') as publisher_name,
+           ${LIVE_POST_AVATAR} as live_user_avatar,
+           ${LIVE_POST_NAME} as publisher_name,
            COALESCE(u.username, '') as publisher_username,
-           COALESCE(u.verified, 0) as publisher_verified,
+           ${LIVE_POST_VERIFIED} as publisher_verified,
            p.username as page_username,
            CASE WHEN f.follower_id IS NOT NULL THEN 1 ELSE 0 END as is_followed_author,
            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END as is_saved
@@ -745,19 +795,22 @@ const q = {
   // يعلّق/يرجّع أي منشور من لوحة console
   listRecordsForAdmin: () => db.execute({ sql: `
     SELECT r.*,
-           COALESCE(u.avatar, r.user_avatar, '') as user_avatar,
-           COALESCE(u.display_name, u.username, r.publisher, '') as publisher_name,
-           COALESCE(u.username, '') as publisher_username
+           ${LIVE_POST_AVATAR} as live_user_avatar,
+           ${LIVE_POST_NAME} as publisher_name,
+           COALESCE(u.username, '') as publisher_username,
+           p.username as page_username,
+           ${LIVE_POST_VERIFIED} as publisher_verified
     FROM records r
     LEFT JOIN users u ON (u.id = r.user_id) OR (r.user_id IS NULL AND TRIM(LOWER(u.username)) = TRIM(LOWER(r.publisher)))
+    LEFT JOIN pages p ON p.id = r.page_id
     ORDER BY r.created_at DESC
   `, args: [] }).then(rows),
   getRecordById: (id) => db.execute({ sql: `
     SELECT r.*,
-           COALESCE(u.avatar, r.user_avatar, '') as user_avatar,
-           COALESCE(u.display_name, u.username, r.publisher, '') as publisher_name,
+           ${LIVE_POST_AVATAR} as live_user_avatar,
+           ${LIVE_POST_NAME} as publisher_name,
            COALESCE(u.username, '') as publisher_username,
-           COALESCE(u.verified, 0) as publisher_verified,
+           ${LIVE_POST_VERIFIED} as publisher_verified,
            p.username as page_username
     FROM records r
     LEFT JOIN users u ON (u.id = r.user_id) OR (r.user_id IS NULL AND TRIM(LOWER(u.username)) = TRIM(LOWER(r.publisher)))
@@ -825,16 +878,18 @@ const q = {
   getSavedPosts: (userId, collectionId) => {
     let sql = `
     SELECT r.*,
-           COALESCE(u.avatar, r.user_avatar, '') as user_avatar,
-           COALESCE(u.display_name, u.username, r.publisher, '') as publisher_name,
+           ${LIVE_POST_AVATAR} as live_user_avatar,
+           ${LIVE_POST_NAME} as publisher_name,
            COALESCE(u.username, '') as publisher_username,
-           COALESCE(u.verified, 0) as publisher_verified,
+           ${LIVE_POST_VERIFIED} as publisher_verified,
+           p.username as page_username,
            1 as is_saved,
            sp.collection_id as collection_id,
            sp.created_at as saved_at
     FROM saved_posts sp
     JOIN records r ON r.id = sp.record_id
     LEFT JOIN users u ON (u.id = r.user_id) OR (r.user_id IS NULL AND TRIM(LOWER(u.username)) = TRIM(LOWER(r.publisher)))
+    LEFT JOIN pages p ON p.id = r.page_id
     WHERE sp.user_id = ?
       AND COALESCE(r.suspended,0)=0
       AND (
@@ -872,14 +927,16 @@ const q = {
   // ── Reels (فيديوهات عمودية) ──
   listReels: (viewerId) => db.execute({ sql: `
     SELECT r.*,
-           COALESCE(u.avatar, r.user_avatar, '') as user_avatar,
-           COALESCE(u.display_name, u.username, r.publisher, '') as publisher_name,
+           ${LIVE_POST_AVATAR} as live_user_avatar,
+           ${LIVE_POST_NAME} as publisher_name,
            COALESCE(u.username, '') as publisher_username,
-           COALESCE(u.verified, 0) as publisher_verified,
+           ${LIVE_POST_VERIFIED} as publisher_verified,
+           p.username as page_username,
            CASE WHEN f.follower_id IS NOT NULL THEN 1 ELSE 0 END as is_followed_author,
            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END as is_saved
     FROM records r
     LEFT JOIN users u ON (u.id = r.user_id) OR (r.user_id IS NULL AND TRIM(LOWER(u.username)) = TRIM(LOWER(r.publisher)))
+    LEFT JOIN pages p ON p.id = r.page_id
     LEFT JOIN follows f ON f.follower_id = ? AND f.followed_id = r.user_id
     LEFT JOIN saved_posts sp ON sp.record_id = r.id AND sp.user_id = ?
     WHERE r.video IS NOT NULL AND r.video != '' AND r.is_reel = 1
@@ -892,14 +949,16 @@ const q = {
   // ── Hostaka Video (فيديوهات أفقية/عادية بطريقة يوتيوب) ──
   listVideos: (viewerId) => db.execute({ sql: `
     SELECT r.*,
-           COALESCE(u.avatar, r.user_avatar, '') as user_avatar,
-           COALESCE(u.display_name, u.username, r.publisher, '') as publisher_name,
+           ${LIVE_POST_AVATAR} as live_user_avatar,
+           ${LIVE_POST_NAME} as publisher_name,
            COALESCE(u.username, '') as publisher_username,
-           COALESCE(u.verified, 0) as publisher_verified,
+           ${LIVE_POST_VERIFIED} as publisher_verified,
+           p.username as page_username,
            CASE WHEN f.follower_id IS NOT NULL THEN 1 ELSE 0 END as is_followed_author,
            CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END as is_saved
     FROM records r
     LEFT JOIN users u ON (u.id = r.user_id) OR (r.user_id IS NULL AND TRIM(LOWER(u.username)) = TRIM(LOWER(r.publisher)))
+    LEFT JOIN pages p ON p.id = r.page_id
     LEFT JOIN follows f ON f.follower_id = ? AND f.followed_id = r.user_id
     LEFT JOIN saved_posts sp ON sp.record_id = r.id AND sp.user_id = ?
     WHERE r.video IS NOT NULL AND r.video != '' AND COALESCE(r.is_reel,0) = 0
@@ -943,8 +1002,8 @@ const q = {
   getReactionsForRecords: (ids) => ids.length ? db.execute({ sql:`SELECT record_id,emoji,COUNT(*) as count FROM record_reactions WHERE record_id IN (${ids.map(()=>'?').join(',')}) GROUP BY record_id,emoji`, args: ids }).then(rows) : Promise.resolve([]),
   getUserReactionsForRecords: (uid, ids) => ids.length ? db.execute({ sql:`SELECT record_id,emoji FROM record_reactions WHERE user_id=? AND record_id IN (${ids.map(()=>'?').join(',')})`, args: [uid, ...ids] }).then(rows) : Promise.resolve([]),
   getCommentsForRecords: (ids) => ids.length ? db.execute({ sql:`
-    SELECT rc.*, COALESCE(u.avatar,rc.avatar,'') as avatar, COALESCE(u.display_name,rc.display_name,'') as display_name,
-           COALESCE(u.username, rc.username, '') as username
+    SELECT rc.*, ${LIVE_COMMENT_AVATAR} as live_avatar, ${LIVE_COMMENT_NAME} as live_display_name,
+           COALESCE(u.username, rc.username, '') as live_username
     FROM record_comments rc LEFT JOIN users u ON u.id=rc.user_id
     WHERE rc.record_id IN (${ids.map(()=>'?').join(',')})
     ORDER BY rc.record_id ASC, rc.created_at ASC
@@ -956,14 +1015,14 @@ const q = {
 
   // ── Comments ──
   getAllComments: () => db.execute(`
-    SELECT rc.*, COALESCE(u.avatar,rc.avatar,'') as avatar, COALESCE(u.display_name,rc.display_name,'') as display_name,
-           COALESCE(u.username, rc.username, '') as username
+    SELECT rc.*, ${LIVE_COMMENT_AVATAR} as live_avatar, ${LIVE_COMMENT_NAME} as live_display_name,
+           COALESCE(u.username, rc.username, '') as live_username
     FROM record_comments rc LEFT JOIN users u ON u.id=rc.user_id
     ORDER BY rc.record_id ASC, rc.created_at ASC
   `).then(rows),
   getComments: (rid) => db.execute({ sql: `
-    SELECT rc.*, COALESCE(u.avatar,rc.avatar,'') as avatar, COALESCE(u.display_name,rc.display_name,'') as display_name,
-           COALESCE(u.username, rc.username, '') as username
+    SELECT rc.*, ${LIVE_COMMENT_AVATAR} as live_avatar, ${LIVE_COMMENT_NAME} as live_display_name,
+           COALESCE(u.username, rc.username, '') as live_username
     FROM record_comments rc LEFT JOIN users u ON u.id=rc.user_id
     WHERE rc.record_id=? ORDER BY rc.created_at ASC
   `, args:[rid] }).then(rows),
@@ -1029,7 +1088,14 @@ const q = {
   markGroupRead:     (gid,uid,msgId) => db.execute({ sql:'UPDATE group_members SET last_read_message_id=? WHERE group_id=? AND user_id=? AND last_read_message_id<?', args:[msgId,gid,uid,msgId] }),
 
   // ── Group Messages ──
-  getGroupMessages:       (gid) => db.execute({ sql:'SELECT * FROM group_messages WHERE group_id=? ORDER BY created_at ASC', args:[gid] }).then(rows),
+  getGroupMessages:       (gid) => db.execute({ sql:`
+    SELECT gm.*,
+           COALESCE(u.avatar, gm.from_avatar, '') as live_from_avatar,
+           COALESCE(NULLIF(u.display_name,''), u.username, gm.from_name, '') as live_from_name
+    FROM group_messages gm
+    LEFT JOIN users u ON u.id = gm.user_id
+    WHERE gm.group_id=? ORDER BY gm.created_at ASC
+  `, args:[gid] }).then(rows),
   sendGroupMessage:       (gid,uid,fn,fa,content,image,replyTo) => db.execute({ sql:'INSERT INTO group_messages (group_id,user_id,from_name,from_avatar,content,image,reply_to) VALUES (?,?,?,?,?,?,?)', args:[gid,uid,fn,fa,content,image||'',replyTo||null] }),
   getGroupMessage:        (id) => db.execute({ sql:'SELECT * FROM group_messages WHERE id=?', args:[id] }).then(first),
   updateGroupMessage:     (id,content) => db.execute({ sql:'UPDATE group_messages SET content=?, edited=1 WHERE id=?', args:[content,id] }),
@@ -1080,7 +1146,14 @@ const q = {
       });
     }
   },
-  getNotifications:    (uid, limit=50) => db.execute({ sql:'SELECT * FROM notifications WHERE user_id=? ORDER BY created_at DESC LIMIT ?', args:[uid, limit] }).then(rows),
+  getNotifications:    (uid, limit=50) => db.execute({ sql:`
+    SELECT n.*,
+           COALESCE(a.avatar, n.actor_avatar, '') as live_actor_avatar,
+           COALESCE(NULLIF(a.display_name,''), a.username, n.actor_name, '') as live_actor_name
+    FROM notifications n
+    LEFT JOIN users a ON a.id = n.actor_id
+    WHERE n.user_id=? ORDER BY n.created_at DESC LIMIT ?
+  `, args:[uid, limit] }).then(rows),
   getUnreadNotifCount: (uid) => db.execute({ sql:'SELECT COUNT(*) as count FROM notifications WHERE user_id=? AND read=0', args:[uid] }).then(first),
   markNotifRead:       (id,uid) => db.execute({ sql:'UPDATE notifications SET read=1 WHERE id=? AND user_id=?', args:[id,uid] }),
   markAllNotifRead:    (uid) => db.execute({ sql:'UPDATE notifications SET read=1 WHERE user_id=?', args:[uid] }),
