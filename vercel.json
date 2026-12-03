@@ -5,7 +5,7 @@
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": ["public/**", "database.js"]
+        "includeFiles": ["public/**", "database.js", "ranking.js", "moderation.js"]
       }
     }
   ],

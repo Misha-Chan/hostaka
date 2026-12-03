@@ -57,6 +57,7 @@ const LANG = {
     willPostAsReel: 'سيُنشر كريلز', willPostAsVideo: 'سيُنشر في Hostaka Video',
     contentOrFileRequired: 'المحتوى أو الملف مطلوب', uploadFail: 'فشل رفع الملف', cantPrepVideoUpload: 'تعذر تجهيز رفع الفيديو',
     videoUploadFail: 'فشل رفع الفيديو', postedSuccess: 'تم نشر المنشور بنجاح', postFail: 'فشل النشر',
+    moderationPending: 'تم تعليق المنشور تلقائياً للمراجعة', moderationBadge: 'قيد المراجعة',
     noPagesYet: 'لا تملك أي صفحة بعد', cantLoadPages: 'تعذر تحميل الصفحات',
     pageNamePrompt: 'اسم الصفحة أو القناة:', pageHandlePrompt: 'معرّف الصفحة (بالإنجليزية بدون مسافات، مثال: my_channel):',
     pageCreated: 'تم إنشاء الصفحة', createFail: 'فشل الإنشاء', linkLabel: 'الرابط:'
@@ -104,6 +105,7 @@ const LANG = {
     willPostAsReel: 'Will be posted as a reel', willPostAsVideo: 'Will be posted to Hostaka Video',
     contentOrFileRequired: 'Content or a file is required', uploadFail: 'Failed to upload file', cantPrepVideoUpload: 'Could not prepare video upload',
     videoUploadFail: 'Failed to upload video', postedSuccess: 'Posted successfully', postFail: 'Failed to post',
+    moderationPending: 'Your post was automatically held for review', moderationBadge: 'Under review',
     noPagesYet: 'You don\'t have a page yet', cantLoadPages: 'Could not load pages',
     pageNamePrompt: 'Page or channel name:', pageHandlePrompt: 'Page handle (English, no spaces, e.g. my_channel):',
     pageCreated: 'Page created', createFail: 'Failed to create', linkLabel: 'Link:'
@@ -862,6 +864,7 @@ async function removeCloseFriend(username){
 
 function postStatusBadge(p){
   let out = '';
+  if (Number(p.suspended) === 1) out += `<span class="post-status-badge st-pending">${t('moderationBadge')}</span>`;
   if (Number(p.pinned) === 1) out += `<span class="post-status-badge st-pinned">${SVG.pin} ${t('pinned')}</span>`;
   if (p.privacy === 'draft') out += `<span class="post-status-badge st-draft">${t('draft')}</span>`;
   else if (p.privacy === 'private') out += `<span class="post-status-badge st-private">${t('privateBadge')}</span>`;
@@ -1242,7 +1245,7 @@ async function submitPost(){
     });
     if(d.success){
       closeModal('postModal');
-      showToast(t('postedSuccess'));
+      showToast(d.suspended ? t('moderationPending') : t('postedSuccess'), d.suspended ? 'error' : 'success');
       await loadMyProfile();
     } else { errEl.textContent=d.error||t('postFail'); errEl.style.display='block'; }
   } catch(e){ errEl.textContent=t('cantConnectServer'); errEl.style.display='block'; }

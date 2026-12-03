@@ -914,6 +914,15 @@ const q = {
     const { sql, args } = buildRecordsQuery({ viewerId, limit, offset, search, sort });
     return db.execute({ sql, args }).then(rows).then(rs => rs.map(stripRankingInternals));
   },
+  // فحص المحتوى القديم تلقائياً دفعةً دفعة (يستخدمه مسار إدارة الفلترة).
+  listRecordsForModerationScan: (limit, offset) => db.execute({
+    sql: `SELECT id,user_id,publisher,content,image,video,is_reel,created_at
+          FROM records
+          WHERE COALESCE(suspended,0)=0
+          ORDER BY id DESC
+          LIMIT ? OFFSET ?`,
+    args: [limit || 100, offset || 0]
+  }).then(rows),
   // نسخة إدارية من listRecords: تشمل المنشورات المعلَّقة (suspended) وما
   // تطبّق فلترة الخصوصية العادية، عشان المشرف/الأدمن يشوف كل شي وقادر
   // يعلّق/يرجّع أي منشور من لوحة console
@@ -981,6 +990,7 @@ const q = {
     : db.execute({ sql:`SELECT r.*, CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END as is_saved
         FROM records r LEFT JOIN saved_posts sp ON sp.record_id = r.id AND sp.user_id = ?
         WHERE r.user_id=?
+        AND COALESCE(r.suspended,0)=0
         AND (r.scheduled_at IS NULL OR r.scheduled_at = '' OR r.scheduled_at <= datetime('now'))
         AND (
           COALESCE(r.privacy,'public') = 'public'
@@ -1292,6 +1302,10 @@ const q = {
     sql: 'INSERT INTO reports (reporter_id,reporter_name,type,target_id,target_owner_id,target_owner_name,subject,reason) VALUES (?,?,?,?,?,?,?,?)',
     args: [reporter_id||null, reporter_name||'', type||'general', target_id||null, target_owner_id||null, target_owner_name||'', subject||'', reason||'']
   }),
+  hasPendingAutoReport: (type, targetId) => db.execute({
+    sql: "SELECT id FROM reports WHERE type=? AND target_id=? AND reporter_name='AutoMod' AND status='pending' ORDER BY id DESC LIMIT 1",
+    args: [type || 'post', String(targetId)]
+  }).then(first),
   getReportsByStatus: (status) => status
     ? db.execute({ sql:'SELECT * FROM reports WHERE status=? ORDER BY created_at DESC', args:[status] }).then(rows)
     : db.execute('SELECT * FROM reports ORDER BY created_at DESC').then(rows),

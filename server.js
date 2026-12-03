@@ -11,6 +11,7 @@ const bcrypt  = require('bcryptjs');
 const jwt     = require('jsonwebtoken');
 const { q, initDB } = require('./database');
 const { generateOgImage } = require('./ogimage');
+const { MODERATION, moderateContent } = require('./moderation');
 const sanitizeHtml = require('sanitize-html');
 
 // ===== استيراد node-fetch و crypto =====
@@ -383,6 +384,58 @@ async function canViewRecord(rec, viewer) {
     }
   }
   return true;
+}
+
+// ============================================================
+// الفلترة التلقائية للمحتوى (Auto Moderation)
+// ============================================================
+const AUTO_MOD_REASON_PREFIX = '[auto]';
+
+function isAutoModerationReason(reason) {
+  return String(reason || '').startsWith(AUTO_MOD_REASON_PREFIX);
+}
+
+function appliedModerationAction(verdict) {
+  if (!verdict || verdict.action === 'allow') return 'allow';
+  // إذا عُطّل التعليق التلقائي، يبقى المحتوى منشوراً لكنه يُسجَّل كبلاغ
+  // للمراجعة بدل أن يختفي فوراً.
+  if (verdict.action === 'suspend' && !MODERATION.autoSuspend) return 'review';
+  return verdict.action;
+}
+
+function moderationReason(verdict) {
+  const categories = (verdict?.categories || []).join(', ') || 'policy';
+  const score = Number(verdict?.score);
+  return `${AUTO_MOD_REASON_PREFIX} ${categories}${Number.isFinite(score) ? ` (score ${score.toFixed(2)})` : ''}`;
+}
+
+async function createModerationReport({ recordId, ownerId, ownerName, verdict }) {
+  try {
+    if (!recordId || !verdict || verdict.action === 'allow') return;
+    // لا نكرر بلاغاً معلّقاً لنفس المنشور عند كل تعديل.
+    if (await q.hasPendingAutoReport('post', String(recordId))) return;
+    const categories = (verdict.categories || []).join(', ') || 'policy';
+    const matches = (verdict.matches || [])
+      .slice(0, 12)
+      .map((m) => `${m.category}:${m.term}`)
+      .join(', ');
+    const subject = `AutoMod ${verdict.action}: ${categories}`.slice(0, 200);
+    const score = Number(verdict.score) || 0;
+    const reason = `Auto-moderation ${verdict.action}. Categories: ${categories}. Score: ${score}. Matches: ${matches || 'n/a'}.`;
+    await q.createReport(
+      null,
+      'AutoMod',
+      'post',
+      String(recordId),
+      ownerId || null,
+      ownerName || '',
+      subject,
+      reason.slice(0, 3000)
+    );
+  } catch (e) {
+    // فشل إنشاء البلاغ لا يجب أن يعيد المحتوى المعلّق إلى الواجهة.
+    console.error('Auto moderation report failed:', e);
+  }
 }
 
 // مؤشر الكتابة يعتمد على chat_key يرسله العميل. بدون التحقق كان أي مستخدم
@@ -1735,14 +1788,33 @@ app.post('/api/records', requireAuth, async (req, res) => {
     const h = Number(video_height) || 0;
     const isReel = !!(video && w > 0 && h > 0 && h > w);
 
+    const safeContent = sanitizePostContent(content?.trim() || '');
+    const safeImage = sanitizeMediaUrl(image);
+    const safeVideo = sanitizeMediaUrl(video);
+
+    // فحص النص وروابط الوسائط قبل النشر. أي فشل في الفحص الخارجي لا يمنع
+    // النشر؛ الفحص المحلي يبقى فعّالاً.
+    let moderation = null;
+    try {
+      moderation = await moderateContent({
+        text: safeContent,
+        image: safeImage,
+        video: safeVideo,
+        userId: user.id
+      });
+    } catch (e) {
+      console.error('Moderation check failed on create:', e);
+    }
+    const moderationAction = appliedModerationAction(moderation);
+
     const result = await q.createRecord(
       user.id,
       publisher,
       publisherRole,
       publisherAvatar,
-      sanitizePostContent(content?.trim() || ''),
-      sanitizeMediaUrl(image),
-      sanitizeMediaUrl(video),
+      safeContent,
+      safeImage,
+      safeVideo,
       isReel,
       w,
       h,
@@ -1751,8 +1823,36 @@ app.post('/api/records', requireAuth, async (req, res) => {
       finalScheduledAt
     );
     const recordId = Number(result.lastInsertRowid);
-    if (!pageId && finalPrivacy === 'public' && !finalScheduledAt) notifyMentions(content, user, recordId, null, '/?p=' + recordId);
-    res.json({ success: true, id: recordId, is_reel: isReel });
+
+    let held = false;
+    if (moderationAction === 'suspend') {
+      try {
+        await q.suspendRecord(recordId, moderationReason(moderation));
+        held = true;
+      } catch (e) {
+        // لا نترك نسخة عامة إذا فشل تعليقها.
+        await q.deleteRecord(recordId).catch(() => {});
+        throw e;
+      }
+    }
+    if (moderationAction !== 'allow') {
+      await createModerationReport({
+        recordId,
+        ownerId: user.id,
+        ownerName: publisher,
+        verdict: { ...moderation, action: moderationAction }
+      });
+    }
+    if (!held && !pageId && finalPrivacy === 'public' && !finalScheduledAt) {
+      notifyMentions(content, user, recordId, null, '/?p=' + recordId);
+    }
+    res.json({
+      success: true,
+      id: recordId,
+      is_reel: isReel,
+      suspended: held,
+      flagged: moderationAction === 'review'
+    });
   } catch(e) {
     console.error('Create record error:', e);
     res.status(500).json({ error: 'تعذر إنشاء المنشور' });
@@ -2408,7 +2508,44 @@ app.put('/api/records/:id', requireAuth, async (req, res) => {
     if (!content?.trim() && !image && !rec.video) {
       return res.status(400).json({ error: 'المحتوى مطلوب' });
     }
-    await q.updateRecord(req.params.id, sanitizePostContent(content?.trim() || ''), image !== undefined ? sanitizeMediaUrl(image) : rec.image);
+
+    const safeContent = sanitizePostContent(content?.trim() || '');
+    const safeImage = image !== undefined ? sanitizeMediaUrl(image) : rec.image;
+    let moderation = null;
+    try {
+      moderation = await moderateContent({
+        text: safeContent,
+        image: safeImage,
+        video: rec.video,
+        userId: req.user.id,
+        recordId: rec.id
+      });
+    } catch (e) {
+      console.error('Moderation check failed on update:', e);
+    }
+    const moderationAction = appliedModerationAction(moderation);
+    const wasAutoSuspended = isAutoModerationReason(rec.suspend_reason);
+    const wasManuallySuspended = Number(rec.suspended) === 1 && !wasAutoSuspended;
+    let held = Number(rec.suspended) === 1;
+
+    if (moderationAction === 'suspend' && !wasManuallySuspended) {
+      await q.suspendRecord(rec.id, moderationReason(moderation));
+      held = true;
+    }
+    await q.updateRecord(req.params.id, safeContent, safeImage);
+    if (moderationAction === 'allow' && wasAutoSuspended) {
+      await q.unsuspendRecord(req.params.id);
+      held = false;
+    }
+    if (moderationAction !== 'allow') {
+      await createModerationReport({
+        recordId: rec.id,
+        ownerId: rec.user_id,
+        ownerName: rec.publisher,
+        verdict: { ...moderation, action: moderationAction }
+      });
+    }
+
     if (privacy !== undefined || scheduled_at !== undefined) {
       const allowedPrivacy = ['public', 'private', 'draft'];
       const finalPrivacy = allowedPrivacy.includes(privacy) ? privacy : (rec.privacy || 'public');
@@ -2423,7 +2560,7 @@ app.put('/api/records/:id', requireAuth, async (req, res) => {
       }
       await q.updateRecordPrivacy(req.params.id, finalPrivacy, finalScheduledAt);
     }
-    res.json({ success: true });
+    res.json({ success: true, suspended: held, flagged: moderationAction === 'review' });
   } catch(e) {
     console.error('Update record error:', e);
     res.status(500).json({ error: 'خطأ في الخادم' });
@@ -4290,6 +4427,67 @@ app.put('/api/admin/posts/:id/unsuspend', requireModerator, async (req, res) => 
     await q.unsuspendRecord(req.params.id);
     res.json({ success: true });
   } catch(e) {
+    res.status(500).json({ error: 'خطأ في الخادم' });
+  }
+});
+
+// فحص المحتوى القديم بالفلترة التلقائية. افتراضياً dry-run فقط؛
+// لتعليق النتائج فعلياً أرسل { "apply": true }.
+app.post('/api/admin/moderation/scan', requireModerator, async (req, res) => {
+  try {
+    const apply = req.body?.apply === true;
+    const limit = Math.min(Math.max(parseInt(req.body?.limit, 10) || 100, 1), 500);
+    const offset = Math.max(parseInt(req.body?.offset, 10) || 0, 0);
+    const records = await q.listRecordsForModerationScan(limit, offset);
+    const results = [];
+    for (const rec of records) {
+      let verdict = null;
+      try {
+        verdict = await moderateContent({
+          text: rec.content,
+          image: rec.image,
+          video: rec.video,
+          userId: rec.user_id,
+          recordId: rec.id,
+          external: false
+        });
+      } catch (e) {
+        console.error('Moderation scan failed for record', rec.id, e);
+        continue;
+      }
+      const action = appliedModerationAction(verdict);
+      if (action === 'allow') continue;
+      if (apply && action === 'suspend') {
+        try {
+          await q.suspendRecord(rec.id, moderationReason(verdict));
+        } catch (e) {
+          console.error('Moderation scan suspend failed for record', rec.id, e);
+          continue;
+        }
+      }
+      await createModerationReport({
+        recordId: rec.id,
+        ownerId: rec.user_id,
+        ownerName: rec.publisher,
+        verdict: { ...verdict, action }
+      });
+      results.push({
+        id: rec.id,
+        action,
+        categories: verdict.categories,
+        score: verdict.score,
+        suspended: apply && action === 'suspend'
+      });
+    }
+    res.json({
+      success: true,
+      scanned: records.length,
+      flagged: results.length,
+      applied: apply,
+      results
+    });
+  } catch(e) {
+    console.error('Moderation scan error:', e);
     res.status(500).json({ error: 'خطأ في الخادم' });
   }
 });

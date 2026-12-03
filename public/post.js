@@ -4,7 +4,7 @@ const LANG = {
     reelsTag:'ريلز', replyWord:'رد', replyToPlaceholder:'رد @{u}', commentPlaceholder:'اكتب تعليقاً...',
     commentWord:'تعليق', reactWord:'تفاعل', confirmDeleteComment:'حذف هذا التعليق؟', unsave:'إلغاء الحفظ', save:'حفظ', share:'مشاركة',
     linkCopied:'تم نسخ رابط المنشور', cantCopy:'تعذر النسخ', postSaved:'تم حفظ المنشور', postUnsaved:'تم إلغاء حفظ المنشور',
-    draft:'مسودة', privateBadge:'خاص', del:'حذف', confirmDeletePost:'حذف هذا المنشور نهائياً؟',
+    draft:'مسودة', privateBadge:'خاص', moderationBadge:'قيد المراجعة', del:'حذف', confirmDeletePost:'حذف هذا المنشور نهائياً؟',
     deleted:'تم الحذف', cantDelete:'تعذر الحذف', postUnavailable:'هذا المنشور غير متاح', noPostSpecified:'لم يتم تحديد منشور', postTitle:'منشور'
   },
   en: {
@@ -12,7 +12,7 @@ const LANG = {
     reelsTag:'Reels', replyWord:'Reply', replyToPlaceholder:'Reply @{u}', commentPlaceholder:'Write a comment...',
     commentWord:'comment', reactWord:'React', confirmDeleteComment:'Delete this comment?', unsave:'Unsave', save:'Save', share:'Share',
     linkCopied:'Post link copied', cantCopy:'Could not copy', postSaved:'Post saved', postUnsaved:'Post unsaved',
-    draft:'Draft', privateBadge:'Private', del:'Delete', confirmDeletePost:'Permanently delete this post?',
+    draft:'Draft', privateBadge:'Private', moderationBadge:'Under review', del:'Delete', confirmDeletePost:'Permanently delete this post?',
     deleted:'Deleted', cantDelete:'Could not delete', postUnavailable:'This post is not available', noPostSpecified:'No post specified', postTitle:'Post'
   }
 };
@@ -155,6 +155,7 @@ let ME = null;
 let postList = [];
 
 function postStatusBadge(p){
+  if (Number(p.suspended) === 1) return `<span class="post-status-badge st-pending">${t('moderationBadge')}</span>`;
   if (p.privacy === 'draft') return `<span class="post-status-badge st-draft">${t('draft')}</span>`;
   if (p.privacy === 'private') return `<span class="post-status-badge st-private">${t('privateBadge')}</span>`;
   return '';

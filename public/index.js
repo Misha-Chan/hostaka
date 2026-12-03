@@ -55,7 +55,7 @@ const LANG = {
     reportPostSubject:'إبلاغ عن منشور', reportUserSubject:'إبلاغ عن مستخدم', reportSentThanks:'تم إرسال البلاغ، شكراً لك', sendFail:'فشل الإرسال',
     unblockedAt:'تم إلغاء حظر @{u}', blockedAt:'تم حظر @{u}', operationFailed:'فشلت العملية', requestFail:'فشل الطلب',
     pageWord:'صفحة', optionsWord:'خيارات', blockAtUser:'حظر @{u}', copyLinkPrompt:'انسخ الرابط:', myAccount:'حسابي',
-    uploadFail:'فشل رفع الملف', videoUploadFail:'فشل رفع الفيديو', editFail:'فشل التعديل', postFail:'فشل النشر', cantDeleteStory:'تعذر حذف القصة',
+    uploadFail:'فشل رفع الملف', videoUploadFail:'فشل رفع الفيديو', editFail:'فشل التعديل', postFail:'فشل النشر', moderationPending:'تم تعليق المنشور تلقائياً للمراجعة', cantDeleteStory:'تعذر حذف القصة',
     unsave:'إلغاء الحفظ', save:'حفظ', reportPostMenu:'الإبلاغ عن المنشور', willPostAsVideo:'سيُنشر في Hostaka Video'
   },
   en: {
@@ -99,7 +99,7 @@ const LANG = {
     reportPostSubject:'Report on a post', reportUserSubject:'Report on a user', reportSentThanks:'Report sent, thank you', sendFail:'Failed to send',
     unblockedAt:'Unblocked @{u}', blockedAt:'Blocked @{u}', operationFailed:'Operation failed', requestFail:'Request failed',
     pageWord:'Page', optionsWord:'Options', blockAtUser:'Block @{u}', copyLinkPrompt:'Copy the link:', myAccount:'my account',
-    uploadFail:'Failed to upload file', videoUploadFail:'Failed to upload video', editFail:'Edit failed', postFail:'Failed to post', cantDeleteStory:'Could not delete story',
+    uploadFail:'Failed to upload file', videoUploadFail:'Failed to upload video', editFail:'Edit failed', postFail:'Failed to post', moderationPending:'Your post was automatically held for review', cantDeleteStory:'Could not delete story',
     unsave:'Unsave', save:'Save', reportPostMenu:'Report post', willPostAsVideo:'Will be posted to Hostaka Video'
   },
   fr: {
@@ -120,6 +120,7 @@ const LANG = {
     copyLink: 'Lien copié', verifyRequest: 'Demande envoyée', verifyPending: 'En attente',
     deleteConfirm: 'Supprimer ?', deleteComment: 'Supprimer ce commentaire ?',
     sortLatest: 'Derniers', sortPopular: 'Plus populaires', sortRandom: 'Aléatoire',
+    moderationPending: 'Votre publication a été automatiquement mise en attente de révision',
     downloadAndroid: 'Télécharger l\'app Android', fileTooLarge: 'Fichier dépasse 25 Mo',
     invalidFile: 'Seules les images JPG et vidéos MP4 sont autorisées',
     splashWelcomeTitle: 'Bienvenue sur Hostaka', splashWelcomeSub: 'Connectez-vous ou créez un compte pour rejoindre la communauté',
@@ -144,6 +145,7 @@ const LANG = {
     copyLink: 'Ссылка скопирована', verifyRequest: 'Запрос отправлен', verifyPending: 'На рассмотрении',
     deleteConfirm: 'Удалить пост?', deleteComment: 'Удалить комментарий?',
     sortLatest: 'Новые', sortPopular: 'Популярные', sortRandom: 'Случайные',
+    moderationPending: 'Ваш пост автоматически отправлен на проверку',
     downloadAndroid: 'Скачать Android-приложение', fileTooLarge: 'Файл превышает 25 МБ',
     invalidFile: 'Разрешены только JPG и MP4',
     splashWelcomeTitle: 'Добро пожаловать в Hostaka', splashWelcomeSub: 'Войдите или создайте новый аккаунт, чтобы присоединиться',
@@ -168,6 +170,7 @@ const LANG = {
     copyLink: '链接已复制', verifyRequest: '验证请求已发送', verifyPending: '审核中',
     deleteConfirm: '删除此帖子？', deleteComment: '删除此评论？',
     sortLatest: '最新', sortPopular: '最受欢迎', sortRandom: '随机',
+    moderationPending: '您的帖子已被自动暂停，等待审核',
     downloadAndroid: '下载安卓应用', fileTooLarge: '文件超过25MB',
     invalidFile: '仅允许 JPG 图片和 MP4 视频',
     splashWelcomeTitle: '欢迎来到 Hostaka', splashWelcomeSub: '登录或创建新账户以加入社区',
@@ -192,6 +195,7 @@ const LANG = {
     copyLink: 'リンクをコピーしました', verifyRequest: '認証リクエストを送信しました', verifyPending: '審査中',
     deleteConfirm: 'この投稿を削除しますか？', deleteComment: 'このコメントを削除しますか？',
     sortLatest: '最新', sortPopular: '人気順', sortRandom: 'ランダム',
+    moderationPending: '投稿は自動的に審査待ちになりました',
     downloadAndroid: 'Androidアプリをダウンロード', fileTooLarge: 'ファイルが25MBを超えています',
     invalidFile: 'JPG画像とMP4動画のみ許可されています',
     splashWelcomeTitle: 'Hostakaへようこそ', splashWelcomeSub: 'ログインするか、新しいアカウントを作成してコミュニティに参加しましょう',
@@ -2117,6 +2121,7 @@ async function submitPost(){
       if (d.success) {
         closeModal('postModal');
         editingPostId = null;
+        if (d.suspended) showToast(t('moderationPending'), 'error');
         await loadPosts();
       } else { errEl.textContent = d.error || t('editFail'); errEl.style.display = 'block'; }
       btn.disabled = false; btn.innerHTML = `<span id="publishBtn">${t('publish')}</span>`;
@@ -2131,7 +2136,11 @@ async function submitPost(){
       video_height: postVideoMeta.height || 0,
       page_id: document.getElementById('postAsSelect')?.value || null
     });
-    if(d.success){ closeModal('postModal'); await loadPosts(); }
+    if(d.success){
+      closeModal('postModal');
+      if (d.suspended) showToast(t('moderationPending'), 'error');
+      await loadPosts();
+    }
     else { errEl.textContent=d.error||t('postFail'); errEl.style.display='block'; }
   } catch(e){ errEl.textContent=t('cantConnect'); errEl.style.display='block'; }
   finally { btn.disabled=false; btn.innerHTML=`<span id="publishBtn">${t('publish')}</span>`; }
