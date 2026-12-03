@@ -213,3 +213,41 @@ function sanitizeRichHtml(html) {
 }
 window.sanitizeRichHtml = sanitizeRichHtml;
 
+
+/* ================= الموقع: تذييل مشترك (Footer) =================
+ * الصفحات التي تحتوي على <div id="siteFooter"></div> تحصل على نفس التذييل
+ * القانوني (شروط الاستخدام، الخصوصية، الإرشادات، الكوكيز) بدون تكرار Markup
+ * في كل صفحة. يُستدعى applyTranslations بعد الحقن حتى يعمل تبديل اللغة فوراً.
+ */
+(function () {
+  function renderSiteFooter() {
+    var mount = document.getElementById('siteFooter');
+    if (!mount || mount.getAttribute('data-footer-ready') === '1') return;
+    mount.setAttribute('data-footer-ready', '1');
+    mount.innerHTML = [
+      '<footer class="site-footer" role="contentinfo">',
+      '  <div class="site-footer-inner">',
+      '    <div class="site-footer-brand">',
+      '      <img src="/hostaka-icon.png" alt="" onerror="this.style.display=\'none\'">',
+      '      <span>Hostaka</span>',
+      '    </div>',
+      '    <p class="site-footer-copy" data-i18n="legal.footerCopy">© 2026 Hostaka. An independent project in active development.</p>',
+      '    <nav class="site-footer-links" aria-label="Legal" data-i18n-aria-label="legal.footerNav">',
+      '      <a href="/terms" data-i18n="legal.terms">Terms of Use</a>',
+      '      <a href="/privacy" data-i18n="legal.privacy">Privacy Policy</a>',
+      '      <a href="/guidelines" data-i18n="legal.guidelines">Community Guidelines</a>',
+      '      <a href="/cookies" data-i18n="legal.cookies">Cookie Policy</a>',
+      '      <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>',
+      '    </nav>',
+      '  </div>',
+      '</footer>'
+    ].join('\n');
+    if (window.applyTranslations) window.applyTranslations(mount);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderSiteFooter);
+  } else {
+    renderSiteFooter();
+  }
+})();

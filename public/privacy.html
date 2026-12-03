@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html class="page-legal" lang="en" dir="ltr" data-legal-pane="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/hostaka-icon.png" type="image/png">
+  <title>Privacy Policy — Hostaka</title>
+  <meta name="description" content="How Hostaka collects, uses and protects your data, and how to request deletion of your account and data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=El+Messiri:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/legal.css">
+  <script src="/i18n.js"></script>
+  <script>
+    (function () {
+      var lang = localStorage.getItem('hostaka_lang') === 'ar' ? 'ar' : 'en';
+      document.documentElement.setAttribute('data-legal-pane', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      try {
+        if (localStorage.getItem('hostaka_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var accent = localStorage.getItem('hostaka_accent');
+        if (accent && accent !== 'brass' && accent !== 'light' && accent !== 'dark') {
+          document.documentElement.setAttribute('data-accent', accent);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="page-legal">
+<a class="legal-skip" href="#legal-content" data-i18n="legal.skipToContent">Skip to content</a>
+
+<header class="legal-topbar">
+  <div class="legal-topbar-inner">
+    <a class="legal-brand" href="/" aria-label="Hostaka">
+      <img src="/hostaka-icon.png" alt="" onerror="this.style.display='none'">
+      <span>Hostaka</span>
+    </a>
+    <div class="legal-topbar-actions">
+      <a class="legal-back" href="/" data-i18n="legal.backToHostaka">← Back to Hostaka</a>
+      <div class="legal-lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="ar" aria-pressed="false">العربية</button>
+        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="legal-shell" id="legal-content" data-title-ar="سياسة الخصوصية — Hostaka" data-title-en="Privacy Policy — Hostaka" data-desc-ar="كيف تجمع Hostaka بياناتك وتستخدمها وتحميها، وكيف تطلب حذف حسابك وبياناتك." data-desc-en="How Hostaka collects, uses and protects your data, and how to request deletion of your account and data.">
+  <aside class="legal-sidebar" aria-label="Legal navigation">
+    <div class="legal-nav-card">
+      <div class="legal-nav-title" data-i18n="legal.policies">Policies</div>
+      <nav class="legal-nav" aria-label="Policies">
+        <a href="/terms"><span class="legal-nav-dot"></span><span data-i18n="legal.terms">Terms of Use</span></a>
+        <a href="/privacy" aria-current="page"><span class="legal-nav-dot"></span><span data-i18n="legal.privacy">Privacy Policy</span></a>
+        <a href="/guidelines"><span class="legal-nav-dot"></span><span data-i18n="legal.guidelines">Community Guidelines</span></a>
+        <a href="/cookies"><span class="legal-nav-dot"></span><span data-i18n="legal.cookies">Cookie Policy</span></a>
+      </nav>
+    </div>
+
+    <div class="legal-nav-card legal-toc-card">
+      <div class="legal-nav-title" data-i18n="legal.onThisPage">On this page</div>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#overview-en" data-section="overview"><span data-legal-lang="ar">نظرة عامة</span><span data-legal-lang="en">Overview</span></a>
+        <a href="#data-en" data-section="data"><span data-legal-lang="ar">البيانات التي نجمعها</span><span data-legal-lang="en">Data we collect</span></a>
+        <a href="#use-en" data-section="use"><span data-legal-lang="ar">كيف نستخدم البيانات</span><span data-legal-lang="en">How we use data</span></a>
+        <a href="#sharing-en" data-section="sharing"><span data-legal-lang="ar">المشاركة والبيع</span><span data-legal-lang="en">Sharing and selling</span></a>
+        <a href="#security-en" data-section="security"><span data-legal-lang="ar">الأمان</span><span data-legal-lang="en">Security</span></a>
+        <a href="#retention-en" data-section="retention"><span data-legal-lang="ar">الاحتفاظ بالبيانات وحذفها</span><span data-legal-lang="en">Retention and deletion</span></a>
+        <a href="#rights-en" data-section="rights"><span data-legal-lang="ar">حقوقك</span><span data-legal-lang="en">Your rights</span></a>
+        <a href="#children-en" data-section="children"><span data-legal-lang="ar">الأطفال</span><span data-legal-lang="en">Children</span></a>
+        <a href="#changes-en" data-section="changes"><span data-legal-lang="ar">التغييرات على هذه السياسة</span><span data-legal-lang="en">Changes to this policy</span></a>
+        <a href="#contact-en" data-section="contact"><span data-legal-lang="ar">التواصل</span><span data-legal-lang="en">Contact</span></a>
+      </nav>
+    </div>
+
+    <div class="legal-meta-card">
+      <div class="legal-last-updated"><span data-i18n="legal.lastUpdated">Last updated</span>: <time datetime="2026-12-03" data-legal-date>December 3, 2026</time></div>
+      <a class="legal-contact" href="mailto:support@hostaka.fun">support@hostaka.fun</a>
+    </div>
+  </aside>
+
+  <article class="legal-doc">
+    <header class="legal-hero">
+      <div class="legal-eyebrow">Hostaka Legal</div>
+      <h1>
+        <span data-legal-lang="ar">سياسة الخصوصية</span>
+        <span data-legal-lang="en">Privacy Policy</span>
+      </h1>
+      <p class="legal-lede">
+        <span data-legal-lang="ar">توضح هذه السياسة كيف تجمع Hostaka بياناتك وتستخدمها وتحميها. باستخدامك المنصة، فإنك توافق على الممارسات الموضحة هنا.</span>
+        <span data-legal-lang="en">This policy explains how Hostaka collects, uses and protects your data. By using the platform, you agree to the practices described here.</span>
+      </p>
+      <div class="legal-meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span data-i18n="legal.lastUpdated">Last updated</span>: <time datetime="2026-12-03" data-legal-date>December 3, 2026</time>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12"/><path d="M8 6V4h8v2"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+          Hostaka Legal
+        </span>
+      </div>
+    </header>
+
+    <details class="legal-toc-mobile">
+      <summary data-i18n="legal.onThisPage">On this page</summary>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#overview-en" data-section="overview"><span data-legal-lang="ar">نظرة عامة</span><span data-legal-lang="en">Overview</span></a>
+        <a href="#data-en" data-section="data"><span data-legal-lang="ar">البيانات التي نجمعها</span><span data-legal-lang="en">Data we collect</span></a>
+        <a href="#use-en" data-section="use"><span data-legal-lang="ar">كيف نستخدم البيانات</span><span data-legal-lang="en">How we use data</span></a>
+        <a href="#sharing-en" data-section="sharing"><span data-legal-lang="ar">المشاركة والبيع</span><span data-legal-lang="en">Sharing and selling</span></a>
+        <a href="#security-en" data-section="security"><span data-legal-lang="ar">الأمان</span><span data-legal-lang="en">Security</span></a>
+        <a href="#retention-en" data-section="retention"><span data-legal-lang="ar">الاحتفاظ بالبيانات وحذفها</span><span data-legal-lang="en">Retention and deletion</span></a>
+        <a href="#rights-en" data-section="rights"><span data-legal-lang="ar">حقوقك</span><span data-legal-lang="en">Your rights</span></a>
+        <a href="#children-en" data-section="children"><span data-legal-lang="ar">الأطفال</span><span data-legal-lang="en">Children</span></a>
+        <a href="#changes-en" data-section="changes"><span data-legal-lang="ar">التغييرات على هذه السياسة</span><span data-legal-lang="en">Changes to this policy</span></a>
+        <a href="#contact-en" data-section="contact"><span data-legal-lang="ar">التواصل</span><span data-legal-lang="en">Contact</span></a>
+      </nav>
+    </details>
+
+    <div class="legal-copy" data-legal-lang="ar" lang="ar" dir="rtl">
+      <section class="legal-section">
+        <h2 id="overview-ar">نظرة عامة</h2>
+<p>Hostaka مشروع مستقل قيد التطوير النشط. تحترم هذه السياسة خصوصيتك وتوضح أنواع البيانات التي نتعامل معها، ولماذا، وكيف يمكنك التحكم بها.</p>
+<p>تنطبق هذه السياسة على منصة Hostaka الرئيسية وصفحاتها التابعة التي تعمل على نطاق hostaka.fun. قد تحتوي بعض الخدمات المرتبطة على سياسات خصوصية مستقلة.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="data-ar">البيانات التي نجمعها</h2>
+<p>نجمع فقط ما نحتاجه لتشغيل المنصة، ويشمل عادةً:</p>
+<ul>
+<li><strong>بيانات الحساب:</strong> البريد الإلكتروني، اسم المستخدم، كلمة المرور (تُخزَّن مشفّرة باستخدام bcrypt ولا تُحفظ كنص واضح)، تاريخ إنشاء الحساب، وإعدادات الحساب.</li>
+<li><strong>المحتوى:</strong> المنشورات، الصور، الفيديوهات، التعليقات، الإعجابات، الرسائل، ومعلومات الملف الشخصي التي تختار مشاركتها.</li>
+<li><strong>بيانات تقنية أساسية:</strong> عنوان IP، نوع المتصفح والجهاز، الصفحات التي تزورها، وقت الزيارة، وسجلات أساسية للأمان وتشخيص الأخطاء.</li>
+<li><strong>الكوكيز والتخزين المحلي:</strong> للحفاظ على جلسة تسجيل الدخول، اللغة، الثيم، والتفضيلات. راجع <a href="/cookies">سياسة الكوكيز</a>.</li>
+</ul>
+<p>لا نطلب بيانات دفع لأن المنصة لا تعالج مدفوعات حالياً، ولا نجمع بيانات دقيقة عن موقعك الجغرافي.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="use-ar">كيف نستخدم البيانات</h2>
+<p>نستخدم البيانات للأغراض التالية:</p>
+<ul>
+<li>تشغيل المنصة وتقديم ميزاتها.</li>
+<li>المصادقة وحماية الحسابات ومنع إساءة الاستخدام.</li>
+<li>عرض المحتوى، وتحسين الأداء، وإصلاح الأخطاء.</li>
+<li>التواصل معك بشأن الحساب أو الأمان أو التحديثات المهمة.</li>
+<li>الامتثال للقانون والرد على الطلبات القانونية.</li>
+</ul>
+      </section>
+      <section class="legal-section">
+        <h2 id="sharing-ar">المشاركة والبيع</h2>
+<p><strong>لا نبيع بياناتك الشخصية إلى أطراف ثالثة.</strong></p>
+<p>قد نشارك بيانات محدودة مع مزودي خدمات ضروريين (مثل الاستضافة والتخزين والبريد الإلكتروني والحماية) لتشغيل المنصة، وبموجب التزامات مناسبة لحماية البيانات.</p>
+<p>قد نكشف البيانات إذا طُلب منا قانوناً أو لحماية حقوقنا أو سلامة المستخدمين. لا نشارك محتواك الخاص مع معلنين أو أطراف ثالثة لأغراض تسويقية.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="security-ar">الأمان</h2>
+<p>نستخدم كلمات مرور مشفّرة، واتصالات HTTPS، وضوابط وصول لحماية البيانات. لكن لا يوجد نظام آمن بنسبة 100%، ولا يمكننا ضمان الأمان المطلق.</p>
+<p>احمِ كلمة مرورك، ولا تشاركها مع أحد، وفعّل المصادقة الثنائية إن كانت متاحة لحسابك.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="retention-ar">الاحتفاظ بالبيانات وحذفها</h2>
+<p>نحتفظ بالبيانات طالما كان حسابك نشطاً أو حسب الحاجة لتقديم الخدمة والامتثال القانوني.</p>
+<p>يمكنك طلب حذف حسابك وبياناتك عبر <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>. سنحذف البيانات المرتبطة بحسابك أو نجعلها غير قابلة للربط بك خلال مدة معقولة، مع الاحتفاظ بما يلزم قانوناً أو لمنع إساءة الاستخدام.</p>
+<p>قد تبقى نسخ احتياطية مؤقتة أو سجلات استخدام أساسية لفترة محدودة.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="rights-ar">حقوقك</h2>
+<p>يمكنك طلب الوصول إلى بياناتك أو تصحيحها أو حذفها، أو الاعتراض على بعض أنواع المعالجة، عبر <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+<p>قد نطلب التحقق من هويتك قبل تنفيذ الطلب. ستكون بعض الحقوق محدودة بالقانون المعمول به.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="children-ar">الأطفال</h2>
+<p>المنصة غير موجهة للأطفال دون 13 عاماً، أو دون السن القانوني في بلدك إن كان أعلى. إذا اكتشفنا حساباً مخالفاً، فقد نحذفه.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="changes-ar">التغييرات على هذه السياسة</h2>
+<p>قد نحدّث هذه السياسة من وقت لآخر. سننشر النسخة الجديدة على هذه الصفحة مع تاريخ التحديث. استمرارك في استخدام المنصة بعد التحديث يعني موافقتك على النسخة الجديدة.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="contact-ar">التواصل</h2>
+<p>لأي سؤال أو طلب يتعلق بالخصوصية أو حذف البيانات، تواصل معنا عبر <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+    </div>
+
+    <div class="legal-copy" data-legal-lang="en" lang="en" dir="ltr">
+      <section class="legal-section">
+        <h2 id="overview-en">Overview</h2>
+<p>Hostaka is an independent project in active development. This policy respects your privacy and explains the types of data we handle, why we handle them, and how you can control them.</p>
+<p>It applies to the main Hostaka platform and its pages on the hostaka.fun domain. Some linked services may have their own privacy policies.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="data-en">Data we collect</h2>
+<p>We collect only what we need to operate the platform, usually:</p>
+<ul>
+<li><strong>Account data:</strong> email address, username, password (stored as a bcrypt hash and never saved in plain text), account creation date, and account settings.</li>
+<li><strong>Content:</strong> posts, images, videos, comments, likes, messages, and the profile information you choose to share.</li>
+<li><strong>Basic technical data:</strong> IP address, browser and device type, pages visited, visit time, and basic security and error-diagnostic logs.</li>
+<li><strong>Cookies and local storage:</strong> to keep you signed in and remember your language, theme, and preferences. See the <a href="/cookies">Cookie Policy</a>.</li>
+</ul>
+<p>We do not request payment data because the platform does not process payments at this time, and we do not collect precise location data.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="use-en">How we use data</h2>
+<p>We use data for the following purposes:</p>
+<ul>
+<li>Operating the platform and providing its features.</li>
+<li>Authenticating users, protecting accounts, and preventing abuse.</li>
+<li>Displaying content, improving performance, and fixing errors.</li>
+<li>Contacting you about your account, security, or important updates.</li>
+<li>Complying with the law and responding to legal requests.</li>
+</ul>
+      </section>
+      <section class="legal-section">
+        <h2 id="sharing-en">Sharing and selling</h2>
+<p><strong>We do not sell your personal data to third parties.</strong></p>
+<p>We may share limited data with essential service providers (such as hosting, storage, email, and security providers) to operate the platform, under appropriate data-protection obligations.</p>
+<p>We may disclose data if required by law or to protect our rights or the safety of users. We do not share your private content with advertisers or third parties for marketing purposes.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="security-en">Security</h2>
+<p>We use hashed passwords, HTTPS connections, and access controls to protect data. However, no system is 100% secure, and we cannot guarantee absolute security.</p>
+<p>Protect your password, do not share it, and enable two-factor authentication when available for your account.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="retention-en">Retention and deletion</h2>
+<p>We keep data while your account is active or as needed to provide the service and comply with the law.</p>
+<p>You can request deletion of your account and data at <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>. We will delete or de-identify data linked to your account within a reasonable period, while retaining what is required by law or to prevent abuse.</p>
+<p>Temporary backups or basic usage logs may remain for a limited time.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="rights-en">Your rights</h2>
+<p>You can request access to, correction of, or deletion of your data, or object to certain processing, by emailing <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+<p>We may ask you to verify your identity before acting on a request. Some rights may be limited by applicable law.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="children-en">Children</h2>
+<p>The platform is not directed to children under 13, or under the legal age in your country if that is higher. If we discover an account that does not meet this requirement, we may delete it.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="changes-en">Changes to this policy</h2>
+<p>We may update this policy from time to time. We will publish the new version on this page with an updated date. Your continued use of the platform after an update means you agree to the new version.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="contact-en">Contact</h2>
+<p>For any privacy or data-deletion request, contact us at <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+    </div>
+  </article>
+</main>
+
+<div id="siteFooter"></div>
+
+<script src="/shared.js" defer></script>
+<script src="/legal.js" defer></script>
+<script src="/themes.js" defer></script>
+</body>
+</html>

@@ -153,6 +153,22 @@
     "username": "Username",
     "usernamePlaceholder": "Your name on the platform"
   },
+  "legal": {
+    "backToHostaka": "← Back to Hostaka",
+    "cookies": "Cookie Policy",
+    "footerCopy": "© 2026 Hostaka. An independent project in active development.",
+    "footerNav": "Legal",
+    "guidelines": "Community Guidelines",
+    "lastUpdated": "Last updated",
+    "onThisPage": "On this page",
+    "policies": "Policies",
+    "privacy": "Privacy Policy",
+    "signupConsentAnd": "and",
+    "signupConsentPrefix": "By signing up, you agree to Hostaka's",
+    "signupConsentRequired": "Please agree to the Terms of Use and Privacy Policy to continue.",
+    "skipToContent": "Skip to content",
+    "terms": "Terms of Use"
+  },
   "manager": {
     "confirmOperation": "Confirm operation",
     "continueDelete": "Continue deletion",

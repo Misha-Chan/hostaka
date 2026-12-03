@@ -292,3 +292,124 @@ html body .post-more-btn {
 html body.page-page .post-more-btn { margin-top: 6px; }
 html body .post-more-btn:hover { color: var(--primary-h); text-decoration: underline; }
 html body .post-more-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+/* ============================================================
+   Shared site footer + signup consent
+   Used by index.html, login.html and the legal pages. The
+   html body prefix beats the per-page `body.page-x *` resets.
+   ============================================================ */
+html body .site-footer {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 42px;
+  color: var(--muted);
+  font-family: var(--font-family);
+  font-size: 0.76rem;
+  line-height: 1.7;
+  text-align: start;
+}
+html body .site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+html body .site-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+html body .site-footer-brand img {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+html body .site-footer-copy {
+  flex: 1 1 260px;
+  margin: 0;
+  color: var(--muted);
+}
+html body .site-footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+html body .site-footer-links a {
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+}
+html body .site-footer-links a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html body.page-login .site-footer {
+  padding: 18px 0 0;
+  font-size: 0.72rem;
+}
+html body.page-login .site-footer-inner {
+  justify-content: center;
+  text-align: center;
+}
+html body.page-login .site-footer-copy {
+  flex-basis: 100%;
+  order: 3;
+}
+html body.page-login .site-footer-links {
+  justify-content: center;
+}
+@media (max-width: 620px) {
+  html body .site-footer {
+    padding-inline: 14px;
+  }
+  html body .site-footer-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  html body.page-login .site-footer-inner {
+    align-items: center;
+  }
+}
+
+/* Signup consent line, shared by the modal and the standalone login page. */
+html body .legal-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.65;
+  text-align: start;
+  cursor: pointer;
+}
+html body .legal-consent input[type="checkbox"] {
+  flex: 0 0 16px;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+html body .legal-consent a {
+  color: var(--primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+html body .legal-consent a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

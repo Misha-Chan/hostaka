@@ -4378,6 +4378,36 @@ function privateMeta(req, title) {
 }
 app.get('/login',   (req, res) => sendOG(req, res, 'login.html', privateMeta(req, 'تسجيل الدخول')));
 
+// صفحات قانونية عامة: نريدها قابلة للفهرسة، بعكس صفحات الحساب/الإدارة.
+// المحتوى نفسه مزدوج اللغة داخل كل ملف (عربي/إنجليزي) ويختار legal.js
+// النسخة المطابقة لتفضيل hostaka_lang، لذلك لا نحتاج مفاتيح ترجمة ضخمة.
+function legalMeta(req, title, description) {
+  const meta = baseMeta(req, title);
+  meta.description = description;
+  meta.type = 'article';
+  return meta;
+}
+app.get('/terms', (req, res) => sendOG(req, res, 'terms.html', legalMeta(
+  req,
+  'Terms of Use',
+  "Hostaka's Terms of Use explain the rules for using the platform, user content, moderation and copyright requests."
+)));
+app.get('/privacy', (req, res) => sendOG(req, res, 'privacy.html', legalMeta(
+  req,
+  'Privacy Policy',
+  'How Hostaka collects, uses and protects your data, and how to request deletion of your account and data.'
+)));
+app.get('/guidelines', (req, res) => sendOG(req, res, 'guidelines.html', legalMeta(
+  req,
+  'Community Guidelines',
+  'Hostaka community rules: what is allowed, what is not, and how to report violations.'
+)));
+app.get('/cookies', (req, res) => sendOG(req, res, 'cookies.html', legalMeta(
+  req,
+  'Cookie Policy',
+  'How Hostaka uses cookies and local storage for essential sessions and preferences.'
+)));
+
 // ============================================================
 // صفحات انتقلت لمستودعات/نطاقات مستقلة (orbithub، console...). بدل حذف كل
 // الروابط الداخلية المتناثرة بالكود (window.location='/chat'، '/group?g='،
@@ -4729,6 +4759,10 @@ app.get('/sitemap.xml', async (req, res) => {
     };
 
     addUrl(`${origin}/`, null, '1.0');
+    addUrl(`${origin}/terms`, '2026-12-03', '0.6');
+    addUrl(`${origin}/privacy`, '2026-12-03', '0.6');
+    addUrl(`${origin}/guidelines`, '2026-12-03', '0.6');
+    addUrl(`${origin}/cookies`, '2026-12-03', '0.5');
 
     try {
       const users = await q.listPublicUsernames();

@@ -46,6 +46,7 @@ const LANG = {
     wallpaperVideoTooLarge: 'حجم فيديو الخلفية يجب ألا يتجاوز 20 ميغابايت', wallpaperVideoBadType: 'صيغة الفيديو غير مدعومة، استخدم MP4 أو WebM',
     reactLike:'أعجبني', reactLove:'أحببته', reactHaha:'أضحكني', reactSad:'أحزنني', reactAngry:'أغضبني',
     genericFail:'فشل', cantConnect:'تعذر الاتصال', enter2FACode:'أدخل كود المصادقة', wrongCode:'كود غير صحيح',
+    legalConsentRequired:'يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة.',
     justNow:'الآن', daysAgo:'{n} يوم', defaultUser:'مستخدم',
     mentionedInPost:'{actor} أشار إليك في منشور', mentionedInComment:'{actor} أشار إليك في تعليق', commentedOnPost:'{actor} علّق على منشورك',
     supportReplied:'رد فريق الدعم على بلاغك: {content}', noNotifications:'لا توجد إشعارات', deleteWord:'حذف',
@@ -89,6 +90,7 @@ const LANG = {
     wallpaperVideoTooLarge: 'Background video must be under 20MB', wallpaperVideoBadType: 'Unsupported video format, use MP4 or WebM',
     reactLike:'Like', reactLove:'Love', reactHaha:'Haha', reactSad:'Sad', reactAngry:'Angry',
     genericFail:'Failed', cantConnect:'Could not connect', enter2FACode:'Enter the authentication code', wrongCode:'Incorrect code',
+    legalConsentRequired:'Please agree to the Terms of Use and Privacy Policy to continue.',
     justNow:'Just now', daysAgo:'{n}d', defaultUser:'User',
     mentionedInPost:'{actor} mentioned you in a post', mentionedInComment:'{actor} mentioned you in a comment', commentedOnPost:'{actor} commented on your post',
     supportReplied:'Support team replied to your report: {content}', noNotifications:'No notifications', deleteWord:'Delete',
@@ -1130,8 +1132,13 @@ async function submit2FALogin(){
 }
 
 async function doRegister(){
-  const username=document.getElementById('rUser').value.trim(), email=document.getElementById('rEmail').value.trim(), pass=document.getElementById('rPass').value;
   const errEl=document.getElementById('regErr'); errEl.style.display='none';
+  const consent=document.getElementById('regConsent');
+  if(consent && !consent.checked){
+    errEl.textContent=t('legalConsentRequired'); errEl.style.display='block';
+    return;
+  }
+  const username=document.getElementById('rUser').value.trim(), email=document.getElementById('rEmail').value.trim(), pass=document.getElementById('rPass').value;
   const btn=document.getElementById('regBtn'); btn.disabled=true; btn.textContent='...';
   try {
     const d = await apiFetch('/api/register','POST',{username,email,password:pass});

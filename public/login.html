@@ -59,6 +59,15 @@
         <label data-i18n="common.password">Password</label>
         <input type="password" id="rPass" placeholder="At least 6 characters" autocomplete="new-password" data-i18n-placeholder="login.passwordMinPlaceholder">
       </div>
+      <label class="legal-consent" for="regConsent">
+        <input type="checkbox" id="regConsent">
+        <span>
+          <span data-i18n="legal.signupConsentPrefix">By signing up, you agree to Hostaka's</span>
+          <a href="/terms" target="_blank" rel="noopener" data-i18n="legal.terms">Terms of Use</a>
+          <span data-i18n="legal.signupConsentAnd">and</span>
+          <a href="/privacy" target="_blank" rel="noopener" data-i18n="legal.privacy">Privacy Policy</a>
+        </span>
+      </label>
       <button class="btn" id="regStartBtn" onclick="startRegister()" data-i18n="login.sendCode">Send confirmation code</button>
       <div class="hint" data-i18n="login.codeHint">We\'ll send a 6-digit code to your email to verify it.</div>
     </div>
@@ -110,6 +119,7 @@
       <div class="hint"><a href="#" onclick="backToForgotStart();return false;" style="color:var(--text)" data-i18n="login.changeEmail">Change email</a></div>
     </div>
   </div>
+  <div id="siteFooter"></div>
 </div>
 
   <script src="/shared.js" defer></script>

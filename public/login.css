@@ -1,12 +1,12 @@
 body.page-login, body.page-login * {margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html.page-login, body.page-login {height:100%;}
+html.page-login, body.page-login {height:auto; min-height:100vh;}
 body.page-login {
     background:radial-gradient(circle at 18% 16%,rgba(139,94,60,0.05),transparent 22%),var(--black);
     color:var(--text); font-family:var(--font-family);
-    display:flex; align-items:center; justify-content:center; padding:20px;
+    display:flex; align-items:flex-start; justify-content:center; padding:20px;
     transition:background var(--transition-base) ease,color var(--transition-base) ease;
   }
-body.page-login .wrap { width:100%; max-width:400px; }
+body.page-login .wrap { width:100%; max-width:400px; margin-block:auto; }
 body.page-login .back-link {
     display:inline-flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none;
     font-size:.85rem; margin-bottom:18px; font-weight:600;

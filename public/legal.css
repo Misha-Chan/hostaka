@@ -1,0 +1,562 @@
+/* =========================================================================
+   Hostaka Legal & Policy pages
+   Shared layout for /terms, /privacy, /guidelines and /cookies.
+   Loads after theme.css + shared.css so it can use the same design tokens.
+   ========================================================================= */
+
+html.page-legal {
+  scroll-padding-top: 92px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.page-legal {
+    scroll-behavior: auto;
+  }
+}
+
+body.page-legal {
+  min-height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 0%, var(--primary-light), transparent 34rem),
+    radial-gradient(circle at 92% 18%, rgba(94, 92, 230, 0.045), transparent 30rem),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-family);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.page-legal *,
+body.page-legal *::before,
+body.page-legal *::after {
+  box-sizing: border-box;
+}
+
+body.page-legal a {
+  color: var(--primary);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+body.page-legal a:hover {
+  text-decoration: underline;
+}
+
+.page-legal .legal-skip {
+  position: fixed;
+  inset-inline-start: 16px;
+  top: -80px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  transition: top var(--transition-fast);
+}
+
+.page-legal .legal-skip:focus {
+  top: 14px;
+}
+
+/* ---------- Top bar ---------- */
+.page-legal .legal-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--glass-bg-strong);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+}
+
+.page-legal .legal-topbar-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.page-legal .legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.page-legal .legal-brand:hover {
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.page-legal .legal-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.page-legal .legal-topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-legal .legal-back {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.page-legal .legal-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--input-bg);
+}
+
+.page-legal .legal-lang-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.page-legal .legal-lang-switch button:hover {
+  color: var(--primary);
+}
+
+.page-legal .legal-lang-switch button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Layout ---------- */
+.page-legal .legal-shell {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 24px 72px;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+}
+
+.page-legal .legal-sidebar {
+  position: sticky;
+  top: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.page-legal .legal-nav-card,
+.page-legal .legal-meta-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+.page-legal .legal-nav-card {
+  padding: 16px;
+}
+
+.page-legal .legal-nav-title {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.page-legal .legal-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.page-legal .legal-nav a,
+.page-legal .legal-toc a {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.55;
+  padding: 8px 9px;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.page-legal .legal-nav a:hover,
+.page-legal .legal-toc a:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.page-legal .legal-nav a[aria-current="page"] {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.page-legal .legal-nav-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.page-legal .legal-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.page-legal .legal-toc a {
+  padding-block: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.page-legal .legal-toc a.is-active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.page-legal .legal-meta-card {
+  padding: 14px 16px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.75;
+}
+
+.page-legal .legal-last-updated {
+  margin-bottom: 7px;
+}
+
+.page-legal .legal-contact {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--primary);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Document ---------- */
+.page-legal .legal-doc {
+  min-width: 0;
+  padding: clamp(24px, 4.2vw, 54px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.page-legal .legal-hero {
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-legal .legal-eyebrow {
+  margin-bottom: 10px;
+  color: var(--primary);
+  font-size: 0.69rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.page-legal .legal-hero h1 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: clamp(1.85rem, 4vw, 2.55rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.page-legal .legal-lede {
+  max-width: 72ch;
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.95;
+}
+
+.page-legal .legal-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.page-legal .legal-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-legal .legal-meta svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+.page-legal .legal-toc-mobile {
+  display: none;
+  margin: 0 0 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  overflow: hidden;
+}
+
+.page-legal .legal-toc-mobile summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 800;
+  list-style: none;
+}
+
+.page-legal .legal-toc-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.page-legal .legal-toc-mobile summary::after {
+  content: '+';
+  float: right;
+  color: var(--primary);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+html[dir="rtl"] .page-legal .legal-toc-mobile summary::after {
+  float: left;
+}
+
+.page-legal .legal-toc-mobile[open] summary::after {
+  content: '−';
+}
+
+.page-legal .legal-toc-mobile .legal-toc {
+  padding: 0 8px 10px;
+}
+
+/* ---------- Copy ---------- */
+.page-legal .legal-copy {
+  color: var(--text);
+  font-size: 0.94rem;
+  line-height: 1.95;
+}
+
+.page-legal .legal-copy h2 {
+  margin: 34px 0 10px;
+  color: var(--text);
+  font-size: 1.18rem;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  scroll-margin-top: 92px;
+}
+
+.page-legal .legal-copy h2:first-child {
+  margin-top: 0;
+}
+
+.page-legal .legal-copy h3 {
+  margin: 22px 0 8px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.page-legal .legal-copy p {
+  margin: 0 0 12px;
+}
+
+.page-legal .legal-copy ul,
+.page-legal .legal-copy ol {
+  margin: 0 0 15px;
+  padding-inline-start: 1.4rem;
+}
+
+.page-legal .legal-copy li {
+  margin-bottom: 7px;
+  padding-inline-start: 2px;
+}
+
+.page-legal .legal-copy li::marker {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.page-legal .legal-copy strong {
+  font-weight: 900;
+}
+
+.page-legal .legal-copy blockquote {
+  margin: 16px 0;
+  padding: 13px 16px;
+  border-inline-start: 3px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+  background: var(--primary-light);
+  color: var(--text);
+}
+
+html[dir="rtl"] .page-legal .legal-copy blockquote {
+  border-radius: 12px 0 0 12px;
+}
+
+.page-legal .legal-note {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.8;
+}
+
+/* Language panes: the inline head script sets data-legal-pane on <html>
+   before paint, so the wrong language never flashes on load. */
+html[data-legal-pane="ar"] .page-legal [data-legal-lang="en"],
+html[data-legal-pane="en"] .page-legal [data-legal-lang="ar"] {
+  display: none !important;
+}
+
+/* ---------- Footer (shared with the main app) ---------- */
+.page-legal .site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 42px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .page-legal .legal-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 20px;
+  }
+
+  /* On phones/tablets the sticky sidebar would push the document title
+     below a stack of navigation cards. Keep the in-document TOC instead;
+     the footer still links to every policy page. */
+  .page-legal .legal-sidebar {
+    display: none;
+  }
+
+  .page-legal .legal-toc-mobile {
+    display: block;
+  }
+}
+
+@media (max-width: 620px) {
+  .page-legal .legal-topbar-inner {
+    padding: 10px 14px;
+  }
+
+  .page-legal .legal-back {
+    display: none;
+  }
+
+  .page-legal .legal-brand span {
+    font-size: 0.96rem;
+  }
+
+  .page-legal .legal-shell {
+    padding: 14px 12px 48px;
+  }
+
+  .page-legal .legal-doc {
+    padding: 22px 17px 28px;
+    border-radius: 20px;
+  }
+
+  .page-legal .legal-copy {
+    font-size: 0.94rem;
+  }
+
+  .page-legal .legal-copy h2 {
+    font-size: 1.08rem;
+    margin-top: 28px;
+  }
+
+  .page-legal .site-footer {
+    padding-inline: 14px;
+  }
+}
+
+@media print {
+  body.page-legal {
+    background: #fff;
+    color: #000;
+  }
+
+  .page-legal .legal-topbar,
+  .page-legal .legal-sidebar,
+  .page-legal .legal-toc-mobile,
+  .page-legal .site-footer {
+    display: none !important;
+  }
+
+  .page-legal .legal-shell {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .page-legal .legal-doc {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .page-legal .legal-copy a {
+    color: #000;
+    text-decoration: underline;
+  }
+}

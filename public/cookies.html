@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html class="page-legal" lang="en" dir="ltr" data-legal-pane="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/hostaka-icon.png" type="image/png">
+  <title>Cookie Policy — Hostaka</title>
+  <meta name="description" content="How Hostaka uses cookies and local storage for essential sessions and preferences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=El+Messiri:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/legal.css">
+  <script src="/i18n.js"></script>
+  <script>
+    (function () {
+      var lang = localStorage.getItem('hostaka_lang') === 'ar' ? 'ar' : 'en';
+      document.documentElement.setAttribute('data-legal-pane', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      try {
+        if (localStorage.getItem('hostaka_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var accent = localStorage.getItem('hostaka_accent');
+        if (accent && accent !== 'brass' && accent !== 'light' && accent !== 'dark') {
+          document.documentElement.setAttribute('data-accent', accent);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="page-legal">
+<a class="legal-skip" href="#legal-content" data-i18n="legal.skipToContent">Skip to content</a>
+
+<header class="legal-topbar">
+  <div class="legal-topbar-inner">
+    <a class="legal-brand" href="/" aria-label="Hostaka">
+      <img src="/hostaka-icon.png" alt="" onerror="this.style.display='none'">
+      <span>Hostaka</span>
+    </a>
+    <div class="legal-topbar-actions">
+      <a class="legal-back" href="/" data-i18n="legal.backToHostaka">← Back to Hostaka</a>
+      <div class="legal-lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="ar" aria-pressed="false">العربية</button>
+        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="legal-shell" id="legal-content" data-title-ar="سياسة الكوكيز — Hostaka" data-title-en="Cookie Policy — Hostaka" data-desc-ar="كيف تستخدم Hostaka الكوكيز والتخزين المحلي لتشغيل الجلسات والتفضيلات الأساسية." data-desc-en="How Hostaka uses cookies and local storage for essential sessions and preferences.">
+  <aside class="legal-sidebar" aria-label="Legal navigation">
+    <div class="legal-nav-card">
+      <div class="legal-nav-title" data-i18n="legal.policies">Policies</div>
+      <nav class="legal-nav" aria-label="Policies">
+        <a href="/terms"><span class="legal-nav-dot"></span><span data-i18n="legal.terms">Terms of Use</span></a>
+        <a href="/privacy"><span class="legal-nav-dot"></span><span data-i18n="legal.privacy">Privacy Policy</span></a>
+        <a href="/guidelines"><span class="legal-nav-dot"></span><span data-i18n="legal.guidelines">Community Guidelines</span></a>
+        <a href="/cookies" aria-current="page"><span class="legal-nav-dot"></span><span data-i18n="legal.cookies">Cookie Policy</span></a>
+      </nav>
+    </div>
+
+    <div class="legal-nav-card legal-toc-card">
+      <div class="legal-nav-title" data-i18n="legal.onThisPage">On this page</div>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#what-en" data-section="what"><span data-legal-lang="ar">ما هي الكوكيز والتخزين المحلي؟</span><span data-legal-lang="en">What are cookies and local storage?</span></a>
+        <a href="#essential-en" data-section="essential"><span data-legal-lang="ar">الكوكيز والتخزين الأساسي الذي نستخدمه</span><span data-legal-lang="en">Essential cookies and storage we use</span></a>
+        <a href="#not-used-en" data-section="not-used"><span data-legal-lang="ar">ما لا نستخدمه</span><span data-legal-lang="en">What we do not use</span></a>
+        <a href="#control-en" data-section="control"><span data-legal-lang="ar">كيف تتحكم بها</span><span data-legal-lang="en">How to control them</span></a>
+        <a href="#changes-en" data-section="changes"><span data-legal-lang="ar">التغييرات والتواصل</span><span data-legal-lang="en">Changes and contact</span></a>
+      </nav>
+    </div>
+
+    <div class="legal-meta-card">
+      <div class="legal-last-updated"><span data-i18n="legal.lastUpdated">Last updated</span>: <time datetime="2026-12-03" data-legal-date>December 3, 2026</time></div>
+      <a class="legal-contact" href="mailto:support@hostaka.fun">support@hostaka.fun</a>
+    </div>
+  </aside>
+
+  <article class="legal-doc">
+    <header class="legal-hero">
+      <div class="legal-eyebrow">Hostaka Legal</div>
+      <h1>
+        <span data-legal-lang="ar">سياسة الكوكيز</span>
+        <span data-legal-lang="en">Cookie Policy</span>
+      </h1>
+      <p class="legal-lede">
+        <span data-legal-lang="ar">تستخدم Hostaka كوكيز وتخزيناً محلياً محدوداً لتشغيل المنصة وتذكّر تفضيلاتك. لا نستخدم كوكيز إعلانية أو تتبعية تسويقية.</span>
+        <span data-legal-lang="en">Hostaka uses a small amount of cookies and local storage to operate the platform and remember your preferences. We do not use advertising or marketing tracking cookies.</span>
+      </p>
+      <div class="legal-meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span data-i18n="legal.lastUpdated">Last updated</span>: <time datetime="2026-12-03" data-legal-date>December 3, 2026</time>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12"/><path d="M8 6V4h8v2"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+          Hostaka Legal
+        </span>
+      </div>
+    </header>
+
+    <details class="legal-toc-mobile">
+      <summary data-i18n="legal.onThisPage">On this page</summary>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#what-en" data-section="what"><span data-legal-lang="ar">ما هي الكوكيز والتخزين المحلي؟</span><span data-legal-lang="en">What are cookies and local storage?</span></a>
+        <a href="#essential-en" data-section="essential"><span data-legal-lang="ar">الكوكيز والتخزين الأساسي الذي نستخدمه</span><span data-legal-lang="en">Essential cookies and storage we use</span></a>
+        <a href="#not-used-en" data-section="not-used"><span data-legal-lang="ar">ما لا نستخدمه</span><span data-legal-lang="en">What we do not use</span></a>
+        <a href="#control-en" data-section="control"><span data-legal-lang="ar">كيف تتحكم بها</span><span data-legal-lang="en">How to control them</span></a>
+        <a href="#changes-en" data-section="changes"><span data-legal-lang="ar">التغييرات والتواصل</span><span data-legal-lang="en">Changes and contact</span></a>
+      </nav>
+    </details>
+
+    <div class="legal-copy" data-legal-lang="ar" lang="ar" dir="rtl">
+      <section class="legal-section">
+        <h2 id="what-ar">ما هي الكوكيز والتخزين المحلي؟</h2>
+<p>الكوكيز ملفات صغيرة يخزّنها متصفحك عند زيارة موقع. التخزين المحلي (localStorage) مساحة مشابهة يحتفظ بها المتصفح داخل جهازك. تساعدنا هذه التقنيات على إبقائك مسجلاً للدخول وتذكّر اللغة والثيم والتفضيلات.</p>
+<p>لا تحتوي الكوكيز أو التخزين المحلي على كلمة مرورك كنص واضح.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="essential-ar">الكوكيز والتخزين الأساسي الذي نستخدمه</h2>
+<p>نستخدم العناصر الأساسية التالية:</p>
+<ul>
+<li><strong>جلسة تسجيل الدخول:</strong> يُخزَّن رمز المصادقة محلياً في متصفحك (localStorage) للحفاظ على جلستك. حذفه يسجّل خروجك من الحساب.</li>
+<li><strong>كوكي الثيم <code>hostaka_theme</code>:</strong> لمزامنة الثيم بين نطاقات Hostaka الفرعية (مثل الدردشة والمنتدى). هذه كوكي تفضيل أساسية.</li>
+<li><strong>تفضيلات الواجهة:</strong> اللغة (<code>hostaka_lang</code>)، الثيم، الخلفية، وإعدادات العرض، وتُحفظ محلياً في متصفحك.</li>
+<li><strong>معرّف زيارة أساسي:</strong> معرّف عشوائي يُحفظ محلياً لإحصاءات استخدام أساسية وتحسين الخدمة.</li>
+</ul>
+<p>قد يضع مزود الاستضافة أو الحماية كوكيز تقنية ضرورية للأمان وتوزيع الحمل. لا نتحكم في هذه الكوكيز التقنية.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="not-used-ar">ما لا نستخدمه</h2>
+<p>لا نستخدم حالياً كوكيز إعلانية أو تتبعية لأغراض تسويقية، ولا نبيع بيانات الكوكيز أو التخزين المحلي إلى أطراف ثالثة.</p>
+<p>إذا أضفنا لاحقاً أي أداة تحليل أو إعلان، فسنحدّث هذه السياسة ونطلب الموافقة حيث يلزم القانون.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="control-ar">كيف تتحكم بها</h2>
+<p>يمكنك حذف الكوكيز أو حظرها من إعدادات المتصفح، ويمكنك مسح التخزين المحلي للموقع. لكن حذف العناصر الأساسية قد يسجّل خروجك أو يعيد ضبط تفضيلاتك.</p>
+<p>قد تختلف خطوات التحكم حسب المتصفح والجهاز. راجع تعليمات المتصفح الذي تستخدمه لمزيد من التفاصيل.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="changes-ar">التغييرات والتواصل</h2>
+<p>قد نحدّث هذه السياسة عند تغيير التقنيات التي نستخدمها. سننشر النسخة الجديدة على هذه الصفحة مع تاريخ التحديث.</p>
+<p>لأي سؤال حول الكوكيز أو الخصوصية، تواصل معنا عبر <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+    </div>
+
+    <div class="legal-copy" data-legal-lang="en" lang="en" dir="ltr">
+      <section class="legal-section">
+        <h2 id="what-en">What are cookies and local storage?</h2>
+<p>Cookies are small files a browser stores when you visit a website. Local storage is a similar space kept by your browser on your device. These technologies help us keep you signed in and remember your language, theme, and preferences.</p>
+<p>Cookies and local storage do not contain your password in plain text.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="essential-en">Essential cookies and storage we use</h2>
+<p>We use the following essential items:</p>
+<ul>
+<li><strong>Login session:</strong> your authentication token is stored locally in your browser (localStorage) to keep you signed in. Clearing it signs you out.</li>
+<li><strong>Theme cookie <code>hostaka_theme</code>:</strong> keeps the theme in sync across Hostaka subdomains (such as chat and the forum). This is an essential preference cookie.</li>
+<li><strong>Interface preferences:</strong> language (<code>hostaka_lang</code>), theme, wallpaper, and display settings are stored locally in your browser.</li>
+<li><strong>Basic visit ID:</strong> a random ID stored locally for basic usage statistics and service improvement.</li>
+</ul>
+<p>Our hosting or security provider may set technical cookies needed for security and load balancing. We do not control those technical cookies.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="not-used-en">What we do not use</h2>
+<p>We currently do not use advertising or marketing tracking cookies, and we do not sell cookie or local-storage data to third parties.</p>
+<p>If we add analytics or advertising tools in the future, we will update this policy and request consent where required by law.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="control-en">How to control them</h2>
+<p>You can delete or block cookies in your browser settings, and you can clear local storage for the site. However, clearing essential items may sign you out or reset your preferences.</p>
+<p>Control steps vary by browser and device. See your browser’s help pages for details.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="changes-en">Changes and contact</h2>
+<p>We may update this policy when the technologies we use change. We will publish the new version on this page with an updated date.</p>
+<p>For questions about cookies or privacy, contact us at <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+    </div>
+  </article>
+</main>
+
+<div id="siteFooter"></div>
+
+<script src="/shared.js" defer></script>
+<script src="/legal.js" defer></script>
+<script src="/themes.js" defer></script>
+</body>
+</html>

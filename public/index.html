@@ -302,6 +302,15 @@
       <div class="fg"><label id="rUserLabel" data-i18n="login.username">Username</label><input type="text" id="rUser" placeholder="Your name on the platform" autocomplete="username" data-i18n-placeholder="login.usernamePlaceholder"></div>
       <div class="fg"><label id="rEmailLabel" data-i18n="common.email">Email</label><input type="email" id="rEmail" dir="ltr" placeholder="example@mail.com" autocomplete="email"></div>
       <div class="fg"><label id="rPassLabel" data-i18n="common.password">Password</label><input type="password" id="rPass" placeholder="••••••••" autocomplete="new-password"></div>
+      <label class="legal-consent" for="regConsent">
+        <input type="checkbox" id="regConsent">
+        <span>
+          <span data-i18n="legal.signupConsentPrefix">By signing up, you agree to Hostaka's</span>
+          <a href="/terms" target="_blank" rel="noopener" data-i18n="legal.terms">Terms of Use</a>
+          <span data-i18n="legal.signupConsentAnd">and</span>
+          <a href="/privacy" target="_blank" rel="noopener" data-i18n="legal.privacy">Privacy Policy</a>
+        </span>
+      </label>
       <button class="btn-submit" id="regBtn" onclick="doRegister()"><span id="registerSubmitText" data-i18n="index.createAccount">Create account</span></button>
     </div>
     <div class="tab-pane" id="tab2FA">
@@ -439,6 +448,8 @@
     </div>
   </div>
 </div>
+
+<div id="siteFooter"></div>
 
   <script src="/shared.js" defer></script>
   <script src="/index.js" defer></script>

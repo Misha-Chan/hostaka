@@ -153,6 +153,22 @@
     "username": "اسم المستخدم",
     "usernamePlaceholder": "اسمك على المنصة"
   },
+  "legal": {
+    "backToHostaka": "→ العودة إلى Hostaka",
+    "cookies": "سياسة الكوكيز",
+    "footerCopy": "© 2026 Hostaka. مشروع مستقل قيد التطوير النشط.",
+    "footerNav": "قانوني",
+    "guidelines": "إرشادات المجتمع",
+    "lastUpdated": "آخر تحديث",
+    "onThisPage": "في هذه الصفحة",
+    "policies": "السياسات",
+    "privacy": "سياسة الخصوصية",
+    "signupConsentAnd": "و",
+    "signupConsentPrefix": "بإنشاء حساب، فإنك توافق على",
+    "signupConsentRequired": "يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة.",
+    "skipToContent": "تخطَّ إلى المحتوى",
+    "terms": "شروط الاستخدام"
+  },
   "manager": {
     "confirmOperation": "تأكيد العملية",
     "continueDelete": "متابعة الحذف",

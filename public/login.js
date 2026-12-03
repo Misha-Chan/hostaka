@@ -6,7 +6,8 @@ const LANG = {
     cantSendCode: 'تعذر إرسال كود التأكيد', enter6DigitCode: 'أدخل كود التأكيد المكون من 6 أرقام',
     wrongCode: 'كود غير صحيح', confirmAndCreate: 'تأكيد وإنشاء الحساب', resendIn: 'إعادة الإرسال بعد {s} ثانية',
     resendCode: 'إعادة إرسال الكود', newCodeSent: 'تم إرسال كود جديد إلى بريدك الإلكتروني', cantResend: 'تعذر إعادة إرسال الكود',
-    emailRequired: 'البريد الإلكتروني مطلوب', cantResetPass: 'تعذر إعادة تعيين كلمة المرور', setPassword: 'تعيين كلمة المرور'
+    emailRequired: 'البريد الإلكتروني مطلوب', cantResetPass: 'تعذر إعادة تعيين كلمة المرور', setPassword: 'تعيين كلمة المرور',
+    legalConsentRequired: 'يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة.'
   },
   en: {
     login: 'Log In', enter2faCode: 'Enter the two-factor code from your authenticator app:',
@@ -15,7 +16,8 @@ const LANG = {
     cantSendCode: 'Could not send confirmation code', enter6DigitCode: 'Enter the 6-digit confirmation code',
     wrongCode: 'Incorrect code', confirmAndCreate: 'Confirm and create account', resendIn: 'Resend in {s}s',
     resendCode: 'Resend code', newCodeSent: 'A new code has been sent to your email', cantResend: 'Could not resend the code',
-    emailRequired: 'Email is required', cantResetPass: 'Could not reset password', setPassword: 'Set password'
+    emailRequired: 'Email is required', cantResetPass: 'Could not reset password', setPassword: 'Set password',
+    legalConsentRequired: 'Please agree to the Terms of Use and Privacy Policy to continue.'
   }
 };
 let currentLang = localStorage.getItem('hostaka_lang') || 'en';
@@ -185,6 +187,8 @@ async function startRegister(){
   hideErr('regErr');
   if (!username || !email || !password) return showErr('regErr',t('allFieldsRequired'));
   if (password.length < 6) return showErr('regErr',t('passMin6'));
+  const consent = document.getElementById('regConsent');
+  if (consent && !consent.checked) return showErr('regErr',t('legalConsentRequired'));
 
   const btn = document.getElementById('regStartBtn');
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';

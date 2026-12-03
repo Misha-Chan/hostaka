@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html class="page-legal" lang="en" dir="ltr" data-legal-pane="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/hostaka-icon.png" type="image/png">
+  <title>Terms of Use — Hostaka</title>
+  <meta name="description" content="Hostaka's Terms of Use explain the rules for using the platform, user content, moderation and copyright requests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=El+Messiri:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/legal.css">
+  <script src="/i18n.js"></script>
+  <script>
+    (function () {
+      var lang = localStorage.getItem('hostaka_lang') === 'ar' ? 'ar' : 'en';
+      document.documentElement.setAttribute('data-legal-pane', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      try {
+        if (localStorage.getItem('hostaka_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        var accent = localStorage.getItem('hostaka_accent');
+        if (accent && accent !== 'brass' && accent !== 'light' && accent !== 'dark') {
+          document.documentElement.setAttribute('data-accent', accent);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="page-legal">
+<a class="legal-skip" href="#legal-content" data-i18n="legal.skipToContent">Skip to content</a>
+
+<header class="legal-topbar">
+  <div class="legal-topbar-inner">
+    <a class="legal-brand" href="/" aria-label="Hostaka">
+      <img src="/hostaka-icon.png" alt="" onerror="this.style.display='none'">
+      <span>Hostaka</span>
+    </a>
+    <div class="legal-topbar-actions">
+      <a class="legal-back" href="/" data-i18n="legal.backToHostaka">← Back to Hostaka</a>
+      <div class="legal-lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="ar" aria-pressed="false">العربية</button>
+        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="legal-shell" id="legal-content" data-title-ar="شروط الاستخدام — Hostaka" data-title-en="Terms of Use — Hostaka" data-desc-ar="شروط استخدام Hostaka: قواعد استخدام المنصة، مسؤولية محتوى المستخدم، الإشراف، وحقوق النشر." data-desc-en="Hostaka's Terms of Use explain the rules for using the platform, user content, moderation and copyright requests.">
+  <aside class="legal-sidebar" aria-label="Legal navigation">
+    <div class="legal-nav-card">
+      <div class="legal-nav-title" data-i18n="legal.policies">Policies</div>
+      <nav class="legal-nav" aria-label="Policies">
+        <a href="/terms" aria-current="page"><span class="legal-nav-dot"></span><span data-i18n="legal.terms">Terms of Use</span></a>
+        <a href="/privacy"><span class="legal-nav-dot"></span><span data-i18n="legal.privacy">Privacy Policy</span></a>
+        <a href="/guidelines"><span class="legal-nav-dot"></span><span data-i18n="legal.guidelines">Community Guidelines</span></a>
+        <a href="/cookies"><span class="legal-nav-dot"></span><span data-i18n="legal.cookies">Cookie Policy</span></a>
+      </nav>
+    </div>
+
+    <div class="legal-nav-card legal-toc-card">
+      <div class="legal-nav-title" data-i18n="legal.onThisPage">On this page</div>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#about-en" data-section="about"><span data-legal-lang="ar">عن Hostaka</span><span data-legal-lang="en">About Hostaka</span></a>
+        <a href="#account-en" data-section="account"><span data-legal-lang="ar">الأهلية والحساب</span><span data-legal-lang="en">Eligibility and your account</span></a>
+        <a href="#content-en" data-section="content"><span data-legal-lang="ar">المحتوى الذي ينشئه المستخدم</span><span data-legal-lang="en">User-generated content</span></a>
+        <a href="#acceptable-use-en" data-section="acceptable-use"><span data-legal-lang="ar">الاستخدام المقبول</span><span data-legal-lang="en">Acceptable use</span></a>
+        <a href="#moderation-en" data-section="moderation"><span data-legal-lang="ar">الإشراف والإنفاذ</span><span data-legal-lang="en">Moderation and enforcement</span></a>
+        <a href="#copyright-en" data-section="copyright"><span data-legal-lang="ar">حقوق النشر وإشعارات الإزالة (DMCA)</span><span data-legal-lang="en">Copyright and DMCA takedown notices</span></a>
+        <a href="#disclaimer-en" data-section="disclaimer"><span data-legal-lang="ar">إخلاء المسؤولية وحدودها</span><span data-legal-lang="en">Disclaimer and limitation of liability</span></a>
+        <a href="#changes-en" data-section="changes"><span data-legal-lang="ar">تعديل الخدمة والشروط</span><span data-legal-lang="en">Changes to the service and these Terms</span></a>
+        <a href="#contact-en" data-section="contact"><span data-legal-lang="ar">التواصل</span><span data-legal-lang="en">Contact</span></a>
+      </nav>
+    </div>
+
+    <div class="legal-meta-card">
+      <div class="legal-last-updated"><span data-i18n="legal.lastUpdated">Last updated</span>: <time datetime="2026-12-03" data-legal-date>December 3, 2026</time></div>
+      <a class="legal-contact" href="mailto:support@hostaka.fun">support@hostaka.fun</a>
+    </div>
+  </aside>
+
+  <article class="legal-doc">
+    <header class="legal-hero">
+      <div class="legal-eyebrow">Hostaka Legal</div>
+      <h1>
+        <span data-legal-lang="ar">شروط الاستخدام</span>
+        <span data-legal-lang="en">Terms of Use</span>
+      </h1>
+      <p class="legal-lede">
+        <span data-legal-lang="ar">تنظّم هذه الشروط استخدامك لمنصة Hostaka. باستخدامك المنصة أو إنشاء حساب، فإنك توافق على هذه الشروط. إن لم توافق، يرجى عدم استخدام المنصة.</span>
+        <span data-legal-lang="en">These Terms govern your use of Hostaka. By using the platform or creating an account, you agree to these Terms. If you do not agree, please do not use the platform.</span>
+      </p>
+      <div class="legal-meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span data-i18n="legal.lastUpdated">Last updated</span>: <time datetime="2026-12-03" data-legal-date>December 3, 2026</time>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12"/><path d="M8 6V4h8v2"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>
+          Hostaka Legal
+        </span>
+      </div>
+    </header>
+
+    <details class="legal-toc-mobile">
+      <summary data-i18n="legal.onThisPage">On this page</summary>
+      <nav class="legal-toc" aria-label="On this page">
+        <a href="#about-en" data-section="about"><span data-legal-lang="ar">عن Hostaka</span><span data-legal-lang="en">About Hostaka</span></a>
+        <a href="#account-en" data-section="account"><span data-legal-lang="ar">الأهلية والحساب</span><span data-legal-lang="en">Eligibility and your account</span></a>
+        <a href="#content-en" data-section="content"><span data-legal-lang="ar">المحتوى الذي ينشئه المستخدم</span><span data-legal-lang="en">User-generated content</span></a>
+        <a href="#acceptable-use-en" data-section="acceptable-use"><span data-legal-lang="ar">الاستخدام المقبول</span><span data-legal-lang="en">Acceptable use</span></a>
+        <a href="#moderation-en" data-section="moderation"><span data-legal-lang="ar">الإشراف والإنفاذ</span><span data-legal-lang="en">Moderation and enforcement</span></a>
+        <a href="#copyright-en" data-section="copyright"><span data-legal-lang="ar">حقوق النشر وإشعارات الإزالة (DMCA)</span><span data-legal-lang="en">Copyright and DMCA takedown notices</span></a>
+        <a href="#disclaimer-en" data-section="disclaimer"><span data-legal-lang="ar">إخلاء المسؤولية وحدودها</span><span data-legal-lang="en">Disclaimer and limitation of liability</span></a>
+        <a href="#changes-en" data-section="changes"><span data-legal-lang="ar">تعديل الخدمة والشروط</span><span data-legal-lang="en">Changes to the service and these Terms</span></a>
+        <a href="#contact-en" data-section="contact"><span data-legal-lang="ar">التواصل</span><span data-legal-lang="en">Contact</span></a>
+      </nav>
+    </details>
+
+    <div class="legal-copy" data-legal-lang="ar" lang="ar" dir="rtl">
+      <section class="legal-section">
+        <h2 id="about-ar">عن Hostaka</h2>
+<p>Hostaka مشروع مستقل يقوم بتطويره وتشغيله مطورون مستقلون، وليس كياناً تجارياً مسجلاً في الوقت الحالي. المنصة في مرحلة تطوير نشطة، وقد تتغير ميزاتها أو تتوقف مؤقتاً أو نهائياً دون إشعار مسبق.</p>
+<p>تُقدَّم المنصة «كما هي» و«كما هي متاحة» (as-is / as-available) دون أي ضمانات صريحة أو ضمنية، إلى الحد الذي يسمح به القانون. قد تحتوي على أخطاء أو ميزات تجريبية أو فترات توقف.</p>
+<p>عندما نقول «نحن» أو «إدارة Hostaka» أو «فريق التطوير» في هذه الشروط، فإننا نشير إلى القائمين على هذا المشروع المستقل، وليس إلى كيان تجاري أو مؤسسة.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="account-ar">الأهلية والحساب</h2>
+<p>يجب أن تكون مؤهلاً قانونياً لاستخدام المنصة وفق قوانين بلدك. إذا كنت قاصراً، فاستخدم المنصة بإشراف ولي أمرك.</p>
+<p>أنت مسؤول عن صحة بيانات حسابك، وعن الحفاظ على سرية كلمة المرور، وعن كل نشاط يحدث عبر حسابك. أبلغنا فوراً عن أي استخدام غير مصرح به.</p>
+<p>قد نطلب التحقق من بريدك الإلكتروني، وقد نرفض إنشاء حساب أو نعلّقه أو نغلقه إذا خالف هذه الشروط أو إرشادات المجتمع.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="content-ar">المحتوى الذي ينشئه المستخدم</h2>
+<p>تحتفظ بملكية المحتوى الذي تنشره على Hostaka، بما في ذلك النصوص والصور والفيديوهات والتعليقات والرسائل ومعلومات ملفك الشخصي («محتوى المستخدم»).</p>
+<p>أنت وحدك مسؤول عن محتواك، وعن امتلاكك جميع الحقوق والأذونات اللازمة لنشره. لا تنشر محتوى ينتهك حقوق الملكية الفكرية أو الخصوصية أو أي قانون آخر.</p>
+<p>بإنشاء حساب أو نشر محتوى، تمنح إدارة Hostaka وفريق التطوير ترخيصاً غير حصري، عالمياً، مجانياً، وقابلاً للإلغاء عند حذف المحتوى، لاستضافة محتواك وتخزينه وعرضه وتوزيعه تقنياً داخل المنصة فقط، وذلك لتشغيل الخدمة وتحسينها. لا يعني هذا الترخيص أننا نملك محتواك أو نبيع بياناتك.</p>
+<p>لا نتحمل مسؤولية أي محتوى ينشره المستخدمون. قد نراجع المحتوى أو نزيله وفق تقديرنا، لكننا لسنا ملزمين بمراجعة كل المحتوى.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="acceptable-use-ar">الاستخدام المقبول</h2>
+<p>باستخدامك Hostaka، توافق على الالتزام بإرشادات المجتمع وبالقوانين المعمول بها. ويُمنع على سبيل المثال لا الحصر:</p>
+<ul>
+<li>استخدام المنصة لأنشطة غير قانونية أو للاحتيال أو التهديد أو التحريض على العنف.</li>
+<li>انتحال شخصية شخص آخر أو جهة، أو انتحال ملكية محتوى لا تملكه.</li>
+<li>نشر برمجيات خبيثة أو محاولة اختراق الخدمة أو تعطيلها أو تجاوز أنظمة الحماية.</li>
+<li>جمع بيانات المستخدمين أو استغلالها دون إذن، أو إرسال رسائل مزعجة.</li>
+<li>إساءة استخدام زر الإبلاغ أو أنظمة الدعم.</li>
+</ul>
+<p>راجع <a href="/guidelines">إرشادات المجتمع</a> للتفاصيل الكاملة.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="moderation-ar">الإشراف والإنفاذ</h2>
+<p>تحتفظ إدارة Hostaka / فريق التطوير بالحق في إزالة أي محتوى، أو تقييد ظهوره، أو تعليق حساب أو إغلاقه، في أي وقت ودون إشعار مسبق، إذا رأت أن المحتوى أو السلوك يخالف هذه الشروط أو إرشادات المجتمع أو القانون، أو يضر بالمنصة أو المستخدمين.</p>
+<p>قد نستخدم إجراءات تدريجية مثل التنبيه أو حذف المحتوى أو التعليق المؤقت أو الحظر الدائم، لكننا لسنا ملزمين بترتيب معين. يمكنك الاعتراض على قرار إشرافي عبر <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="copyright-ar">حقوق النشر وإشعارات الإزالة (DMCA)</h2>
+<p>نحترم حقوق الملكية الفكرية، ونستقبل إشعارات الإزالة المتعلقة بحقوق النشر بما يتوافق مع مبادئ DMCA. إذا كنت مالك حقوق وتعتقد أن محتوى منشوراً على Hostaka ينتهك حقوقك، فأرسل إشعاراً إلى <a href="mailto:support@hostaka.fun">support@hostaka.fun</a> يتضمن:</p>
+<ul>
+<li>وصفاً للعمل المحمي الذي تملكه.</li>
+<li>رابطاً مباشراً أو وصفاً كافياً للمحتوى المخالف.</li>
+<li>معلومات التواصل معك.</li>
+<li>بياناً بأنك تعتقد بحسن نية أن الاستخدام غير مصرح به.</li>
+<li>تأكيداً بأن المعلومات صحيحة، وأنك مالك الحق أو مفوض بالتصرف نيابة عنه.</li>
+</ul>
+<p>قد نزيل المحتوى المخالف أو نعطّل الحساب المتكرر، وقد نُبلغ صاحب المحتوى. إذا كنت تعتقد أن محتواك أزيل بالخطأ، يمكنك إرسال طلب استعادة مع الأدلة.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="disclaimer-ar">إخلاء المسؤولية وحدودها</h2>
+<p>المنصة قيد التطوير وتُقدَّم «كما هي». لا نضمن استمرار الخدمة أو خلوها من الأخطاء أو الأمان المطلق أو بقاء أي بيانات. قد نغيّر أو نوقف أي ميزة في أي وقت.</p>
+<p>إلى الحد الذي يسمح به القانون، لا يتحمل فريق Hostaka مسؤولية أي أضرار غير مباشرة أو تبعية أو فقدان بيانات أو أرباح أو سمعة ناتجة عن استخدامك للمنصة أو تعذر استخدامها.</p>
+<p>أنت مسؤول عن الاحتفاظ بنسخ احتياطية من محتواك المهم.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="changes-ar">تعديل الخدمة والشروط</h2>
+<p>قد نعدّل الخدمة أو هذه الشروط في أي وقت. ننشر النسخة المحدثة على هذه الصفحة مع تاريخ التحديث. استمرارك في استخدام المنصة بعد نشر التحديث يعني موافقتك على النسخة الجديدة.</p>
+<p>إذا لم توافق على التعديلات، توقف عن استخدام المنصة، ويمكنك طلب حذف حسابك عبر <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="contact-ar">التواصل</h2>
+<p>لأي سؤال حول هذه الشروط، تواصل معنا عبر <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+    </div>
+
+    <div class="legal-copy" data-legal-lang="en" lang="en" dir="ltr">
+      <section class="legal-section">
+        <h2 id="about-en">About Hostaka</h2>
+<p>Hostaka is an independent project built and operated by independent developers, not a registered commercial entity at this time. The platform is in active development, and features may change, pause, or shut down without prior notice.</p>
+<p>The platform is provided “as is” and “as available” without warranties of any kind, express or implied, to the fullest extent permitted by law. It may contain bugs, experimental features, or downtime.</p>
+<p>When we say “we”, “Hostaka Administration”, or “Development Team” in these Terms, we mean the people running this independent project, not a commercial entity or organization.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="account-en">Eligibility and your account</h2>
+<p>You must be legally able to use the platform under the laws of your country. If you are a minor, please use Hostaka with the involvement of a parent or guardian.</p>
+<p>You are responsible for the accuracy of your account details, for keeping your password confidential, and for all activity that happens through your account. Tell us immediately about any unauthorized use.</p>
+<p>We may require email verification, and we may refuse, suspend, or close an account that violates these Terms or the Community Guidelines.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="content-en">User-generated content</h2>
+<p>You keep ownership of the content you publish on Hostaka, including text, images, videos, comments, messages, and profile information (“User Content”).</p>
+<p>You alone are responsible for your content and for having all rights and permissions needed to publish it. Do not post content that infringes intellectual property, privacy, or any other law.</p>
+<p>By creating an account or publishing content, you grant Hostaka Administration and the Development Team a non-exclusive, worldwide, royalty-free licence, revocable when the content is deleted, to host, store, display, and technically distribute your content inside the platform only, in order to operate and improve the service. This licence does not mean we own your content or sell your data.</p>
+<p>We are not responsible for content posted by users. We may review or remove content at our discretion, but we are not obligated to review every piece of content.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="acceptable-use-en">Acceptable use</h2>
+<p>By using Hostaka, you agree to follow the Community Guidelines and applicable laws. The following is prohibited, including but not limited to:</p>
+<ul>
+<li>Using the platform for illegal activity, fraud, threats, or incitement to violence.</li>
+<li>Impersonating another person or organization, or claiming ownership of content you do not own.</li>
+<li>Publishing malware, attempting to hack or disrupt the service, or bypassing security controls.</li>
+<li>Collecting or exploiting user data without permission, or sending spam.</li>
+<li>Abusing the report button or support systems.</li>
+</ul>
+<p>See the <a href="/guidelines">Community Guidelines</a> for the full details.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="moderation-en">Moderation and enforcement</h2>
+<p>Hostaka Administration / the Development Team reserves the right to remove any content, limit its visibility, or suspend or close an account at any time and without prior notice if we believe the content or behaviour violates these Terms, the Community Guidelines, or the law, or harms the platform or its users.</p>
+<p>We may use steps such as warnings, content removal, temporary suspension, or permanent bans, but we are not required to follow a particular order. You can appeal a moderation decision by emailing <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="copyright-en">Copyright and DMCA takedown notices</h2>
+<p>We respect intellectual property rights and accept copyright takedown notices consistent with DMCA principles. If you own rights and believe content on Hostaka infringes them, send a notice to <a href="mailto:support@hostaka.fun">support@hostaka.fun</a> including:</p>
+<ul>
+<li>A description of the protected work you own.</li>
+<li>A direct link or enough information to locate the allegedly infringing content.</li>
+<li>Your contact information.</li>
+<li>A statement that you believe in good faith that the use is unauthorized.</li>
+<li>A confirmation that the information is accurate and that you own the right or are authorized to act for the owner.</li>
+</ul>
+<p>We may remove the content or disable repeat infringers, and we may notify the uploader. If you believe your content was removed by mistake, you can send a restoration request with supporting evidence.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="disclaimer-en">Disclaimer and limitation of liability</h2>
+<p>The platform is in development and is provided “as is”. We do not guarantee that the service will continue, be error-free, be completely secure, or preserve any data. We may change or stop any feature at any time.</p>
+<p>To the fullest extent permitted by law, the Hostaka team is not liable for indirect or consequential damages, or for loss of data, profits, or reputation arising from your use of, or inability to use, the platform.</p>
+<p>You are responsible for keeping backups of important content.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="changes-en">Changes to the service and these Terms</h2>
+<p>We may modify the service or these Terms at any time. We publish the updated version on this page with an updated date. Your continued use of the platform after an update means you agree to the new version.</p>
+<p>If you do not agree to the changes, stop using the platform and you may request account deletion at <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+      <section class="legal-section">
+        <h2 id="contact-en">Contact</h2>
+<p>If you have questions about these Terms, contact us at <a href="mailto:support@hostaka.fun">support@hostaka.fun</a>.</p>
+      </section>
+    </div>
+  </article>
+</main>
+
+<div id="siteFooter"></div>
+
+<script src="/shared.js" defer></script>
+<script src="/legal.js" defer></script>
+<script src="/themes.js" defer></script>
+</body>
+</html>
