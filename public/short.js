@@ -46,30 +46,6 @@ const REELS_PAGE_SIZE = 10;
 let soundOn = false;
 let activeCommentReelId = null;
 
-// Same 60% weighting logic favoring followed authors used on the home page
-function weightedRandomSortReels(list) {
-  const followed = [], others = [];
-  list.forEach(p => (p.is_followed_author ? followed : others).push(p));
-  function shuffle(arr){
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
-  shuffle(followed); shuffle(others);
-  const result = [];
-  let fi = 0, oi = 0;
-  while (fi < followed.length || oi < others.length) {
-    const pickFollowed = Math.random() < 0.6;
-    if (pickFollowed && fi < followed.length) result.push(followed[fi++]);
-    else if (!pickFollowed && oi < others.length) result.push(others[oi++]);
-    else if (fi < followed.length) result.push(followed[fi++]);
-    else result.push(others[oi++]);
-  }
-  return result;
-}
-
 function reactCount(reel){ return (reel.reactions||[]).reduce((s,r)=>s+(r.count||0),0); }
 
 function reelSlideHtml(r){
@@ -120,7 +96,8 @@ async function loadReels(){
     reels = await apiFetch('/api/reels');
     if (!Array.isArray(reels)) reels = [];
   } catch(e) { reels = []; }
-  reelsOrder = weightedRandomSortReels(reels);
+  // The server ranks reels (For You). Keep its order instead of shuffling here.
+  reelsOrder = reels;
   reelsVisibleCount = REELS_PAGE_SIZE;
   document.getElementById('loader').style.display = 'none';
   renderReelsFeed();

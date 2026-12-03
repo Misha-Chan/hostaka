@@ -293,7 +293,6 @@ function dismissSplash(){
 
 let currentLang = localStorage.getItem('hostaka_lang') || 'en';
 let currentTheme = localStorage.getItem('hostaka_theme') || 'light';
-let currentSort = 'latest'; // latest, popular, random
 
 // ============================================================
 //  CORE FUNCTIONS
@@ -820,52 +819,6 @@ function setLang(lang) {
 // ============================================================
 function verifiedBadge(){
   return `<span class="badge-verified" title="${t('verified')}"><svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M23 12l-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3 8.6 1.54 6.71 4.72l-3.61.81.34 3.68L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68L23 12z" fill="var(--badge-verified-fill)" stroke="var(--badge-verified-fill)" stroke-width="0.5"/><path d="M10.6 16.2l-4.1-4.1 1.4-1.4 2.7 2.7 5.5-5.5 1.4 1.4-6.9 6.9z" fill="var(--badge-verified-check)"/></svg></span>`;
-}
-
-// ============================================================
-//  SORTING ALGORITHMS
-// ============================================================
-function sortPosts(posts, mode) {
-  const sorted = [...posts];
-  switch(mode) {
-    case 'latest':
-      return sorted.sort((a,b) => toUTCDate(b.created_at) - toUTCDate(a.created_at));
-    case 'popular': {
-      return sorted.sort((a,b) => {
-        const aScore = (a.reactions||[]).reduce((s,r)=>s+(r.count||0),0) + (a.comments||[]).length;
-        const bScore = (b.reactions||[]).reduce((s,r)=>s+(r.count||0),0) + (b.comments||[]).length;
-        return bScore - aScore;
-      });
-    }
-    case 'random':
-      return sorted.sort(() => Math.random() - 0.5);
-    default:
-      return sorted;
-  }
-}
-
-// ترتيب عشوائي تلقائي للتغذية، مع أولوية 60% لمنشورات الحسابات التي يتابعها المستخدم
-function weightedRandomSort(posts) {
-  const followed = [], others = [];
-  posts.forEach(p => (p.is_followed_author ? followed : others).push(p));
-  function shuffle(arr){
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
-  shuffle(followed); shuffle(others);
-  const result = [];
-  let fi = 0, oi = 0;
-  while (fi < followed.length || oi < others.length) {
-    const pickFollowed = Math.random() < 0.6;
-    if (pickFollowed && fi < followed.length) result.push(followed[fi++]);
-    else if (!pickFollowed && oi < others.length) result.push(others[oi++]);
-    else if (fi < followed.length) result.push(followed[fi++]);
-    else result.push(others[oi++]);
-  }
-  return result;
 }
 
 // ============================================================
@@ -2653,8 +2606,6 @@ try { window.applyWallpaper = applyWallpaper; } catch(e) {}
 try { window.toggleLangMenu = toggleLangMenu; } catch(e) {}
 try { window.setLang = setLang; } catch(e) {}
 try { window.verifiedBadge = verifiedBadge; } catch(e) {}
-try { window.sortPosts = sortPosts; } catch(e) {}
-try { window.setSort = setSort; } catch(e) {}
 try { window.esc = esc; } catch(e) {}
 try { window.toUTCDate = toUTCDate; } catch(e) {}
 try { window.fmtDate = fmtDate; } catch(e) {}

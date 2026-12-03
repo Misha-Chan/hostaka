@@ -1,4 +1,5 @@
 const { createClient } = require('@libsql/client');
+const { getRanking } = require('./ranking');
 
 if (!global._tursoClient) {
   global._tursoClient = createClient({
@@ -428,6 +429,13 @@ async function initDB() {
     "CREATE TABLE IF NOT EXISTS account_changes (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, purpose TEXT NOT NULL, payload TEXT NOT NULL DEFAULT '', target_email TEXT NOT NULL DEFAULT '', code TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, expires_at TEXT NOT NULL, last_sent_at TEXT NOT NULL DEFAULT (datetime('now')), created_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(user_id, purpose))",
     "CREATE TABLE IF NOT EXISTS saved_posts (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, record_id INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')), UNIQUE(user_id, record_id))",  // ✅ حفظ المنشورات/الريلز
     "CREATE INDEX IF NOT EXISTS idx_saved_posts_user ON saved_posts(user_id, created_at DESC)",
+    // فهارس إضافية لخوارزمية الترتيب: عدّ التفاعلات/التعليقات/الحفظ لكل منشور
+    // وتصفية البلاغات والحظر بكفاءة أثناء بناء قائمة المرشحين.
+    "CREATE INDEX IF NOT EXISTS idx_record_comments_record ON record_comments(record_id, created_at)",
+    "CREATE INDEX IF NOT EXISTS idx_saved_posts_record ON saved_posts(record_id)",
+    "CREATE INDEX IF NOT EXISTS idx_reports_target ON reports(type, target_id, status)",
+    "CREATE INDEX IF NOT EXISTS idx_records_created ON records(created_at)",
+    "CREATE INDEX IF NOT EXISTS idx_records_reel_created ON records(is_reel, created_at)",
     "ALTER TABLE records ADD COLUMN pinned INTEGER DEFAULT 0",       // ✅ تثبيت المنشور في الملف الشخصي
     "ALTER TABLE records ADD COLUMN pinned_at TEXT DEFAULT ''",
     "CREATE TABLE IF NOT EXISTS user_sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, jti TEXT NOT NULL UNIQUE, username TEXT DEFAULT '', device TEXT DEFAULT '', browser TEXT DEFAULT '', os TEXT DEFAULT '', ip TEXT DEFAULT '', location TEXT DEFAULT '', user_agent TEXT DEFAULT '', created_at TEXT DEFAULT '', last_active TEXT DEFAULT '', revoked INTEGER DEFAULT 0)",  // ✅ إدارة الجلسات/الأجهزة (جدول جديد كلياً لتفادي تعارض جدول sessions القديم غير المعروف البنية)
@@ -597,6 +605,163 @@ const LIVE_COMMENT_NAME = `CASE
   ELSE COALESCE(rc.display_name,'')
 END`;
 
+// Keep rank_score and the public counters for observability, but never leak
+// moderation data (pending_reports) or SQL-only author keys to clients.
+function stripRankingInternals(row) {
+  const {
+    pending_reports,
+    author_key,
+    author_user_id,
+    author_created_at,
+    has_media,
+    base_score,
+    author_rank,
+    ...rest
+  } = row;
+  return rest;
+}
+
+// Build the shared list query for the home feed and reels.
+//
+// sort:
+//   "for_you" (default) -> x-algorithm-inspired weighted score
+//   "latest"            -> chronological fallback (also used for search)
+//
+// Search and hashtag requests intentionally default to latest so an old viral
+// post does not bury a direct match. Callers can still force sort=for_you.
+function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', sort = '', reelsOnly = false }) {
+  const viewer = Number(viewerId) || 0;
+  const w = getRanking(reelsOnly ? 'reel' : 'post');
+  const requestedSort = String(sort || '').trim().toLowerCase();
+  const effectiveSort = requestedSort === 'latest' || requestedSort === 'for_you'
+    ? requestedSort
+    : (search ? 'latest' : 'for_you');
+
+  // Order matters: f, pf, sp, close_friends, own posts, blocks x2, viewer report.
+  const args = [viewer, viewer, viewer, viewer, viewer, viewer, viewer, viewer];
+
+  let whereSql = `
+    WHERE (r.scheduled_at IS NULL OR r.scheduled_at = '' OR r.scheduled_at <= datetime('now'))
+      AND COALESCE(r.suspended,0) = 0
+      AND (
+        COALESCE(r.privacy,'public') = 'public'
+        OR (r.privacy = 'close_friends' AND EXISTS (SELECT 1 FROM close_friends cf WHERE cf.user_id = COALESCE(r.user_id, u.id) AND cf.friend_id = ?))
+      )
+      AND (
+        COALESCE(r.user_id, u.id) = ?
+        OR COALESCE(u.is_private,0) = 0
+        OR f.follower_id IS NOT NULL
+      )
+      AND NOT EXISTS (
+        SELECT 1 FROM blocks b
+        WHERE (b.user_id = ? AND b.blocked_id = COALESCE(r.user_id, u.id))
+           OR (b.user_id = COALESCE(r.user_id, u.id) AND b.blocked_id = ?)
+      )
+      AND NOT EXISTS (
+        SELECT 1 FROM reports rep
+        WHERE rep.type = 'post' AND rep.target_id = r.id
+          AND rep.reporter_id = ? AND rep.status <> 'dismissed'
+      )`;
+
+  if (reelsOnly) {
+    whereSql += `\n      AND r.video IS NOT NULL AND r.video <> '' AND r.is_reel = 1`;
+  }
+
+  if (search) {
+    // بحث بالمحتوى واسم الناشر واسم الصفحة (الهروب بـ ! عشان % و _ ما تتحول لـ wildcard)
+    const like = '%' + String(search).toLowerCase().replace(/[!%_]/g, m => '!' + m) + '%';
+    whereSql += `\n      AND (LOWER(r.content) LIKE ? ESCAPE '!' OR LOWER(COALESCE(u.username, r.publisher, '')) LIKE ? ESCAPE '!' OR LOWER(COALESCE(u.display_name, '')) LIKE ? ESCAPE '!' OR LOWER(COALESCE(p.name, '')) LIKE ? ESCAPE '!')`;
+    args.push(like, like, like, like);
+  }
+
+  const baseCte = `
+    WITH base AS (
+      SELECT r.*,
+             ${LIVE_POST_AVATAR} as live_user_avatar,
+             ${LIVE_POST_NAME} as publisher_name,
+             COALESCE(u.username, '') as publisher_username,
+             ${LIVE_POST_VERIFIED} as publisher_verified,
+             p.username as page_username,
+             COALESCE(r.user_id, u.id) as author_user_id,
+             CASE WHEN f.follower_id IS NOT NULL THEN 1 ELSE 0 END as is_followed_author,
+             CASE WHEN pf.id IS NOT NULL THEN 1 ELSE 0 END as is_followed_page,
+             CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END as is_saved,
+             (SELECT COUNT(*) FROM record_reactions rr WHERE rr.record_id = r.id) as reaction_count,
+             (SELECT COUNT(DISTINCT rc.user_id) FROM record_comments rc WHERE rc.record_id = r.id) as comment_count,
+             (SELECT COUNT(*) FROM saved_posts sv WHERE sv.record_id = r.id) as save_count,
+             COALESCE(CASE WHEN r.page_id IS NOT NULL AND p.id IS NOT NULL THEN p.created_at ELSE u.created_at END, r.created_at) as author_created_at,
+             (SELECT COUNT(*) FROM reports rep2 WHERE rep2.type = 'post' AND rep2.target_id = r.id AND rep2.status = 'pending') as pending_reports,
+             CASE WHEN (r.image IS NOT NULL AND r.image <> '') OR (r.video IS NOT NULL AND r.video <> '') THEN 1 ELSE 0 END as has_media
+      FROM records r
+      LEFT JOIN users u ON (u.id = r.user_id) OR (r.user_id IS NULL AND TRIM(LOWER(u.username)) = TRIM(LOWER(r.publisher)))
+      LEFT JOIN pages p ON p.id = r.page_id
+      LEFT JOIN follows f ON f.follower_id = ? AND f.followed_id = COALESCE(r.user_id, u.id)
+      LEFT JOIN page_follows pf ON pf.page_id = r.page_id AND pf.user_id = ?
+      LEFT JOIN saved_posts sp ON sp.record_id = r.id AND sp.user_id = ?
+      ${whereSql}
+    )`;
+
+  if (effectiveSort === 'latest') {
+    let sql = `${baseCte}
+      SELECT * FROM base
+      ORDER BY created_at DESC, id DESC`;
+    if (limit) {
+      sql += ' LIMIT ? OFFSET ?';
+      args.push(limit, offset || 0);
+    }
+    return { sql, args };
+  }
+
+  // Score = (saturated engagement + recency) × network × new-author × reports × media.
+  // Then apply repeated-author decay, matching x-algorithm's author diversity step.
+  const engagement = `(${w.reactionWeight} * reaction_count + ${w.commentWeight} * comment_count + ${w.saveWeight} * save_count)`;
+  const saturatedEngagement = `(${engagement} / (${engagement} + ${w.engagementSaturation}))`;
+  const freshness = `(1.0 / (1.0 + (MAX(0.0, (julianday('now') - julianday(created_at)) * 24.0) / ${w.halfLifeHours})))`;
+  const quality = `((${saturatedEngagement} * ${w.engagementShare}) + (${freshness} * ${w.freshnessShare}))`;
+  const network = `CASE
+      WHEN is_followed_author = 1 THEN ${w.followedAuthorBoost}
+      WHEN is_followed_page = 1 THEN ${w.followedPageBoost}
+      ELSE ${w.outOfNetworkDiscount}
+    END`;
+  const newAuthor = `CASE WHEN author_created_at >= datetime('now', '-${w.newAuthorDays} days') THEN ${w.newAuthorBoost} ELSE 1.0 END`;
+  const reportPenalty = `CASE WHEN pending_reports > 0 THEN ${w.pendingReportPenalty} ELSE 1.0 END`;
+  const media = `CASE WHEN has_media = 1 THEN ${w.mediaBoost} ELSE 1.0 END`;
+  const baseScore = `(${quality} * ${network} * ${newAuthor} * ${reportPenalty} * ${media})`;
+  const authorKey = `CASE
+      WHEN page_id IS NOT NULL THEN 'p:' || page_id
+      WHEN author_user_id IS NOT NULL THEN 'u:' || author_user_id
+      ELSE 'n:' || LOWER(publisher)
+    END`;
+  const diversity = `CASE
+      WHEN author_rank <= 0 THEN 1.0
+      WHEN author_rank = 1 THEN ${w.diversityDecay}
+      WHEN author_rank = 2 THEN ${w.diversityDecay * w.diversityDecay}
+      ELSE ${w.diversityFloor}
+    END`;
+
+  let sql = `${baseCte},
+    candidates AS (
+      SELECT base.*,
+             ${baseScore} AS base_score,
+             ${authorKey} AS author_key
+      FROM base
+    ),
+    ranked AS (
+      SELECT candidates.*,
+             ROW_NUMBER() OVER (PARTITION BY author_key ORDER BY base_score DESC, id DESC) - 1 AS author_rank
+      FROM candidates
+    )
+    SELECT ranked.*,
+           ranked.base_score * ${diversity} AS rank_score
+    FROM ranked
+    ORDER BY rank_score DESC, ranked.created_at DESC, ranked.id DESC`;
+  if (limit) {
+    sql += ' LIMIT ? OFFSET ?';
+    args.push(limit, offset || 0);
+  }
+  return { sql, args };
+}
+
 const q = {
   // ── Users ──
   getUserByEmail:   (email)    => db.execute({ sql:'SELECT * FROM users WHERE email=?', args:[email] }).then(first),
@@ -745,50 +910,9 @@ const q = {
   unsuspendRecord:  (id) => db.execute({ sql:"UPDATE records SET suspended=0,suspend_reason='' WHERE id=?", args:[id] }),
 
   // ── Records ──
-  listRecords: (viewerId, limit, offset, search) => {
-    const v = viewerId || 0;
-    const args = [v, v, v, v];
-    let extra = '';
-    if (search) {
-      // بحث بالمحتوى واسم الناشر واسم الصفحة (الهروب بـ ! عشان % و _ ما تتحول لـ wildcard)
-      const like = '%' + String(search).toLowerCase().replace(/[!%_]/g, m => '!' + m) + '%';
-      extra = ` AND (LOWER(r.content) LIKE ? ESCAPE '!' OR LOWER(COALESCE(u.username, r.publisher, '')) LIKE ? ESCAPE '!' OR LOWER(COALESCE(u.display_name, '')) LIKE ? ESCAPE '!' OR LOWER(COALESCE(p.name, '')) LIKE ? ESCAPE '!')`;
-      args.push(like, like, like, like);
-    }
-    // تفضيل منشورات اللي يتابعهم المستخدم: منشورهم يُحسب كأنه أحدث بـ FOLLOWED_BOOST_DAYS أيام،
-    // فيطلع قبل غيره بدون ما منشور قديم جداً لمتابَع يدفن كل الجديد.
-    // (للترتيب الصارم "المتابَعين أولاً" ارفع الرقم لـ 36500، ولإلغاء التفضيل خلّه 0)
-    const FOLLOWED_BOOST_DAYS = 7;
-    let tail = `ORDER BY (julianday(r.created_at) + CASE WHEN f.follower_id IS NOT NULL THEN ${FOLLOWED_BOOST_DAYS} ELSE 0 END) DESC, r.id DESC`;
-    if (limit) { tail += ' LIMIT ? OFFSET ?'; args.push(limit, offset || 0); }
-    return db.execute({ sql: `
-    SELECT r.*,
-           ${LIVE_POST_AVATAR} as live_user_avatar,
-           ${LIVE_POST_NAME} as publisher_name,
-           COALESCE(u.username, '') as publisher_username,
-           ${LIVE_POST_VERIFIED} as publisher_verified,
-           p.username as page_username,
-           CASE WHEN f.follower_id IS NOT NULL THEN 1 ELSE 0 END as is_followed_author,
-           CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END as is_saved
-    FROM records r
-    LEFT JOIN users u ON (u.id = r.user_id) OR (r.user_id IS NULL AND TRIM(LOWER(u.username)) = TRIM(LOWER(r.publisher)))
-    LEFT JOIN pages p ON p.id = r.page_id
-    LEFT JOIN follows f ON f.follower_id = ? AND f.followed_id = r.user_id
-    LEFT JOIN saved_posts sp ON sp.record_id = r.id AND sp.user_id = ?
-    WHERE (r.scheduled_at IS NULL OR r.scheduled_at = '' OR r.scheduled_at <= datetime('now'))
-      AND COALESCE(r.suspended,0) = 0
-      AND (
-        COALESCE(r.privacy,'public') = 'public'
-        OR (r.privacy = 'close_friends' AND EXISTS (SELECT 1 FROM close_friends cf WHERE cf.user_id = r.user_id AND cf.friend_id = ?))
-      )
-      AND (
-        r.user_id = ?
-        OR COALESCE(u.is_private,0) = 0
-        OR f.follower_id IS NOT NULL
-      )
-    ${extra}
-    ${tail}
-  `, args }).then(rows);
+  listRecords: (viewerId, limit, offset, search, sort) => {
+    const { sql, args } = buildRecordsQuery({ viewerId, limit, offset, search, sort });
+    return db.execute({ sql, args }).then(rows).then(rs => rs.map(stripRankingInternals));
   },
   // نسخة إدارية من listRecords: تشمل المنشورات المعلَّقة (suspended) وما
   // تطبّق فلترة الخصوصية العادية، عشان المشرف/الأدمن يشوف كل شي وقادر
@@ -925,26 +1049,10 @@ const q = {
   },
 
   // ── Reels (فيديوهات عمودية) ──
-  listReels: (viewerId) => db.execute({ sql: `
-    SELECT r.*,
-           ${LIVE_POST_AVATAR} as live_user_avatar,
-           ${LIVE_POST_NAME} as publisher_name,
-           COALESCE(u.username, '') as publisher_username,
-           ${LIVE_POST_VERIFIED} as publisher_verified,
-           p.username as page_username,
-           CASE WHEN f.follower_id IS NOT NULL THEN 1 ELSE 0 END as is_followed_author,
-           CASE WHEN sp.id IS NOT NULL THEN 1 ELSE 0 END as is_saved
-    FROM records r
-    LEFT JOIN users u ON (u.id = r.user_id) OR (r.user_id IS NULL AND TRIM(LOWER(u.username)) = TRIM(LOWER(r.publisher)))
-    LEFT JOIN pages p ON p.id = r.page_id
-    LEFT JOIN follows f ON f.follower_id = ? AND f.followed_id = r.user_id
-    LEFT JOIN saved_posts sp ON sp.record_id = r.id AND sp.user_id = ?
-    WHERE r.video IS NOT NULL AND r.video != '' AND r.is_reel = 1
-      AND COALESCE(r.suspended,0) = 0
-      AND COALESCE(r.privacy,'public') = 'public'
-      AND (r.scheduled_at IS NULL OR r.scheduled_at = '' OR r.scheduled_at <= datetime('now'))
-    ORDER BY RANDOM()
-  `, args: [viewerId || 0, viewerId || 0] }).then(rows),
+  listReels: (viewerId, sort) => {
+    const { sql, args } = buildRecordsQuery({ viewerId, sort, reelsOnly: true });
+    return db.execute({ sql, args }).then(rows).then(rs => rs.map(stripRankingInternals));
+  },
 
   // ── Hostaka Video (فيديوهات أفقية/عادية بطريقة يوتيوب) ──
   listVideos: (viewerId) => db.execute({ sql: `

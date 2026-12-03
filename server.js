@@ -1659,8 +1659,9 @@ app.get('/api/records', async (req, res) => {
     const limit  = Math.min(Math.max(parseInt(req.query.limit, 10) || 0, 0), 30);
     const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
     const search = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 100) : '';
+    const sort   = typeof req.query.sort === 'string' ? req.query.sort.trim().toLowerCase() : '';
 
-    const rows = await q.listRecords(u ? u.id : 0, limit ? limit + 1 : 0, offset, search);
+    const rows = await q.listRecords(u ? u.id : 0, limit ? limit + 1 : 0, offset, search, sort);
     const hasMore = limit ? rows.length > limit : false;
     const records = limit ? rows.slice(0, limit) : rows;
     if (!records.length) return res.json(limit ? { records: [], hasMore: false, nextOffset: offset } : []);
@@ -1884,7 +1885,8 @@ app.post('/api/pages/:id/unfollow', requireAuth, async (req, res) => {
 app.get('/api/reels', async (req, res) => {
   try {
     const u = await verifyTokenLive(req);
-    const records = await q.listReels(u ? u.id : 0);
+    const sort = typeof req.query.sort === 'string' ? req.query.sort.trim().toLowerCase() : '';
+    const records = await q.listReels(u ? u.id : 0, sort);
     if (!records.length) return res.json([]);
     const [allR, allC, urList] = await Promise.all([
       q.getAllReactions(),
