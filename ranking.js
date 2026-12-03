@@ -44,6 +44,11 @@ const RANKING = {
     // client sends a per-refresh seed. Keeps pagination stable within one feed
     // session but varies the order between refreshes instead of freezing it.
     refreshJitter: 0.30,
+
+    // Shuffle this many top-ranked posts on each fresh feed load. Without
+    // this, the very best post can stay first forever even when the rest of
+    // the list varies. The pool is still the highest-ranked content.
+    rotationSize: 5,
   },
 
   reel: {
@@ -75,6 +80,7 @@ const RANKING = {
     // Reels get a slightly wider refresh variation so the vertical feed also
     // feels fresh between sessions.
     refreshJitter: 0.35,
+    rotationSize: 5,
   },
 };
 

@@ -616,6 +616,7 @@ function stripRankingInternals(row) {
     has_media,
     base_score,
     author_rank,
+    global_rank,
     ...rest
   } = row;
   return rest;
@@ -748,6 +749,10 @@ function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', s
   const refreshJitter = safeSeed > 0
     ? ` * (1.0 + (((ABS(ranked.id * (${safeSeed} % 997 + 1) + ${safeSeed}) % 1000) / 1000.0) - 0.5) * ${w.refreshJitter})`
     : '';
+  const rotationSize = Math.max(0, Math.floor(Number(w.rotationSize) || 0));
+  const rotationEnabled = safeSeed > 0 && rotationSize > 0;
+  const rotationFlag = rotationEnabled ? '1' : '0';
+  const rotationHash = `ABS(ordered.id * (${safeSeed} % 997 + 1) + ${safeSeed}) % 1000`;
 
   let sql = `${baseCte},
     candidates AS (
@@ -760,11 +765,23 @@ function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', s
       SELECT candidates.*,
              ROW_NUMBER() OVER (PARTITION BY author_key ORDER BY base_score DESC, id DESC) - 1 AS author_rank
       FROM candidates
+    ),
+    scored AS (
+      SELECT ranked.*,
+             ranked.base_score * ${diversity}${refreshJitter} AS rank_score
+      FROM ranked
+    ),
+    ordered AS (
+      SELECT scored.*,
+             ROW_NUMBER() OVER (ORDER BY rank_score DESC, created_at DESC, id DESC) AS global_rank
+      FROM scored
     )
-    SELECT ranked.*,
-           ranked.base_score * ${diversity}${refreshJitter} AS rank_score
-    FROM ranked
-    ORDER BY rank_score DESC, ranked.created_at DESC, ranked.id DESC`;
+    SELECT ordered.*
+    FROM ordered
+    ORDER BY
+      CASE WHEN ${rotationFlag} = 1 AND global_rank <= ${rotationSize} THEN 0 ELSE 1 END,
+      CASE WHEN ${rotationFlag} = 1 AND global_rank <= ${rotationSize} THEN ${rotationHash} ELSE 0 END,
+      rank_score DESC, ordered.created_at DESC, ordered.id DESC`;
   if (limit) {
     sql += ' LIMIT ? OFFSET ?';
     args.push(limit, offset || 0);

@@ -168,6 +168,18 @@ app.use((req, res, next) => {
 // ============================================================
 const SITE_NAME    = 'Hostaka';
 const DEFAULT_DESC = 'هوستاكا — منصة تواصل اجتماعي عربية للمنشورات والدردشة والمجتمعات.';
+// Cache-bust local JS/CSS per deployment. Browsers (and Cloudflare) can keep
+// static assets for hours, which previously meant a normal refresh kept
+// running the old feed script after a deploy.
+const ASSET_VERSION = process.env.VERCEL_GIT_COMMIT_SHA
+  || process.env.VERCEL_DEPLOYMENT_ID
+  || 'dev';
+function versionLocalAssets(html) {
+  return String(html).replace(
+    /(src|href)="(\/(?:[^"?]+)\.(?:js|css))"/g,
+    (m, attr, url) => `${attr}="${url}?v=${encodeURIComponent(ASSET_VERSION)}"`
+  );
+}
 const DEFAULT_IMG  = '/hostaka.png';
 
 function ogEscape(str) {
@@ -256,7 +268,7 @@ function sendOG(req, res, fileName, meta) {
   try {
     const filePath = path.join(__dirname, 'public', fileName);
     const html = fs.readFileSync(filePath, 'utf8');
-    res.set('Content-Type', 'text/html; charset=utf-8').send(injectOG(html, meta || {}));
+    res.set('Content-Type', 'text/html; charset=utf-8').send(versionLocalAssets(injectOG(html, meta || {})));
   } catch (e) {
     res.sendFile(path.join(__dirname, 'public', fileName));
   }
