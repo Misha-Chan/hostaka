@@ -1713,8 +1713,11 @@ app.get('/api/records', async (req, res) => {
     const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
     const search = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 100) : '';
     const sort   = typeof req.query.sort === 'string' ? req.query.sort.trim().toLowerCase() : '';
+    // Per-refresh seed for a little exploration in the "for_you" order. The
+    // client keeps it while paginating so pages do not overlap.
+    const seed   = Math.max(0, Math.min(parseInt(req.query.seed, 10) || 0, 2147483647));
 
-    const rows = await q.listRecords(u ? u.id : 0, limit ? limit + 1 : 0, offset, search, sort);
+    const rows = await q.listRecords(u ? u.id : 0, limit ? limit + 1 : 0, offset, search, sort, seed);
     const hasMore = limit ? rows.length > limit : false;
     const records = limit ? rows.slice(0, limit) : rows;
     if (!records.length) return res.json(limit ? { records: [], hasMore: false, nextOffset: offset } : []);
@@ -1986,7 +1989,8 @@ app.get('/api/reels', async (req, res) => {
   try {
     const u = await verifyTokenLive(req);
     const sort = typeof req.query.sort === 'string' ? req.query.sort.trim().toLowerCase() : '';
-    const records = await q.listReels(u ? u.id : 0, sort);
+    const seed = Math.max(0, Math.min(parseInt(req.query.seed, 10) || 0, 2147483647));
+    const records = await q.listReels(u ? u.id : 0, sort, seed);
     if (!records.length) return res.json([]);
     const [allR, allC, urList] = await Promise.all([
       q.getAllReactions(),

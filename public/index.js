@@ -1505,6 +1505,7 @@ let feedOffset = 0;        // مكان الصفحة الجاية من السير
 let feedHasMore = false;   // في منشورات إضافية؟
 let feedLoading = false;
 let feedObserver = null;
+let feedSeed = 0;          // مفتاح تنويع ترتيب الفيد لهذه الجلسة (يتغير مع كل تحميل جديد)
 let searchQuery = '';
 let searchResultCount = 0;
 let searchHasMore = false;
@@ -1525,11 +1526,14 @@ function beginFeedLoad(){
   feedHasMore = false;
   feedOffset = 0;
   feedOrder = [];
+  // نفس المفتاح يُستخدم لكل صفحات هذا التحميل، فيبقى ترتيب الصفحات متسقاً
+  // بينما يختلف الترتيب من تحديث لآخر.
+  feedSeed = Math.floor(Math.random() * 2147483646) + 1;
 }
 
 // صفحة واحدة من السيرفر (تتوافق مع السيرفر القديم اللي يرجّع مصفوفة كاملة)
 async function fetchFeedPage(offset, search){
-  let url = '/api/records?limit=' + FEED_PAGE_SIZE + '&offset=' + offset;
+  let url = '/api/records?limit=' + FEED_PAGE_SIZE + '&offset=' + offset + '&seed=' + feedSeed;
   if(search) url += '&q=' + encodeURIComponent(search);
   const d = await apiFetch(url);
   if(d && d.error && !Array.isArray(d)) throw new Error(d.error);

@@ -93,7 +93,8 @@ function stripHtml(html){
 
 async function loadReels(){
   try {
-    reels = await apiFetch('/api/reels');
+    const seed = Math.floor(Math.random() * 2147483646) + 1;
+    reels = await apiFetch('/api/reels?seed=' + seed);
     if (!Array.isArray(reels)) reels = [];
   } catch(e) { reels = []; }
   // The server ranks reels (For You). Keep its order instead of shuffling here.

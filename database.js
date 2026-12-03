@@ -629,9 +629,13 @@ function stripRankingInternals(row) {
 //
 // Search and hashtag requests intentionally default to latest so an old viral
 // post does not bury a direct match. Callers can still force sort=for_you.
-function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', sort = '', reelsOnly = false }) {
+function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', sort = '', reelsOnly = false, seed = 0 }) {
   const viewer = Number(viewerId) || 0;
   const w = getRanking(reelsOnly ? 'reel' : 'post');
+  // A positive seed adds a small deterministic jitter so a fresh feed load can
+  // vary its order. The client reuses the same seed while paginating, keeping
+  // page boundaries stable. seed=0 keeps the original deterministic order.
+  const safeSeed = Math.max(0, Math.min(Math.floor(Number(seed) || 0), 2147483647));
   const requestedSort = String(sort || '').trim().toLowerCase();
   const effectiveSort = requestedSort === 'latest' || requestedSort === 'for_you'
     ? requestedSort
@@ -738,6 +742,12 @@ function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', s
       WHEN author_rank = 2 THEN ${w.diversityDecay * w.diversityDecay}
       ELSE ${w.diversityFloor}
     END`;
+  // Deterministic pseudo-random multiplier in [1 - jitter/2, 1 + jitter/2].
+  // It depends only on the record id and the client's seed, so the same seed
+  // produces the same order for every page request in one feed session.
+  const refreshJitter = safeSeed > 0
+    ? ` * (1.0 + (((ABS(ranked.id * (${safeSeed} % 997 + 1) + ${safeSeed}) % 1000) / 1000.0) - 0.5) * ${w.refreshJitter})`
+    : '';
 
   let sql = `${baseCte},
     candidates AS (
@@ -752,7 +762,7 @@ function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', s
       FROM candidates
     )
     SELECT ranked.*,
-           ranked.base_score * ${diversity} AS rank_score
+           ranked.base_score * ${diversity}${refreshJitter} AS rank_score
     FROM ranked
     ORDER BY rank_score DESC, ranked.created_at DESC, ranked.id DESC`;
   if (limit) {
@@ -910,8 +920,8 @@ const q = {
   unsuspendRecord:  (id) => db.execute({ sql:"UPDATE records SET suspended=0,suspend_reason='' WHERE id=?", args:[id] }),
 
   // ── Records ──
-  listRecords: (viewerId, limit, offset, search, sort) => {
-    const { sql, args } = buildRecordsQuery({ viewerId, limit, offset, search, sort });
+  listRecords: (viewerId, limit, offset, search, sort, seed) => {
+    const { sql, args } = buildRecordsQuery({ viewerId, limit, offset, search, sort, seed });
     return db.execute({ sql, args }).then(rows).then(rs => rs.map(stripRankingInternals));
   },
   // فحص المحتوى القديم تلقائياً دفعةً دفعة (يستخدمه مسار إدارة الفلترة).
@@ -1059,8 +1069,8 @@ const q = {
   },
 
   // ── Reels (فيديوهات عمودية) ──
-  listReels: (viewerId, sort) => {
-    const { sql, args } = buildRecordsQuery({ viewerId, sort, reelsOnly: true });
+  listReels: (viewerId, sort, seed) => {
+    const { sql, args } = buildRecordsQuery({ viewerId, sort, reelsOnly: true, seed });
     return db.execute({ sql, args }).then(rows).then(rs => rs.map(stripRankingInternals));
   },
 

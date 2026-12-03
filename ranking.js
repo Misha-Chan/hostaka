@@ -39,6 +39,11 @@ const RANKING = {
     // Repeated-author decay after the first post from an author.
     diversityDecay: 0.78,
     diversityFloor: 0.55,
+
+    // Deterministic jitter (total width, so 0.30 = ±15%) applied when the
+    // client sends a per-refresh seed. Keeps pagination stable within one feed
+    // session but varies the order between refreshes instead of freezing it.
+    refreshJitter: 0.30,
   },
 
   reel: {
@@ -66,6 +71,10 @@ const RANKING = {
     // Stronger diversity for an endless vertical feed.
     diversityDecay: 0.72,
     diversityFloor: 0.45,
+
+    // Reels get a slightly wider refresh variation so the vertical feed also
+    // feels fresh between sessions.
+    refreshJitter: 0.35,
   },
 };
 
