@@ -36,8 +36,9 @@ body.page-page .post-av img {width:100%;height:100%;object-fit:cover;}
 body.page-page .post-name {font-weight:800;font-size:0.9rem;}
 body.page-page .post-date {font-size:0.72rem;color:var(--muted);}
 body.page-page .post-content {font-size:0.92rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;}
-body.page-page .post-media {margin-top:10px;border-radius:var(--radius-md);overflow:hidden;max-height:420px;}
-body.page-page .post-media img, body.page-page .post-media video {width:100%;max-height:420px;object-fit:cover;display:block;}
+body.page-page .post-media {margin-top:10px;border-radius:var(--radius-md);overflow:hidden;}
+body.page-page .post-media img {width:100%;height:auto;max-height:none;object-fit:contain;display:block;}
+body.page-page .post-media video {width:100%;max-height:420px;object-fit:contain;display:block;background:#000;}
 body.page-page .empty {text-align:center;color:var(--muted);padding:50px 20px;font-size:0.9rem;}
 body.page-page .loader-wrap {display:flex;justify-content:center;padding:60px;}
 body.page-page .spinner {width:30px;height:30px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--primary);animation:page-spin 0.8s linear infinite;}
