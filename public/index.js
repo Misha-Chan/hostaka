@@ -32,8 +32,8 @@ const LANG = {
     copyLink: 'تم نسخ الرابط', verifyRequest: 'تم إرسال طلب التوثيق', verifyPending: 'طلبك قيد المراجعة',
     deleteConfirm: 'حذف هذا المنشور؟', deleteComment: 'حذف التعليق؟',
     sortLatest: 'الأحدث', sortPopular: 'الأكثر تفاعلاً', sortRandom: 'عشوائي',
-    downloadAndroid: 'تحميل تطبيق الأندرويد', fileTooLarge: 'حجم الملف يتجاوز 25 ميغابايت',
-    invalidFile: 'يُقبل JPG للصور و MP4 للفيديوهات',
+    downloadAndroid: 'تحميل تطبيق الأندرويد', fileTooLarge: 'حجم الملف يتجاوز 30 ميغابايت',
+    invalidFile: 'يُقبل أي نوع صورة أو فيديو',
     splashWelcomeTitle: 'أهلاً بك في Hostaka', splashWelcomeSub: 'سجّل دخولك أو أنشئ حسابًا جديدًا للانضمام إلى المجتمع',
     splashLoginBtn: 'تسجيل الدخول', splashRegisterBtn: 'إنشاء حساب جديد', splashSkip: 'تصفّح كزائر',
     splashSubLoggedIn: 'توجد منشورات جديدة بانتظارك', splashContinue: 'متابعة', splashTapHint: 'اضغط في أي مكان للمتابعة',
@@ -42,8 +42,8 @@ const LANG = {
     storyCaptionPh: 'اكتب تعليقاً (اختياري)...', storyPublish: 'نشر القصة',
     storyDeleteConfirm: 'حذف هذه القصة؟', storyExpiresNote: 'تختفي القصة تلقائياً بعد 24 ساعة',
     storyUploadHint: 'اختر صورة أو فيديو للقصة', yourStory: 'قصتك',
-    imageTooLarge: 'الصورة كبيرة جدًا، الرجاء اختيار صورة أصغر من 8MB',
-    wallpaperVideoTooLarge: 'حجم فيديو الخلفية يجب ألا يتجاوز 20 ميغابايت', wallpaperVideoBadType: 'صيغة الفيديو غير مدعومة، استخدم MP4 أو WebM',
+    imageTooLarge: 'الصورة كبيرة جدًا، الرجاء اختيار صورة أصغر من 30MB',
+    wallpaperVideoTooLarge: 'حجم فيديو الخلفية يجب ألا يتجاوز 30 ميغابايت', wallpaperVideoBadType: 'صيغة الفيديو غير مدعومة، استخدم MP4 أو WebM',
     reactLike:'أعجبني', reactLove:'أحببته', reactHaha:'أضحكني', reactSad:'أحزنني', reactAngry:'أغضبني',
     genericFail:'فشل', cantConnect:'تعذر الاتصال', enter2FACode:'أدخل كود المصادقة', wrongCode:'كود غير صحيح',
     legalConsentRequired:'يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة.',
@@ -76,8 +76,8 @@ const LANG = {
     copyLink: 'Link copied', verifyRequest: 'Verification request sent', verifyPending: 'Your request is pending',
     deleteConfirm: 'Delete this post?', deleteComment: 'Delete this comment?',
     sortLatest: 'Latest', sortPopular: 'Most Popular', sortRandom: 'Random',
-    downloadAndroid: 'Download Android App', fileTooLarge: 'File exceeds 25MB limit',
-    invalidFile: 'Only JPG images and MP4 videos are allowed',
+    downloadAndroid: 'Download Android App', fileTooLarge: 'File exceeds 30MB limit',
+    invalidFile: 'Any image or video format is allowed',
     splashWelcomeTitle: 'Welcome to Hostaka', splashWelcomeSub: 'Log in or create a new account to join the community',
     splashLoginBtn: 'Log In', splashRegisterBtn: 'Create Account', splashSkip: 'Browse as guest',
     splashSubLoggedIn: 'New posts are waiting for you', splashContinue: 'Continue', splashTapHint: 'Tap anywhere to continue',
@@ -86,8 +86,8 @@ const LANG = {
     storyCaptionPh: 'Write a caption (optional)...', storyPublish: 'Post Story',
     storyDeleteConfirm: 'Delete this story?', storyExpiresNote: 'Stories disappear after 24 hours',
     storyUploadHint: 'Choose a photo or video for your story', yourStory: 'Your Story',
-    imageTooLarge: 'Image is too large, please choose one smaller than 8MB',
-    wallpaperVideoTooLarge: 'Background video must be under 20MB', wallpaperVideoBadType: 'Unsupported video format, use MP4 or WebM',
+    imageTooLarge: 'Image is too large, please choose one smaller than 30MB',
+    wallpaperVideoTooLarge: 'Background video must be under 30MB', wallpaperVideoBadType: 'Unsupported video format, use MP4 or WebM',
     reactLike:'Like', reactLove:'Love', reactHaha:'Haha', reactSad:'Sad', reactAngry:'Angry',
     genericFail:'Failed', cantConnect:'Could not connect', enter2FACode:'Enter the authentication code', wrongCode:'Incorrect code',
     legalConsentRequired:'Please agree to the Terms of Use and Privacy Policy to continue.',
@@ -121,8 +121,8 @@ const LANG = {
     deleteConfirm: 'Supprimer ?', deleteComment: 'Supprimer ce commentaire ?',
     sortLatest: 'Derniers', sortPopular: 'Plus populaires', sortRandom: 'Aléatoire',
     moderationPending: 'Votre publication a été automatiquement mise en attente de révision',
-    downloadAndroid: 'Télécharger l\'app Android', fileTooLarge: 'Fichier dépasse 25 Mo',
-    invalidFile: 'Seules les images JPG et vidéos MP4 sont autorisées',
+    downloadAndroid: 'Télécharger l\'app Android', fileTooLarge: 'Fichier dépasse 30 Mo',
+    invalidFile: 'Tout format d\'image ou de vidéo est autorisé',
     splashWelcomeTitle: 'Bienvenue sur Hostaka', splashWelcomeSub: 'Connectez-vous ou créez un compte pour rejoindre la communauté',
     splashLoginBtn: 'Connexion', splashRegisterBtn: 'Créer un compte', splashSkip: 'Parcourir en invité',
     splashSubLoggedIn: 'De nouvelles publications vous attendent', splashContinue: 'Continuer', splashTapHint: 'Touchez n\'importe où pour continuer'
@@ -146,8 +146,8 @@ const LANG = {
     deleteConfirm: 'Удалить пост?', deleteComment: 'Удалить комментарий?',
     sortLatest: 'Новые', sortPopular: 'Популярные', sortRandom: 'Случайные',
     moderationPending: 'Ваш пост автоматически отправлен на проверку',
-    downloadAndroid: 'Скачать Android-приложение', fileTooLarge: 'Файл превышает 25 МБ',
-    invalidFile: 'Разрешены только JPG и MP4',
+    downloadAndroid: 'Скачать Android-приложение', fileTooLarge: 'Файл превышает 30 МБ',
+    invalidFile: 'Разрешён любой формат изображения или видео',
     splashWelcomeTitle: 'Добро пожаловать в Hostaka', splashWelcomeSub: 'Войдите или создайте новый аккаунт, чтобы присоединиться',
     splashLoginBtn: 'Войти', splashRegisterBtn: 'Создать аккаунт', splashSkip: 'Смотреть как гость',
     splashSubLoggedIn: 'Вас ждут новые посты', splashContinue: 'Продолжить', splashTapHint: 'Нажмите в любом месте, чтобы продолжить'
@@ -171,8 +171,8 @@ const LANG = {
     deleteConfirm: '删除此帖子？', deleteComment: '删除此评论？',
     sortLatest: '最新', sortPopular: '最受欢迎', sortRandom: '随机',
     moderationPending: '您的帖子已被自动暂停，等待审核',
-    downloadAndroid: '下载安卓应用', fileTooLarge: '文件超过25MB',
-    invalidFile: '仅允许 JPG 图片和 MP4 视频',
+    downloadAndroid: '下载安卓应用', fileTooLarge: '文件超过30MB',
+    invalidFile: '允许任何图片或视频格式',
     splashWelcomeTitle: '欢迎来到 Hostaka', splashWelcomeSub: '登录或创建新账户以加入社区',
     splashLoginBtn: '登录', splashRegisterBtn: '创建账户', splashSkip: '以访客身份浏览',
     splashSubLoggedIn: '有新帖子在等着你', splashContinue: '继续', splashTapHint: '点击任意位置继续'
@@ -196,8 +196,8 @@ const LANG = {
     deleteConfirm: 'この投稿を削除しますか？', deleteComment: 'このコメントを削除しますか？',
     sortLatest: '最新', sortPopular: '人気順', sortRandom: 'ランダム',
     moderationPending: '投稿は自動的に審査待ちになりました',
-    downloadAndroid: 'Androidアプリをダウンロード', fileTooLarge: 'ファイルが25MBを超えています',
-    invalidFile: 'JPG画像とMP4動画のみ許可されています',
+    downloadAndroid: 'Androidアプリをダウンロード', fileTooLarge: 'ファイルが30MBを超えています',
+    invalidFile: '任意の画像または動画形式を利用できます',
     splashWelcomeTitle: 'Hostakaへようこそ', splashWelcomeSub: 'ログインするか、新しいアカウントを作成してコミュニティに参加しましょう',
     splashLoginBtn: 'ログイン', splashRegisterBtn: 'アカウント作成', splashSkip: 'ゲストとして閲覧',
     splashSubLoggedIn: '新しい投稿があなたを待っています', splashContinue: '続ける', splashTapHint: 'どこかをタップして続ける'
@@ -306,10 +306,9 @@ const stored = localStorage.getItem('hostaka_user');
 let ME = null;
 let allPosts = [];
 let dropVisible = false;
-let postMediaBase64 = '';
 let postMediaType = ''; // 'image' or 'video'
 let postVideoMeta = { width: 0, height: 0, isReel: false }; // أبعاد الفيديو المختار
-const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25MB
+const MAX_FILE_SIZE = 30 * 1024 * 1024; // 30MB
 
 // يقرأ عرض/ارتفاع الفيديو من الملف نفسه (بدون رفع) لتصنيفه ريلز أو فيديو عادي
 function readVideoDimensions(file){
@@ -490,7 +489,7 @@ async function onWallpaperFile(evt){
 
   if(file.type.startsWith('video/')){
     if(!file.type.match('video/mp4') && !file.type.match('video/webm')){ await hostakaAlert(t('wallpaperVideoBadType')); return; }
-    if(file.size > 20*1024*1024){ await hostakaAlert(t('wallpaperVideoTooLarge')); return; }
+    if(file.size > 30*1024*1024){ await hostakaAlert(t('wallpaperVideoTooLarge')); return; }
     try{
       await wpVideoSet(file);
       // نلتقط إطاراً من الفيديو لاستخدامه كمعاينة صغيرة وكمصدر لتحليل الألوان
@@ -514,7 +513,7 @@ async function onWallpaperFile(evt){
     return;
   }
 
-  if(file.size > 8*1024*1024){ await hostakaAlert(t('imageTooLarge')); return; }
+  if(file.size > 30*1024*1024){ await hostakaAlert(t('imageTooLarge')); return; }
   // اختيار صورة جديدة يلغي أي فيديو خلفية مخزّن سابقاً (كاش) عشان ما يضل محتفظ
   // بملف كبير غير مستخدم بالجهاز
   wpVideoDelete();
@@ -1965,7 +1964,6 @@ function openPostModal(){
   document.getElementById('postMediaPreviewWrap').style.display='none';
   document.getElementById('newPostModalTitle').textContent = t('newPost');
   document.getElementById('publishBtn').textContent = t('publish');
-  postMediaBase64='';
   postMediaType='';
   postMediaFileObj=null;
   loadPostAsOptions();
@@ -1992,12 +1990,12 @@ async function loadPostAsOptions(){
   } catch(e) { /* تجاهل */ }
 }
 
-let postMediaFileObj = null; // نحتفظ بملف الفيديو الأصلي لرفعه مباشرة لاحقاً
+let postMediaFileObj = null; // نحتفظ بالملف الأصلي لرفعه مباشرة إلى جسر Panya
 
 function onPostMedia(e){
   const f = e.target.files[0];
   if (!f) return;
-  
+
   // التحقق من الحجم
   if (f.size > MAX_FILE_SIZE) {
     showToast(t('fileTooLarge'), 'error');
@@ -2005,9 +2003,11 @@ function onPostMedia(e){
     return;
   }
 
-  const isImage = f.type === 'image/jpeg' || f.type === 'image/jpg';
-  const isVideo = f.type.startsWith('video/') && (f.type === 'video/mp4' || f.type === 'video/webm');
-  
+  const kind = (window.HostakaUpload && HostakaUpload.mediaKind(f))
+    || (f.type.startsWith('image/') ? 'image' : f.type.startsWith('video/') ? 'video' : '');
+  const isImage = kind === 'image';
+  const isVideo = kind === 'video';
+
   if (!isImage && !isVideo) {
     showToast(t('invalidFile'), 'error');
     e.target.value = '';
@@ -2015,27 +2015,24 @@ function onPostMedia(e){
   }
 
   postMediaType = isImage ? 'image' : 'video';
-  postMediaFileObj = isVideo ? f : null;
+  postMediaFileObj = f;
   postVideoMeta = { width:0, height:0, isReel:false };
-  const reader = new FileReader();
-  reader.onload = async ev => {
-    postMediaBase64 = ev.target.result;
-    const preview = document.getElementById('postMediaPreview');
-    if (isImage) {
-      preview.innerHTML = `<img src="${postMediaBase64}" alt="${t('imagePreviewAlt')}">`;
-    } else {
-      postVideoMeta = await readVideoDimensions(f);
-      const reelTag = postVideoMeta.isReel ? `<div class="reel-detect-badge">${SVG.reel} <span>${t('reelDetected')}</span></div>` : `<div class="reel-detect-badge">${SVG.reel} <span>${t('willPostAsVideo')}</span></div>`;
-      preview.innerHTML = `<video controls style="max-height:200px;width:100%;"><source src="${postMediaBase64}" type="${f.type}"></video>${reelTag}`;
-    }
-    document.getElementById('postMediaPreviewWrap').style.display = 'block';
-  };
-  reader.readAsDataURL(f);
+  const localUrl = URL.createObjectURL(f);
+  const preview = document.getElementById('postMediaPreview');
+  if (isImage) {
+    preview.innerHTML = `<img src="${localUrl}" alt="${t('imagePreviewAlt')}">`;
+  } else {
+    readVideoDimensions(f).then(meta => {
+      postVideoMeta = meta;
+      const reelTag = meta.isReel ? `<div class="reel-detect-badge">${SVG.reel} <span>${t('reelDetected')}</span></div>` : `<div class="reel-detect-badge">${SVG.reel} <span>${t('willPostAsVideo')}</span></div>`;
+      preview.innerHTML = `<video controls style="max-height:200px;width:100%;"><source src="${localUrl}" type="${f.type}"></video>${reelTag}`;
+    });
+  }
+  document.getElementById('postMediaPreviewWrap').style.display = 'block';
   e.target.value = '';
 }
 
 function removePostMedia(){
-  postMediaBase64 = '';
   postMediaType = '';
   postMediaFileObj = null;
   postVideoMeta = { width:0, height:0, isReel:false };
@@ -2071,47 +2068,17 @@ async function submitPost(){
   const editor = document.getElementById('postEditor');
   const content = editor?.innerHTML?.trim();
   const errEl = document.getElementById('postErr'); errEl.style.display='none';
-  if((!content || content==='<br>') && !postMediaBase64){ errEl.textContent=t('contentOrFileRequired'); errEl.style.display='block'; return; }
+  if((!content || content==='<br>') && !postMediaFileObj){ errEl.textContent=t('contentOrFileRequired'); errEl.style.display='block'; return; }
   const btn=document.getElementById('postBtn'); btn.disabled=true; btn.textContent='...';
   try {
     let imageUrl='', videoUrl='';
-    if(postMediaType === 'image' && postMediaBase64){
-      const up = await apiFetch('/api/upload', 'POST', { image: postMediaBase64 });
-      if (up.url) {
-        imageUrl = up.url;
-      } else {
-        errEl.textContent = up.error || t('uploadFail');
-        errEl.style.display='block';
-        btn.disabled=false; btn.innerHTML=`<span id="publishBtn">${t('publish')}</span>`;
-        return;
-      }
-    } else if (postMediaType === 'video' && postMediaFileObj) {
+    if(postMediaFileObj && (postMediaType === 'image' || postMediaType === 'video')){
       try {
-        // 1) نجيب توقيع رفع مؤقت (signature) من السيرفر عندنا
-        const sig = await apiFetch('/api/upload/video/signature', 'POST', {});
-        if (!sig.signature) throw new Error(sig.error || t('cantPrepVideoUpload'));
-
-        // 2) نرفع الفيديو مباشرة من المتصفح إلى Cloudinary (بدون المرور
-        //    عبر سيرفرلس فنكشن عندنا، تفادياً لحد Vercel على حجم الطلب)
-        const fd = new FormData();
-        fd.append('file', postMediaFileObj);
-        fd.append('api_key', sig.apiKey);
-        fd.append('timestamp', sig.timestamp);
-        fd.append('folder', sig.folder);
-        fd.append('signature', sig.signature);
-        const vRes = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/video/upload`, {
-          method: 'POST',
-          body: fd,
-        });
-        const vData = await vRes.json();
-        if (!vRes.ok || !vData.secure_url) {
-          console.error('Cloudinary video upload failed:', vData.error);
-          reportClientError('cloudinary_video_upload', vData.error);
-          throw new Error(t('videoUploadFail'));
-        }
-        videoUrl = vData.secure_url;
+        const up = await HostakaUpload.uploadFile(postMediaFileObj);
+        if (postMediaType === 'image') imageUrl = up.url;
+        else videoUrl = up.url;
       } catch (upErr) {
-        errEl.textContent = t('videoUploadFail');
+        errEl.textContent = upErr.message || (postMediaType === 'video' ? t('videoUploadFail') : t('uploadFail'));
         errEl.style.display='block';
         btn.disabled=false; btn.innerHTML=`<span id="publishBtn">${t('publish')}</span>`;
         return;
@@ -2120,7 +2087,7 @@ async function submitPost(){
     if (editingPostId) {
       const d = await apiFetch('/api/records/' + editingPostId, 'PUT', {
         content: content || '',
-        image: postMediaType === 'image' ? imageUrl : undefined
+        image: postMediaFileObj && postMediaType === 'image' ? imageUrl : undefined
       });
       if (d.success) {
         closeModal('postModal');
@@ -2158,7 +2125,7 @@ function openEditPost(id){
   const ed = document.getElementById('postEditor');
   if (ed) ed.innerHTML = p.content || '';
   document.getElementById('postErr').style.display = 'none';
-  postMediaBase64 = ''; postMediaFileObj = null;
+  postMediaFileObj = null;
   postMediaType = p.image ? 'image' : '';
   const preview = document.getElementById('postMediaPreviewWrap');
   if (p.image) {
@@ -2269,13 +2236,12 @@ function fmtStoryTime(s){
 }
 
 // ----- إنشاء قصة -----
-let storyMediaBase64 = '';
 let storyMediaType = '';
 let storyMediaFileObj = null;
 
 function openStoryCreate(){
   if (!ME) { openAuth(); return; }
-  storyMediaBase64 = ''; storyMediaType = ''; storyMediaFileObj = null;
+  storyMediaType = ''; storyMediaFileObj = null;
   document.getElementById('storyErr').style.display = 'none';
   document.getElementById('storyCaptionInput').value = '';
   const preview = document.getElementById('storyMediaPreview');
@@ -2290,50 +2256,30 @@ function onStoryMedia(e){
   const f = e.target.files[0];
   if (!f) return;
   if (f.size > MAX_FILE_SIZE) { showToast(t('fileTooLarge'), 'error'); e.target.value=''; return; }
-  const isImage = f.type === 'image/jpeg' || f.type === 'image/jpg' || f.type === 'image/png';
-  const isVideo = f.type.startsWith('video/') && (f.type === 'video/mp4' || f.type === 'video/webm');
+  const kind = (window.HostakaUpload && HostakaUpload.mediaKind(f))
+    || (f.type.startsWith('image/') ? 'image' : f.type.startsWith('video/') ? 'video' : '');
+  const isImage = kind === 'image';
+  const isVideo = kind === 'video';
   if (!isImage && !isVideo) { showToast(t('invalidFile'), 'error'); e.target.value=''; return; }
   storyMediaType = isImage ? 'image' : 'video';
-  storyMediaFileObj = isVideo ? f : null;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    storyMediaBase64 = ev.target.result;
-    document.getElementById('storyUploadPlaceholder').style.display = 'none';
-    const prev = document.getElementById('storyMediaPreview');
-    prev.style.display = 'flex';
-    prev.innerHTML = isImage
-      ? `<img src="${storyMediaBase64}" alt="">`
-      : `<video src="${storyMediaBase64}" controls muted></video>`;
-  };
-  reader.readAsDataURL(f);
+  storyMediaFileObj = f;
+  const localUrl = URL.createObjectURL(f);
+  document.getElementById('storyUploadPlaceholder').style.display = 'none';
+  const prev = document.getElementById('storyMediaPreview');
+  prev.style.display = 'flex';
+  prev.innerHTML = isImage
+    ? `<img src="${localUrl}" alt="">`
+    : `<video src="${localUrl}" controls muted></video>`;
   e.target.value = '';
 }
 
 async function submitStory(){
   const errEl = document.getElementById('storyErr'); errEl.style.display = 'none';
-  if (!storyMediaBase64) { errEl.textContent = t('storyUploadHint'); errEl.style.display = 'block'; return; }
+  if (!storyMediaFileObj) { errEl.textContent = t('storyUploadHint'); errEl.style.display = 'block'; return; }
   const btn = document.getElementById('storyPublishBtn'); btn.disabled = true;
   try {
-    let mediaUrl = '';
-    if (storyMediaType === 'image') {
-      const up = await apiFetch('/api/upload', 'POST', { image: storyMediaBase64 });
-      if (!up.url) throw new Error(up.error || t('uploadFail'));
-      mediaUrl = up.url;
-    } else {
-      const sig = await apiFetch('/api/upload/video/signature', 'POST', {});
-      if (!sig.signature) throw new Error(sig.error || t('cantPrepVideoUpload'));
-      const fd = new FormData();
-      fd.append('file', storyMediaFileObj);
-      fd.append('api_key', sig.apiKey);
-      fd.append('timestamp', sig.timestamp);
-      fd.append('folder', sig.folder);
-      fd.append('signature', sig.signature);
-      const vRes = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/video/upload`, { method:'POST', body: fd });
-      const vData = await vRes.json();
-      if (!vRes.ok || !vData.secure_url) { console.error('Cloudinary video upload failed:', vData.error);
-          reportClientError('cloudinary_video_upload', vData.error); throw new Error(t('videoUploadFail')); }
-      mediaUrl = vData.secure_url;
-    }
+    const up = await HostakaUpload.uploadFile(storyMediaFileObj);
+    const mediaUrl = up.url;
     const caption = document.getElementById('storyCaptionInput').value.trim();
     const d = await apiFetch('/api/stories', 'POST', { media: mediaUrl, media_type: storyMediaType, caption });
     if (d.success) { closeModal('storyCreateModal'); await loadStories(); showToast(t('storyPublish')); }

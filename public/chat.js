@@ -16,7 +16,7 @@ const LANG = {
     reportSent: 'تم إرسال البلاغ، شكراً لك',
     groupName: 'اسم المجموعة *', create: 'إنشاء', cancel: 'إلغاء',
     createGroupTitle: 'إنشاء مجموعة جديدة',
-    sendPlaceholder: 'اكتب رسالة...', attach: 'إرفاق صورة JPG', imageAttached: 'صورة مرفقة',
+    sendPlaceholder: 'اكتب رسالة...', attach: 'إرفاق صورة', imageAttached: 'صورة مرفقة',
     loginRequired: 'يجب تسجيل الدخول', home: 'الرئيسية',
     groupCreated: 'تم إنشاء المجموعة', error: 'فشل',
     noMessages: 'ابدأ المحادثة', today: 'اليوم', yesterday: 'أمس',
@@ -25,11 +25,11 @@ const LANG = {
     reportUser: 'الإبلاغ عن المستخدم', blockUser: 'حظر المستخدم', unblockUser: 'إلغاء حظر المستخدم', deleteConversation: 'حذف المحادثة',
     noMedia: 'لا توجد وسائط', confirmDeleteConversation: 'سيتم حذف كل الرسائل في هذه المحادثة نهائياً. متابعة؟',
     conversationDeleted: 'تم حذف المحادثة', selectChat: 'اختر محادثة من القائمة', seenAt: 'شوهدت',
-    imageTooLarge: 'الصورة كبيرة جدًا، الرجاء اختيار صورة أصغر من 8MB',
+    imageTooLarge: 'الصورة كبيرة جدًا، الرجاء اختيار صورة أصغر من 30MB',
     reportSubjectPrefix: 'إبلاغ عن مستخدم @{u}', reportSentShort: 'تم إرسال البلاغ', sendFail: 'فشل الإرسال',
     loadMsgsError: 'خطأ في تحميل الرسائل', cantConnectServer: 'تعذر الاتصال بالخادم',
     reactSendFail: 'فشل إرسال التفاعل', msgSendFail: 'فشل إرسال الرسالة', longPressToSave: 'اضغط مطولاً على الصورة لحفظها',
-    jpgOnly: 'JPG/JPEG فقط', reasonAbuse: 'إساءة أو تنمر', reasonSpam: 'رسائل مزعجة', reasonFake: 'حساب مزيف أو منتحل', reasonOther: 'سبب آخر',
+    jpgOnly: 'صور فقط', reasonAbuse: 'إساءة أو تنمر', reasonSpam: 'رسائل مزعجة', reasonFake: 'حساب مزيف أو منتحل', reasonOther: 'سبب آخر',
     unblocked: 'تم إلغاء الحظر', blocked: 'تم حظر المستخدم', cantDecrypt: 'تعذر فك تشفير هذه الرسالة'
   },
   en: {
@@ -46,7 +46,7 @@ const LANG = {
     reportSent: 'Report sent, thank you',
     groupName: 'Group name *', create: 'Create', cancel: 'Cancel',
     createGroupTitle: 'Create New Group',
-    sendPlaceholder: 'Type a message...', attach: 'Attach JPG image', imageAttached: 'Image attached',
+    sendPlaceholder: 'Type a message...', attach: 'Attach image', imageAttached: 'Image attached',
     loginRequired: 'Please login', home: 'Home',
     groupCreated: 'Group created', error: 'Failed',
     noMessages: 'Start the conversation', today: 'Today', yesterday: 'Yesterday',
@@ -55,11 +55,11 @@ const LANG = {
     reportUser: 'Report user', blockUser: 'Block user', unblockUser: 'Unblock user', deleteConversation: 'Delete conversation',
     noMedia: 'No media yet', confirmDeleteConversation: 'All messages in this conversation will be permanently deleted. Continue?',
     conversationDeleted: 'Conversation deleted', selectChat: 'Select a conversation from the list', seenAt: 'Seen',
-    imageTooLarge: 'Image is too large, please choose one smaller than 8MB',
+    imageTooLarge: 'Image is too large, please choose one smaller than 30MB',
     reportSubjectPrefix: 'Report on user @{u}', reportSentShort: 'Report sent', sendFail: 'Failed to send',
     loadMsgsError: 'Error loading messages', cantConnectServer: 'Could not connect to the server',
     reactSendFail: 'Failed to send reaction', msgSendFail: 'Failed to send message', longPressToSave: 'Press and hold the image to save it',
-    jpgOnly: 'JPG/JPEG only', reasonAbuse: 'Abuse or harassment', reasonSpam: 'Spam messages', reasonFake: 'Fake or impersonation account', reasonOther: 'Other reason',
+    jpgOnly: 'Images only', reasonAbuse: 'Abuse or harassment', reasonSpam: 'Spam messages', reasonFake: 'Fake or impersonation account', reasonOther: 'Other reason',
     unblocked: 'Unblocked', blocked: 'User blocked', cantDecrypt: 'Unable to decrypt this message'
   },
   fr: {
@@ -71,7 +71,7 @@ const LANG = {
     you: 'Vous', admin: 'Admin', member: 'Membre',
     groupName: 'Nom du groupe *', create: 'Créer', cancel: 'Annuler',
     createGroupTitle: 'Nouveau groupe',
-    sendPlaceholder: 'Écrivez...', attach: 'Joindre JPG', imageAttached: 'Image jointe',
+    sendPlaceholder: 'Écrivez...', attach: 'Joindre une image', imageAttached: 'Image jointe',
     loginRequired: 'Connectez-vous', home: 'Accueil',
     groupCreated: 'Groupe créé', error: 'Échec',
     noMessages: 'Démarrez la conversation', today: "Aujourd'hui", yesterday: 'Hier'
@@ -85,7 +85,7 @@ const LANG = {
     you: 'Вы', admin: 'Админ', member: 'Участник',
     groupName: 'Название *', create: 'Создать', cancel: 'Отмена',
     createGroupTitle: 'Создать группу',
-    sendPlaceholder: 'Напишите...', attach: 'Прикрепить JPG', imageAttached: 'Изображение',
+    sendPlaceholder: 'Напишите...', attach: 'Прикрепить изображение', imageAttached: 'Изображение',
     loginRequired: 'Войдите', home: 'Главная',
     groupCreated: 'Группа создана', error: 'Ошибка',
     noMessages: 'Начните чат', today: 'Сегодня', yesterday: 'Вчера'
@@ -206,7 +206,7 @@ function openWallpaperModal(){
 async function onWallpaperFile(evt){
   const file = evt.target.files && evt.target.files[0];
   if(!file) return;
-  if(file.size > 8*1024*1024){ await hostakaAlert(t('imageTooLarge')); return; }
+  if(file.size > 30*1024*1024){ await hostakaAlert(t('imageTooLarge')); return; }
   const reader = new FileReader();
   reader.onload = () => {
     const img = new Image();
@@ -388,7 +388,7 @@ let conversations = [];
 let groups = [];
 let pollTimer = null;
 let msgReactions = {};
-let chatImgBase64 = '';
+let chatImgFile = null;
 
 function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -977,7 +977,7 @@ async function openChat(username) {
     </div>
     <div class="input-area">
       <button class="btn-attach" onclick="document.getElementById('chatImgFile').click()" title="${t('attach')}">${SVG.attach}</button>
-      <input type="file" id="chatImgFile" accept=".jpg,.jpeg,image/jpeg" style="display:none;" onchange="onChatImg(event)">
+      <input type="file" id="chatImgFile" accept="image/*" style="display:none;" onchange="onChatImg(event)">
       <button class="btn-attach femoji-trigger-btn" id="chatEmojiBtn" title="Emoji"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
       <textarea class="msg-input" id="msgInput" placeholder="${t('sendPlaceholder')}" rows="1" onkeydown="onKey(event)" oninput="autoResize(this);pingTyping()"></textarea>
       <button class="send-btn" id="sendBtn" onclick="sendMsg()">${SVG.send}</button>
@@ -1220,18 +1220,17 @@ async function reactMsg(e, mid, emoji) {
 function onChatImg(e) {
   const f = e.target.files[0];
   if (!f) return;
-  if (!f.type.match('image/jpeg')) { showToast(t('jpgOnly'), 'error'); return; }
-  const r = new FileReader();
-  r.onload = ev => {
-    chatImgBase64 = ev.target.result;
-    document.getElementById('imgPreviewThumb').src = chatImgBase64;
-    document.getElementById('imgPreviewBar').style.display = 'flex';
-  };
-  r.readAsDataURL(f);
+  if (f.size > 30 * 1024 * 1024) { showToast(t('imageTooLarge'), 'error'); e.target.value = ''; return; }
+  const kind = (window.HostakaUpload && HostakaUpload.mediaKind(f))
+    || (f.type.startsWith('image/') ? 'image' : '');
+  if (kind !== 'image') { showToast(t('jpgOnly'), 'error'); e.target.value = ''; return; }
+  chatImgFile = f;
+  document.getElementById('imgPreviewThumb').src = URL.createObjectURL(f);
+  document.getElementById('imgPreviewBar').style.display = 'flex';
   e.target.value = '';
 }
 function removeChatImg() {
-  chatImgBase64 = '';
+  chatImgFile = null;
   document.getElementById('imgPreviewBar').style.display = 'none';
 }
 
@@ -1314,7 +1313,7 @@ async function deleteMsg(e, mid){
 async function sendMsg() {
   const input = document.getElementById('msgInput');
   const content = input?.value.trim() || '';
-  if (!content && !chatImgBase64) return;
+  if (!content && !chatImgFile) return;
   stopTyping();
 
   if (editingMsgId) {
@@ -1337,9 +1336,9 @@ async function sendMsg() {
   document.getElementById('sendBtn').disabled = true;
   try {
     let imageUrl = '';
-    if (chatImgBase64) {
-      const up = await apiFetch('/api/upload', 'POST', { image: chatImgBase64 });
-      if (up.url) imageUrl = up.url;
+    if (chatImgFile) {
+      const up = await HostakaUpload.uploadFile(chatImgFile);
+      imageUrl = up.url;
       removeChatImg();
     }
     const replyTo = replyingToMsgId;

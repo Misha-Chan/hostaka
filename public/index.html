@@ -264,7 +264,7 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
         <span id="attachMediaText" data-i18n="profile.media">Media</span>
       </button>
-      <input type="file" id="postMediaFile" accept=".jpg,.jpeg,image/jpeg,.mp4,.webm,.mov,.avi,.mkv,.ogg,video/*" style="display:none;" onchange="onPostMedia(event)">
+      <input type="file" id="postMediaFile" accept="image/*,video/*" style="display:none;" onchange="onPostMedia(event)">
       <button class="fmt-btn femoji-trigger-btn" id="postEmojiBtn" data-i18n-title="profile.emoji" title="Emoji"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
     </div>
     <div class="fg">
@@ -339,7 +339,7 @@
       <div id="storyUploadPlaceholder" class="story-upload-placeholder"></div>
       <div id="storyMediaPreview" class="story-media-preview" style="display:none;"></div>
     </div>
-    <input type="file" id="storyMediaFile" accept=".jpg,.jpeg,image/jpeg,.mp4,.webm,video/*" style="display:none;" onchange="onStoryMedia(event)">
+    <input type="file" id="storyMediaFile" accept="image/*,video/*" style="display:none;" onchange="onStoryMedia(event)">
     <div class="fg" style="margin-top:12px;">
       <input type="text" id="storyCaptionInput" placeholder="Write a caption (optional)..." data-i18n-placeholder="index.writeCaption" maxlength="120">
     </div>
@@ -385,7 +385,7 @@
       <span data-i18n="shiziai.wallpaperTitle">Platform background</span>
     </div>
     <p style="color:var(--muted);font-size:0.82rem;line-height:1.7;margin-bottom:16px;" data-i18n="index.wallpaperDescLong">Choose your own background image — the platform's colors (buttons, interactions, avatars) will automatically adapt to the image's colors for a cohesive visual experience.</p>
-    <p style="color:var(--muted);font-size:0.74rem;line-height:1.6;margin:-10px 0 16px;opacity:0.8;" data-i18n="index.wallpaperVideoNote">You can also choose a background video (MP4/WebM, up to 20MB). It's cached only on this device/browser and isn't uploaded anywhere.</p>
+    <p style="color:var(--muted);font-size:0.74rem;line-height:1.6;margin:-10px 0 16px;opacity:0.8;" data-i18n="index.wallpaperVideoNote">You can also choose a background video (MP4/WebM, up to 30MB). It's cached only on this device/browser and isn't uploaded anywhere.</p>
 
     <div id="wallpaperPreviewBox" style="width:100%;height:120px;border-radius:16px;border:1px solid var(--border);background:var(--input-bg);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.8rem;margin-bottom:16px;overflow:hidden;">
       <span id="wallpaperPreviewEmpty" data-i18n="shiziai.noWallpaper">No background set</span>
@@ -452,6 +452,7 @@
 <div id="siteFooter"></div>
 
   <script src="/shared.js" defer></script>
+  <script src="/upload-bridge.js" defer></script>
   <script src="/index.js" defer></script>
   <script src="/themes.js" defer></script>
 </body>

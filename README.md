@@ -82,7 +82,7 @@
 | المصادقة | JWT, bcryptjs, TOTP (`otplib`) + QR (`qrcode`) |
 | الذكاء الاصطناعي | Google Gemini API |
 | البريد | Resend |
-| رفع الوسائط | Cloudinary (فيديو وصور) + ImgBB (صور) |
+| رفع الوسائط | جسر Panya (صور وفيديو، رفع مباشر من المتصفح حتى 30MB) |
 | صور المعاينة (OG) | `@napi-rs/canvas` |
 | التحليلات | `@vercel/analytics` + جداول زيارات داخلية |
 | الواجهة | HTML/CSS/JS بدون إطار، Fluent Emoji (مايكروسوفت) |
@@ -146,8 +146,8 @@ npm start                 # أو: npm run dev
 | `ADMIN_EMAIL` / `ADMIN_PASS` | حساب المدير الأساسي | ✅ |
 | `RESEND_API_KEY` | مفتاح Resend لإرسال أكواد التأكيد | ✅ |
 | `RESEND_FROM_EMAIL` | عنوان المرسِل، مثل `Hostaka <no-reply@yourdomain.com>` | ✅ |
-| `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | رفع الفيديو والوسائط (أو `CLOUDINARY_URL` بدلاً منها) | للوسائط |
-| `IMGBB_API_KEY` | رفع الصور عبر ImgBB | للصور |
+| `PANYA_API_BASE` | عنوان واجهة جسر Panya (افتراضياً `https://panya-api.panya-hostaka.workers.dev/panya/api`) | اختياري |
+| `PANYA_UPLOAD_URL` | عنوان رفع Panya (افتراضياً `PANYA_API_BASE/upload`) | اختياري |
 | `GEMINI_API_KEY` | تفعيل محادثة شيزي | لشيزي |
 | `MODERATION_ENABLED` | تشغيل/تعطيل الفلترة التلقائية (`0` لتعطيلها) | اختياري |
 | `MODERATION_AUTO_SUSPEND` | `1` لتعليق المحتوى المخالف تلقائياً، و`0` لتسجيله كبلاغ فقط | اختياري |
@@ -157,6 +157,8 @@ npm start                 # أو: npm run dev
 متغيرات اختيارية لربط المنظومة (لها قيم افتراضية): `ORBITHUB_BASE`، `CONSOLE_BASE`، `AETHERCAST_BASE`، `APPS_BASE`، `WIKI_BASE`. وربط Google Drive للنسخ الاحتياطي يحتاج إعداد بيانات اعتماد Google على الخادم.
 
 > ⚠️ لا ترفع ملف `.env` إلى GitHub أبداً (مُستثنى في `.gitignore`).
+
+> ملاحظة الوسائط: كل الرفوعات الجديدة تذهب إلى جسر Panya مباشرة من المتصفح (لتجاوز حد جسم الطلب في Vercel). روابط ImgBB وCloudinary القديمة المخزّنة في قاعدة البيانات تبقى كما هي وتُعرض بشكل طبيعي، ولا يوجد أي حذف أو ترحيل قسري لها.
 
 ## النشر على Vercel
 
@@ -180,7 +182,7 @@ npm start                 # أو: npm run dev
 | `/api/reels` | الريلز العمودية مرتبة بخوارزمية `for_you` |
 | `/api/admin/moderation/scan` | فحص المحتوى القديم بالفلترة التلقائية (dry-run افتراضياً) |
 | `/api/stories` | القصص ومشاهداتها |
-| `/api/videos`, `/api/upload` | الفيديو ورفع الوسائط |
+| `/api/videos`, `/api/upload`, `/api/upload/config` | الفيديو ورفع الوسائط عبر جسر Panya |
 | `/api/saved`, `/api/save-collections` | المحفوظات ومجموعاتها |
 | `/api/pages` | الصفحات/القنوات |
 | `/api/users`, `/api/user`, `/api/profile` | المستخدمون والملفات الشخصية |

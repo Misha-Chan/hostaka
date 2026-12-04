@@ -23,7 +23,7 @@ const LANG = {
     pleaseLogin: 'يجب تسجيل الدخول لعرض ملفك الشخصي',
     home: 'الرئيسية', shareLink: 'مشاركة الرابط', linkCopied: 'تم نسخ الرابط',
     saveSuccess: 'تم الحفظ بنجاح', saveError: 'فشل الحفظ',
-    connectionError: 'تعذر الاتصال', coverJpg: 'يُقبل JPG/JPEG فقط للغلاف', coverVideoTooLarge: 'حجم فيديو الغلاف يجب ألا يتجاوز 5 ميغابايت', coverVideoUploadFail: 'تعذر رفع فيديو الغلاف',
+    connectionError: 'تعذر الاتصال', coverJpg: 'يُقبل أي نوع صورة أو فيديو للغلاف', coverVideoTooLarge: 'حجم فيديو الغلاف يجب ألا يتجاوز 30 ميغابايت', coverVideoUploadFail: 'تعذر رفع فيديو الغلاف',
     followers: 'متابعون', following: 'يتابع', follow: 'متابعة', unfollow: 'إلغاء المتابعة',
     followError: 'حدث خطأ أثناء المتابعة', followersList: 'المتابعون', followingList: 'المتابَعين',
     noFollowers: 'لا يوجد متابعون', noFollowing: 'لا يتابع أحداً',
@@ -71,7 +71,7 @@ const LANG = {
     pleaseLogin: 'Please login to view your profile',
     home: 'Home', shareLink: 'Share link', linkCopied: 'Link copied',
     saveSuccess: 'Saved successfully', saveError: 'Save failed',
-    connectionError: 'Connection error', coverJpg: 'JPG/JPEG only for cover', coverVideoTooLarge: 'Cover video must be under 5MB', coverVideoUploadFail: 'Failed to upload cover video',
+    connectionError: 'Connection error', coverJpg: 'Any image or video format is allowed for the cover', coverVideoTooLarge: 'Cover video must be under 30MB', coverVideoUploadFail: 'Failed to upload cover video',
     followers: 'Followers', following: 'Following', follow: 'Follow', unfollow: 'Unfollow',
     followError: 'Error while following', followersList: 'Followers', followingList: 'Following',
     noFollowers: 'No followers yet', noFollowing: 'Not following anyone',
@@ -119,7 +119,7 @@ const LANG = {
     pleaseLogin: 'Connectez-vous pour voir votre profil',
     home: 'Accueil', shareLink: 'Partager le lien', linkCopied: 'Lien copié',
     saveSuccess: 'Enregistré', saveError: 'Échec',
-    connectionError: 'Erreur de connexion', coverJpg: 'JPG/JPEG uniquement', coverVideoTooLarge: 'La vidéo de couverture doit faire moins de 5 Mo', coverVideoUploadFail: "Échec de l'envoi de la vidéo de couverture",
+    connectionError: 'Erreur de connexion', coverJpg: 'Tout format d\'image ou de vidéo est autorisé', coverVideoTooLarge: 'La vidéo de couverture doit faire moins de 30 Mo', coverVideoUploadFail: "Échec de l'envoi de la vidéo de couverture",
     followers: 'Abonnés', following: 'Abonnements', follow: 'Suivre', unfollow: 'Ne plus suivre',
     followError: 'Erreur lors du suivi', followersList: 'Abonnés', followingList: 'Abonnements',
     noFollowers: 'Aucun abonné', noFollowing: 'Aucun abonnement',
@@ -134,7 +134,7 @@ const LANG = {
     pleaseLogin: 'Войдите, чтобы просмотреть профиль',
     home: 'Главная', shareLink: 'Поделиться ссылкой', linkCopied: 'Ссылка скопирована',
     saveSuccess: 'Сохранено', saveError: 'Ошибка',
-    connectionError: 'Ошибка соединения', coverJpg: 'Только JPG/JPEG', coverVideoTooLarge: 'Видео обложки должно быть менее 5 МБ', coverVideoUploadFail: 'Не удалось загрузить видео обложки',
+    connectionError: 'Ошибка соединения', coverJpg: 'Разрешён любой формат изображения или видео', coverVideoTooLarge: 'Видео обложки должно быть менее 30 МБ', coverVideoUploadFail: 'Не удалось загрузить видео обложки',
     followers: 'Подписчики', following: 'Подписки', follow: 'Подписаться', unfollow: 'Отписаться',
     followError: 'Ошибка при подписке', followersList: 'Подписчики', followingList: 'Подписки',
     noFollowers: 'Нет подписчиков', noFollowing: 'Нет подписок',
@@ -149,7 +149,7 @@ const LANG = {
     pleaseLogin: '请登录查看您的个人资料',
     home: '首页', shareLink: '分享链接', linkCopied: '链接已复制',
     saveSuccess: '保存成功', saveError: '保存失败',
-    connectionError: '连接错误', coverJpg: '仅支持 JPG/JPEG', coverVideoTooLarge: '封面视频不能超过 5MB', coverVideoUploadFail: '封面视频上传失败',
+    connectionError: '连接错误', coverJpg: '允许任何图片或视频格式', coverVideoTooLarge: '封面视频不能超过 30MB', coverVideoUploadFail: '封面视频上传失败',
     followers: '关注者', following: '正在关注', follow: '关注', unfollow: '取消关注',
     followError: '关注出错', followersList: '关注者', followingList: '正在关注',
     noFollowers: '暂无关注者', noFollowing: '未关注任何人',
@@ -164,7 +164,7 @@ const LANG = {
     pleaseLogin: 'ログインしてプロフィールを表示',
     home: 'ホーム', shareLink: 'リンクを共有', linkCopied: 'リンクをコピーしました',
     saveSuccess: '保存しました', saveError: '保存に失敗しました',
-    connectionError: '接続エラー', coverJpg: 'JPG/JPEGのみ対応', coverVideoTooLarge: 'カバー動画は5MB未満にしてください', coverVideoUploadFail: 'カバー動画のアップロードに失敗しました',
+    connectionError: '接続エラー', coverJpg: '任意の画像または動画形式を利用できます', coverVideoTooLarge: 'カバー動画は30MB未満にしてください', coverVideoUploadFail: 'カバー動画のアップロードに失敗しました',
     followers: 'フォロワー', following: 'フォロー中', follow: 'フォロー', unfollow: 'フォロー解除',
     followError: 'フォロー中にエラーが発生しました', followersList: 'フォロワー', followingList: 'フォロー中',
     noFollowers: 'フォロワーはいません', noFollowing: 'フォローしている人はいません',
@@ -182,8 +182,8 @@ const getToken = () => localStorage.getItem('hostaka_token') || '';
 const urlParams = new URLSearchParams(location.search);
 const viewUsername = urlParams.get('u');
 let ME = null;
-let newAvBase64 = '';
-let newCoverBase64 = '';
+let newAvatarFile = null; // ملف الصورة الشخصية الجديد (يُرفع فعلياً عند الحفظ)
+let newCoverImageFile = null; // ملف صورة الغلاف الجديد
 let newCoverVideoFile = null; // ملف فيديو الغلاف الجديد (يُرفع فعلياً عند الحفظ)
 let newCoverType = null; // 'image' | 'video' | null (بلا تغيير)
 let currentTab = 'posts';
@@ -1092,12 +1092,11 @@ async function togglePinPost(id){
 // ============================================================
 //  Create a new post (media + formatting + privacy + scheduling)
 // ============================================================
-let postMediaBase64 = '';
 let postMediaType = '';
 let postMediaFileObj = null;
 let postVideoMeta = { width:0, height:0, isReel:false };
 let selectedPostPrivacy = 'public';
-const MAX_FILE_SIZE = 25 * 1024 * 1024;
+const MAX_FILE_SIZE = 30 * 1024 * 1024;
 
 function readVideoDimensions(file){
   return new Promise((resolve) => {
@@ -1120,7 +1119,7 @@ function openPostModal(){
   if(ed) ed.innerHTML='';
   document.getElementById('postErr').style.display='none';
   document.getElementById('postMediaPreviewWrap').style.display='none';
-  postMediaBase64=''; postMediaType=''; postMediaFileObj=null;
+  postMediaType=''; postMediaFileObj=null;
   selectedPostPrivacy = 'public';
   document.querySelectorAll('#privacyChoices .privacy-opt').forEach(b=>b.classList.toggle('active', b.dataset.privacy==='public'));
   const sched = document.getElementById('postScheduleInput');
@@ -1143,31 +1142,31 @@ function onPostMedia(e){
   const f = e.target.files[0];
   if (!f) return;
   if (f.size > MAX_FILE_SIZE) { showToast(t('fileTooBig'), 'error'); e.target.value=''; return; }
-  const isImage = f.type === 'image/jpeg' || f.type === 'image/jpg';
-  const isVideo = f.type.startsWith('video/') && (f.type === 'video/mp4' || f.type === 'video/webm');
+  const kind = (window.HostakaUpload && HostakaUpload.mediaKind(f))
+    || (f.type.startsWith('image/') ? 'image' : f.type.startsWith('video/') ? 'video' : '');
+  const isImage = kind === 'image';
+  const isVideo = kind === 'video';
   if (!isImage && !isVideo) { showToast(t('fileTypeUnsupported'), 'error'); e.target.value=''; return; }
   postMediaType = isImage ? 'image' : 'video';
-  postMediaFileObj = isVideo ? f : null;
+  postMediaFileObj = f;
   postVideoMeta = { width:0, height:0, isReel:false };
-  const reader = new FileReader();
-  reader.onload = async ev => {
-    postMediaBase64 = ev.target.result;
-    const preview = document.getElementById('postMediaPreview');
-    if (isImage) {
-      preview.innerHTML = `<img src="${postMediaBase64}" alt="${t('imagePreviewAlt')}">`;
-    } else {
-      postVideoMeta = await readVideoDimensions(f);
-      const reelTag = postVideoMeta.isReel ? `<div class="reel-detect-badge">${SVG.reel} <span>${t('willPostAsReel')}</span></div>` : `<div class="reel-detect-badge">${SVG.reel} <span>${t('willPostAsVideo')}</span></div>`;
-      preview.innerHTML = `<video controls style="max-height:200px;width:100%;"><source src="${postMediaBase64}" type="${f.type}"></video>${reelTag}`;
-    }
-    document.getElementById('postMediaPreviewWrap').style.display = 'block';
-  };
-  reader.readAsDataURL(f);
+  const localUrl = URL.createObjectURL(f);
+  const preview = document.getElementById('postMediaPreview');
+  if (isImage) {
+    preview.innerHTML = `<img src="${localUrl}" alt="${t('imagePreviewAlt')}">`;
+  } else {
+    readVideoDimensions(f).then(meta => {
+      postVideoMeta = meta;
+      const reelTag = meta.isReel ? `<div class="reel-detect-badge">${SVG.reel} <span>${t('willPostAsReel')}</span></div>` : `<div class="reel-detect-badge">${SVG.reel} <span>${t('willPostAsVideo')}</span></div>`;
+      preview.innerHTML = `<video controls style="max-height:200px;width:100%;"><source src="${localUrl}" type="${f.type}"></video>${reelTag}`;
+    });
+  }
+  document.getElementById('postMediaPreviewWrap').style.display = 'block';
   e.target.value = '';
 }
 
 function removePostMedia(){
-  postMediaBase64=''; postMediaType=''; postMediaFileObj=null;
+  postMediaType=''; postMediaFileObj=null;
   postVideoMeta = { width:0, height:0, isReel:false };
   document.getElementById('postMediaPreviewWrap').style.display = 'none';
 }
@@ -1201,35 +1200,19 @@ async function submitPost(){
   const editor = document.getElementById('postEditor');
   const content = editor?.innerHTML?.trim();
   const errEl = document.getElementById('postErr'); errEl.style.display='none';
-  if((!content || content==='<br>') && !postMediaBase64){ errEl.textContent=t('contentOrFileRequired'); errEl.style.display='block'; return; }
+  if((!content || content==='<br>') && !postMediaFileObj){ errEl.textContent=t('contentOrFileRequired'); errEl.style.display='block'; return; }
   const btn=document.getElementById('postBtn'); btn.disabled=true;
   const scheduleVal = document.getElementById('postScheduleInput')?.value || '';
   try {
     let imageUrl='', videoUrl='';
-    if(postMediaType === 'image' && postMediaBase64){
-      const up = await apiFetch('/api/upload', 'POST', { image: postMediaBase64 });
-      if (up.url) { imageUrl = up.url; }
-      else {
-        errEl.textContent = up.error || t('uploadFail'); errEl.style.display='block';
-        btn.disabled=false; return;
-      }
-    } else if (postMediaType === 'video' && postMediaFileObj) {
+    if(postMediaFileObj && (postMediaType === 'image' || postMediaType === 'video')){
       try {
-        const sig = await apiFetch('/api/upload/video/signature', 'POST', {});
-        if (!sig.signature) throw new Error(sig.error || t('cantPrepVideoUpload'));
-        const fd = new FormData();
-        fd.append('file', postMediaFileObj);
-        fd.append('api_key', sig.apiKey);
-        fd.append('timestamp', sig.timestamp);
-        fd.append('folder', sig.folder);
-        fd.append('signature', sig.signature);
-        const vRes = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/video/upload`, { method:'POST', body:fd });
-        const vData = await vRes.json();
-        if (!vRes.ok || !vData.secure_url) { console.error('Cloudinary video upload failed:', vData.error);
-          reportClientError('cloudinary_video_upload', vData.error); throw new Error(t('videoUploadFail')); }
-        videoUrl = vData.secure_url;
+        const up = await HostakaUpload.uploadFile(postMediaFileObj);
+        if (postMediaType === 'image') imageUrl = up.url;
+        else videoUrl = up.url;
       } catch (upErr) {
-        errEl.textContent = t('videoUploadFail'); errEl.style.display='block';
+        errEl.textContent = upErr.message || (postMediaType === 'video' ? t('videoUploadFail') : t('uploadFail'));
+        errEl.style.display='block';
         btn.disabled=false; return;
       }
     }
@@ -1426,37 +1409,40 @@ function renderUserList(container, users, emptyMsg) {
 function onAvatar(e) {
   const f = e.target.files[0];
   if (!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    newAvBase64 = ev.target.result;
-    const el = document.getElementById('avBig');
-    if (el) el.innerHTML = `<img src="${newAvBase64}" alt=""><div class="av-overlay">${SVG.camera}</div>`;
-  };
-  r.readAsDataURL(f);
+  if (f.size > MAX_FILE_SIZE) { showToast(t('fileTooBig'), 'error'); e.target.value=''; return; }
+  if ((window.HostakaUpload && HostakaUpload.mediaKind(f)) !== 'image') {
+    showToast(t('fileTypeUnsupported'), 'error'); e.target.value=''; return;
+  }
+  newAvatarFile = f;
+  const localUrl = URL.createObjectURL(f);
+  const el = document.getElementById('avBig');
+  if (el) el.innerHTML = `<img src="${localUrl}" alt=""><div class="av-overlay">${SVG.camera}</div>`;
+  e.target.value = '';
 }
 
 function onCover(e) {
   const f = e.target.files[0];
   if (!f) return;
-  const isVideo = f.type.startsWith('video/');
-  if (isVideo) {
-    if (!f.type.match('video/mp4') && !f.type.match('video/webm')) { showToast(t('coverJpg'), 'error'); e.target.value=''; return; }
-    if (f.size > 5 * 1024 * 1024) { showToast(t('coverVideoTooLarge'), 'error'); e.target.value=''; return; }
-    newCoverVideoFile = f;
-    newCoverBase64 = '';
-    newCoverType = 'video';
-    // معاينة محلية فورية عبر object URL (بدون رفع فعلي — الرفع فقط عند الحفظ)
-    const localUrl = URL.createObjectURL(f);
-    renderCover(localUrl, true, 'video');
-    e.target.value = '';
+  const kind = (window.HostakaUpload && HostakaUpload.mediaKind(f))
+    || (f.type.startsWith('image/') ? 'image' : f.type.startsWith('video/') ? 'video' : '');
+  if (!kind) { showToast(t('coverJpg'), 'error'); e.target.value=''; return; }
+  if (f.size > MAX_FILE_SIZE) {
+    showToast(t(kind === 'video' ? 'coverVideoTooLarge' : 'fileTooBig'), 'error');
+    e.target.value='';
     return;
   }
-  if (!f.type.match('image/jpeg')) { showToast(t('coverJpg'), 'error'); e.target.value=''; return; }
-  newCoverVideoFile = null;
-  newCoverType = 'image';
-  const r = new FileReader();
-  r.onload = ev => { newCoverBase64 = ev.target.result; renderCover(newCoverBase64, true, 'image'); };
-  r.readAsDataURL(f);
+  const localUrl = URL.createObjectURL(f);
+  if (kind === 'video') {
+    newCoverVideoFile = f;
+    newCoverImageFile = null;
+    newCoverType = 'video';
+    renderCover(localUrl, true, 'video');
+  } else {
+    newCoverVideoFile = null;
+    newCoverImageFile = f;
+    newCoverType = 'image';
+    renderCover(localUrl, true, 'image');
+  }
   e.target.value = '';
 }
 
@@ -1477,35 +1463,38 @@ async function save() {
     let avatarUrl = ME?.avatar || '';
     let coverUrl = ME?.cover || '';
     let coverType = ME?.cover_type || 'image';
-    if (newAvBase64) {
-      const up = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ image: newAvBase64 }) });
-      const ud = await up.json();
-      if (ud.url) avatarUrl = ud.url;
-    }
-    if (newCoverBase64) {
-      const up = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify({ image: newCoverBase64 }) });
-      const ud = await up.json();
-      if (ud.url) { coverUrl = ud.url; coverType = 'image'; }
-    } else if (newCoverVideoFile) {
-      // فيديو الغلاف: نفس أسلوب رفع فيديو المنشورات (توقيع من عندنا ثم رفع
-      // مباشر من المتصفح لـ Cloudinary)، تم التأكد من الحجم (5 ميغا) عند الاختيار
+    if (newAvatarFile) {
       try {
-        const sig = await fetch('/api/upload/video/signature', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: '{}' }).then(r => r.json());
-        if (!sig.signature) throw new Error(sig.error || 'no signature');
-        const fd = new FormData();
-        fd.append('file', newCoverVideoFile);
-        fd.append('api_key', sig.apiKey);
-        fd.append('timestamp', sig.timestamp);
-        fd.append('folder', sig.folder);
-        fd.append('signature', sig.signature);
-        const vRes = await fetch(`https://api.cloudinary.com/v1_1/${sig.cloudName}/video/upload`, { method: 'POST', body: fd });
-        const vData = await vRes.json();
-        if (!vRes.ok || !vData.secure_url) throw new Error(vData.error?.message || 'upload failed');
-        coverUrl = vData.secure_url;
+        const up = await HostakaUpload.uploadFile(newAvatarFile);
+        avatarUrl = up.url;
+      } catch (upErr) {
+        errEl.textContent = upErr.message || t('uploadFail');
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = t('save');
+        return;
+      }
+    }
+    if (newCoverImageFile) {
+      try {
+        const up = await HostakaUpload.uploadFile(newCoverImageFile);
+        coverUrl = up.url;
+        coverType = 'image';
+      } catch (upErr) {
+        errEl.textContent = upErr.message || t('uploadFail');
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = t('save');
+        return;
+      }
+    } else if (newCoverVideoFile) {
+      try {
+        const up = await HostakaUpload.uploadFile(newCoverVideoFile);
+        coverUrl = up.url;
         coverType = 'video';
       } catch (upErr) {
         reportClientError('cover_video_upload', upErr?.message || upErr);
-        errEl.textContent = t('coverVideoUploadFail');
+        errEl.textContent = upErr.message || t('coverVideoUploadFail');
         errEl.style.display = 'block';
         btn.disabled = false;
         btn.textContent = t('save');
@@ -1518,8 +1507,8 @@ async function save() {
       try { const u = JSON.parse(localStorage.getItem('hostaka_user') || '{}'); u.avatar = avatarUrl; u.display_name = display_name; localStorage.setItem('hostaka_user', JSON.stringify(u)); } catch (e) {}
       okEl.textContent = t('saveSuccess');
       okEl.style.display = 'block';
-      newAvBase64 = '';
-      newCoverBase64 = '';
+      newAvatarFile = null;
+      newCoverImageFile = null;
       newCoverVideoFile = null;
       newCoverType = null;
       showToast(t('saveSuccess'));

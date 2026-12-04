@@ -7,7 +7,7 @@ const LANG = {
     deleteMsgConfirm: 'حذف هذه الرسالة؟', reportSent: 'تم إرسال البلاغ، شكراً لك', error: 'حدث خطأ',
     settingsTitle:'إعدادات المجموعة', groupName:'اسم المجموعة *', groupDesc:'وصف المجموعة (اختياري)',
     save:'حفظ', cancel:'إلغاء', leaveGroup:'مغادرة المجموعة', deleteGroup:'حذف المجموعة',
-    addMembersTitle:'إضافة أعضاء', sendPlaceholder:'اكتب رسالة...', attach:'إرفاق صورة JPG',
+    addMembersTitle:'إضافة أعضاء', sendPlaceholder:'اكتب رسالة...', attach:'إرفاق صورة',
     imageAttached:'صورة مرفقة', loginRequired:'يجب تسجيل الدخول', home:'الرئيسية',
     loading:'جارٍ التحميل...', noMessages:'ابدأ المحادثة', today:'اليوم', yesterday:'أمس',
     notMember:'لست عضواً في هذه المجموعة', groupNotFound:'المجموعة غير موجودة',
@@ -21,7 +21,8 @@ const LANG = {
     reportGroupTitle:'الإبلاغ عن المجموعة', reportGroupSent:'تم إرسال البلاغ، شكراً لك',
     readReceiptsToggle:'إظهار مؤشر قراءة الرسائل', seenBy:'شاهدها',
     reasonAbuse:'إساءة أو تنمر', reasonSpam:'رسائل مزعجة', reasonNudity:'محتوى غير لائق', reasonOther:'سبب آخر',
-    jpgOnly:'JPG/JPEG فقط', reportGroupMsgSubject:'إبلاغ عن رسالة مجموعة'
+    imageTooLarge:'الصورة كبيرة جدًا، الرجاء اختيار صورة أصغر من 30MB',
+    jpgOnly:'صور فقط', reportGroupMsgSubject:'إبلاغ عن رسالة مجموعة'
   },
   en: {
     title:'Group', back:'Messages', members:'Members', add:'Add',
@@ -31,7 +32,7 @@ const LANG = {
     deleteMsgConfirm: 'Delete this message?', reportSent: 'Report sent, thank you', error: 'Something went wrong',
     settingsTitle:'Group Settings', groupName:'Group name *', groupDesc:'Description (optional)',
     save:'Save', cancel:'Cancel', leaveGroup:'Leave Group', deleteGroup:'Delete Group',
-    addMembersTitle:'Add Members', sendPlaceholder:'Type a message...', attach:'Attach JPG image',
+    addMembersTitle:'Add Members', sendPlaceholder:'Type a message...', attach:'Attach image',
     imageAttached:'Image attached', loginRequired:'Please login', home:'Home',
     loading:'Loading...', noMessages:'Start the conversation', today:'Today', yesterday:'Yesterday',
     notMember:'You are not a member of this group', groupNotFound:'Group not found',
@@ -45,14 +46,15 @@ const LANG = {
     reportGroupTitle:'Report group', reportGroupSent:'Report sent, thank you',
     readReceiptsToggle:'Show read receipts', seenBy:'Seen by',
     reasonAbuse:'Abuse or harassment', reasonSpam:'Spam messages', reasonNudity:'Inappropriate content', reasonOther:'Other reason',
-    jpgOnly:'JPG/JPEG only', reportGroupMsgSubject:'Report on a group message'
+    imageTooLarge:'Image is too large, please choose one smaller than 30MB',
+    jpgOnly:'Images only', reportGroupMsgSubject:'Report on a group message'
   },
   fr: {
     title:'Groupe', back:'Messages', members:'Membres', add:'Ajouter',
     admin:'Admin', member:'Membre', you:'Vous',
     settingsTitle:'Paramètres du groupe', groupName:'Nom du groupe *', groupDesc:'Description (facultatif)',
     save:'Enregistrer', cancel:'Annuler', leaveGroup:'Quitter le groupe', deleteGroup:'Supprimer le groupe',
-    addMembersTitle:'Ajouter des membres', sendPlaceholder:'Écrivez...', attach:'Joindre JPG',
+    addMembersTitle:'Ajouter des membres', sendPlaceholder:'Écrivez...', attach:'Joindre une image',
     imageAttached:'Image jointe', loginRequired:'Connectez-vous', home:'Accueil',
     loading:'Chargement...', noMessages:'Démarrez la conversation', today:"Aujourd'hui", yesterday:'Hier',
     notMember:"Vous n'êtes pas membre", groupNotFound:'Groupe introuvable',
@@ -66,7 +68,7 @@ const LANG = {
     admin:'Админ', member:'Участник', you:'Вы',
     settingsTitle:'Настройки группы', groupName:'Название *', groupDesc:'Описание (необязательно)',
     save:'Сохранить', cancel:'Отмена', leaveGroup:'Покинуть группу', deleteGroup:'Удалить группу',
-    addMembersTitle:'Добавить участников', sendPlaceholder:'Напишите...', attach:'Прикрепить JPG',
+    addMembersTitle:'Добавить участников', sendPlaceholder:'Напишите...', attach:'Прикрепить изображение',
     imageAttached:'Изображение', loginRequired:'Войдите', home:'Главная',
     loading:'Загрузка...', noMessages:'Начните чат', today:'Сегодня', yesterday:'Вчера',
     notMember:'Вы не участник группы', groupNotFound:'Группа не найдена',
@@ -117,7 +119,7 @@ let allUsers = [];
 let myRole = 'member';
 let pollTimer = null;
 let msgReactions = {};
-let chatImgBase64 = '';
+let chatImgFile = null;
 
 function t(key, vars) {
   let s = LANG[currentLang]?.[key] || LANG['ar'][key] || key;
@@ -289,7 +291,7 @@ function openWallpaperModal(){
 async function onWallpaperFile(evt){
   const file = evt.target.files && evt.target.files[0];
   if(!file) return;
-  if(file.size > 8*1024*1024){ await hostakaAlert(t('imageTooLarge')); return; }
+  if(file.size > 30*1024*1024){ await hostakaAlert(t('imageTooLarge')); return; }
   const reader = new FileReader();
   reader.onload = () => {
     const img = new Image();
@@ -713,17 +715,17 @@ function renderGsAvatarPreview(url){
 function onGroupAvatarFile(evt){
   const f = evt.target.files[0];
   if (!f) return;
-  const reader = new FileReader();
-  reader.onload = async ev => {
-    const base64 = ev.target.result;
-    renderGsAvatarPreview(base64);
-    try {
-      const up = await apiFetch('/api/upload', 'POST', { image: base64 });
-      if (up.url) { pendingGroupAvatar = up.url; }
-      else { showToast(t('error'), 'error'); renderGsAvatarPreview(group?.avatar || ''); }
-    } catch(e) { showToast(t('error'), 'error'); renderGsAvatarPreview(group?.avatar || ''); }
-  };
-  reader.readAsDataURL(f);
+  if (f.size > 30 * 1024 * 1024) { showToast(t('imageTooLarge'), 'error'); evt.target.value = ''; return; }
+  const kind = (window.HostakaUpload && HostakaUpload.mediaKind(f))
+    || (f.type.startsWith('image/') ? 'image' : '');
+  if (kind !== 'image') { showToast(t('jpgOnly'), 'error'); evt.target.value = ''; return; }
+  renderGsAvatarPreview(URL.createObjectURL(f));
+  const saveBtn = document.getElementById('gsSaveBtn');
+  if (saveBtn) saveBtn.disabled = true;
+  HostakaUpload.uploadFile(f)
+    .then(up => { pendingGroupAvatar = up.url; })
+    .catch(() => { showToast(t('error'), 'error'); renderGsAvatarPreview(group?.avatar || ''); })
+    .finally(() => { if (saveBtn) saveBtn.disabled = false; });
   evt.target.value = '';
 }
 
@@ -871,7 +873,7 @@ function buildChatUI(){
     </div>
     <div class="input-area">
       <button class="btn-attach" onclick="document.getElementById('chatImgFile').click()" title="${t('attach')}">${SVG.attach}</button>
-      <input type="file" id="chatImgFile" accept=".jpg,.jpeg,image/jpeg" style="display:none;" onchange="onChatImg(event)">
+      <input type="file" id="chatImgFile" accept="image/*" style="display:none;" onchange="onChatImg(event)">
       <button class="btn-attach femoji-trigger-btn" id="chatEmojiBtn" title="Emoji"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
       <textarea class="msg-input" id="msgInput" placeholder="${t('sendPlaceholder')}" rows="1" onkeydown="onKey(event)" oninput="autoResize(this);pingGroupTyping()"></textarea>
       <button class="send-btn" id="sendBtn" onclick="sendMsg()">${SVG.send}</button>
@@ -1099,18 +1101,17 @@ async function reactMsg(e, mid, emoji){
 function onChatImg(e){
   const f = e.target.files[0];
   if (!f) return;
-  if (!f.type.match('image/jpeg')){ showToast(t('jpgOnly'), 'error'); return; }
-  const r = new FileReader();
-  r.onload = ev => {
-    chatImgBase64 = ev.target.result;
-    document.getElementById('imgPreviewThumb').src = chatImgBase64;
-    document.getElementById('imgPreviewBar').style.display = 'flex';
-  };
-  r.readAsDataURL(f);
+  if (f.size > 30 * 1024 * 1024) { showToast(t('imageTooLarge'), 'error'); e.target.value = ''; return; }
+  const kind = (window.HostakaUpload && HostakaUpload.mediaKind(f))
+    || (f.type.startsWith('image/') ? 'image' : '');
+  if (kind !== 'image') { showToast(t('jpgOnly'), 'error'); e.target.value = ''; return; }
+  chatImgFile = f;
+  document.getElementById('imgPreviewThumb').src = URL.createObjectURL(f);
+  document.getElementById('imgPreviewBar').style.display = 'flex';
   e.target.value = '';
 }
 function removeChatImg(){
-  chatImgBase64 = '';
+  chatImgFile = null;
   document.getElementById('imgPreviewBar').style.display = 'none';
 }
 
@@ -1191,7 +1192,7 @@ async function submitReportMsg(){
 async function sendMsg(){
   const input = document.getElementById('msgInput');
   const content = input?.value.trim() || '';
-  if (!content && !chatImgBase64) return;
+  if (!content && !chatImgFile) return;
   stopGroupTyping();
 
   if (editingMsgId) {
@@ -1213,9 +1214,9 @@ async function sendMsg(){
   document.getElementById('sendBtn').disabled = true;
   try {
     let imageUrl = '';
-    if (chatImgBase64){
-      const up = await apiFetch('/api/upload', 'POST', { image: chatImgBase64 });
-      if (up.url) imageUrl = up.url;
+    if (chatImgFile){
+      const up = await HostakaUpload.uploadFile(chatImgFile);
+      imageUrl = up.url;
       removeChatImg();
     }
     const replyTo = replyingToMsgId;

@@ -118,7 +118,10 @@ setInterval(() => {
   for (const [ip, b] of _rateBuckets) if (now - b.start > RATE_LIMIT_WINDOW_MS * 5) _rateBuckets.delete(ip);
 }, RATE_LIMIT_WINDOW_MS * 5).unref?.();
 
-app.use(express.json({ limit: '25mb' }));
+// 30MB of binary media becomes ~40MB once base64-encoded, so keep enough
+// headroom for the legacy /api/upload path. New web uploads go directly to
+// the Panya bridge and never pass through this JSON body limit.
+app.use(express.json({ limit: '45mb' }));
 // index: false لأن الصفحة الرئيسية "/" يجب أن تمر عبر app.get('*') بالأسفل
 // (حقن OG tags + سكربت حزمة الإيموجي /emoji.js)، لا أن تُخدَّم كملف ثابت مباشرة
 // من express.static (الذي كان يخدم public/index.html تلقائياً لأي طلب لمسار "/"
@@ -1194,8 +1197,8 @@ app.put('/api/profile', requireAuth, async (req, res) => {
         const head = await safeHead(safeCover);
         const len = Number(head.headers.get('content-length') || 0);
         const ct = String(head.headers.get('content-type') || '').toLowerCase();
-        if (len > 5 * 1024 * 1024) {
-          return res.status(400).json({ error: 'حجم فيديو الغلاف يتجاوز 5 ميغابايت' });
+        if (len > 30 * 1024 * 1024) {
+          return res.status(400).json({ error: 'حجم فيديو الغلاف يتجاوز 30 ميغابايت' });
         }
         if (ct && !ct.startsWith('video/')) {
           return res.status(400).json({ error: 'رابط الغلاف ليس ملف فيديو' });
@@ -1371,7 +1374,7 @@ app.get('/api/user/:username/posts', async (req, res) => {
 // ============================================================
 // UPLOAD (Images & Videos)
 // ============================================================
-// أخطاء تحدث بالكامل بين المتصفح وخدمة خارجية (مثل الرفع المباشر لـ Cloudinary)
+// أخطاء تحدث بالكامل بين المتصفح وخدمة خارجية (مثل الرفع المباشر إلى جسر Panya)
 // لا يراها سيرفرنا أبداً بشكل طبيعي، فهذه النقطة تسمح للواجهة بإرسال تفاصيل
 // تقنية عن الفشل لتظهر في لوحة السجلات (Logs) بدل ما تضيع في console المتصفح فقط.
 app.post('/api/client-error-log', requireAuth, (req, res) => {
@@ -1384,99 +1387,146 @@ app.post('/api/client-error-log', requireAuth, (req, res) => {
   res.json({ success: true });
 });
 
+// ============================================================
+// Panya media bridge — all NEW uploads go through here.
+// Old ImgBB / Cloudinary URLs already stored in the database are left
+// untouched; this only changes the provider used for future uploads.
+// ============================================================
+const PANYA_API_BASE = (process.env.PANYA_API_BASE || 'https://panya-api.panya-hostaka.workers.dev/panya/api')
+  .replace(/\/+$/, '');
+const PANYA_UPLOAD_URL = (process.env.PANYA_UPLOAD_URL || `${PANYA_API_BASE}/upload`)
+  .replace(/\/+$/, '');
+const UPLOAD_MAX_MB = 30;
+const UPLOAD_MAX_BYTES = UPLOAD_MAX_MB * 1024 * 1024;
+
+const UPLOAD_MIME_EXT = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/gif': 'gif',
+  'image/webp': 'webp',
+  'image/avif': 'avif',
+  'image/bmp': 'bmp',
+  'image/tiff': 'tiff',
+  'image/heic': 'heic',
+  'image/heif': 'heif',
+  'image/x-icon': 'ico',
+  'image/vnd.microsoft.icon': 'ico',
+  'video/mp4': 'mp4',
+  'video/webm': 'webm',
+  'video/quicktime': 'mov',
+  'video/ogg': 'ogv',
+  'video/x-matroska': 'mkv',
+  'video/x-msvideo': 'avi',
+  'video/3gpp': '3gp',
+  'video/3gpp2': '3g2',
+  'video/x-m4v': 'm4v',
+  'video/mpeg': 'mpeg',
+  'video/x-flv': 'flv',
+};
+
+function normalizeUploadMime(value) {
+  const mime = String(value || '').toLowerCase().split(';')[0].trim();
+  if (mime === 'image/jpg') return 'image/jpeg';
+  if (mime === 'video/mov') return 'video/quicktime';
+  return mime;
+}
+
+function uploadMimeToExt(mime) {
+  return UPLOAD_MIME_EXT[mime]
+    || (mime.split('/')[1] || 'bin').replace(/[^a-z0-9]+/gi, '')
+    || 'bin';
+}
+
+function parseUploadDataUrl(value) {
+  const raw = String(value || '').trim();
+  const base64Match = raw.match(/^data:([^;,]+)?(?:;[^,]*)?;base64,([\s\S]*)$/i);
+  if (base64Match) {
+    return {
+      mime: normalizeUploadMime(base64Match[1]),
+      base64: base64Match[2].replace(/\s+/g, ''),
+    };
+  }
+  return {
+    mime: '',
+    base64: raw.replace(/\s+/g, ''),
+  };
+}
+
+function panyaMediaUrl(item) {
+  const mediaPath = String(item && item.mediaPath || '').trim();
+  if (!mediaPath) return '';
+  if (/^https?:\/\//i.test(mediaPath)) return mediaPath;
+  return PANYA_API_BASE + (mediaPath.startsWith('/') ? mediaPath : '/' + mediaPath);
+}
+
+app.get('/api/upload/config', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({
+    provider: 'panya',
+    apiBase: PANYA_API_BASE,
+    uploadUrl: PANYA_UPLOAD_URL,
+    maxUploadMb: UPLOAD_MAX_MB,
+    maxUploadBytes: UPLOAD_MAX_BYTES,
+    accept: 'image/*,video/*',
+  });
+});
+
+// Backward-compatible base64 endpoint. The web client now uploads directly
+// to Panya (so 30MB media bypasses Vercel's request-body limit), but keeping
+// this route means older clients still use the bridge instead of ImgBB.
 app.post('/api/upload', requireAuth, async (req, res) => {
   try {
-    const { image } = req.body || {};
+    const { image, filename, mime: requestedMime } = req.body || {};
     if (!image) return res.status(400).json({ error: 'لا توجد صورة' });
-    const apiKey = process.env.IMGBB_API_KEY;
-    if (!apiKey) return res.status(500).json({ error: 'IMGBB_API_KEY غير مُعدّ' });
-    const base64 = image.includes(',') ? image.split(',')[1] : image;
-    const form = new URLSearchParams();
-    form.append('key', apiKey);
-    form.append('image', base64);
-    const r = await fetch('https://api.imgbb.com/1/upload', { method: 'POST', body: form });
-    const data = await r.json();
-    if (!data.success) return res.status(500).json({ error: 'فشل الرفع' });
-    res.json({ url: data.data.url });
+
+    const parsed = parseUploadDataUrl(image);
+    const mime = normalizeUploadMime(requestedMime || parsed.mime || 'image/jpeg');
+    const buffer = Buffer.from(parsed.base64, 'base64');
+    if (!buffer.length) return res.status(400).json({ error: 'ملف غير صالح' });
+    if (buffer.length > UPLOAD_MAX_BYTES) {
+      return res.status(413).json({ error: `حجم الملف يتجاوز ${UPLOAD_MAX_MB} ميغابايت` });
+    }
+
+    const ext = uploadMimeToExt(mime);
+    const requestedName = String(filename || '')
+      .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '')
+      .trim()
+      .slice(0, 120);
+    const finalName = requestedName && /\.[a-z0-9]{1,8}$/i.test(requestedName)
+      ? requestedName
+      : `hostaka-${Date.now()}-${crypto.randomBytes(4).toString('hex')}.${ext}`;
+
+    const form = new FormData();
+    form.append('file', new Blob([buffer], { type: mime }), finalName);
+    const r = await globalThis.fetch(PANYA_UPLOAD_URL, { method: 'POST', body: form });
+    const data = await r.json().catch(() => ({}));
+    const url = panyaMediaUrl(data && data.item);
+    if (!r.ok || !url) {
+      console.error('❌ Panya upload failed:', r.status, data && (data.error || data.code));
+      return res.status(r.status >= 400 ? r.status : 502).json({
+        error: (data && data.error) || 'فشل الرفع',
+        code: data && data.code,
+      });
+    }
+    res.json({ url, item: data.item, warning: data.warning || null });
   } catch(e) {
     console.error('❌ Image upload error:', e);
     res.status(500).json({ error: 'تعذر رفع الصورة' });
   }
 });
 
-function getCloudinaryConfig() {
-  if (process.env.CLOUDINARY_URL) {
-    // Strip invisible/zero-width Unicode characters that regular .trim()
-    // does NOT remove (zero-width space, BOM, non-breaking space, etc).
-    // These are invisible in a browser/UI but silently break exact-match
-    // comparisons like Cloudinary's api_key check — a very common outcome
-    // of copy/pasting from a styled web page.
-    const stripInvisible = (s) => s.replace(/[\u200B-\u200D\uFEFF\u00A0\u2060]/g, '');
-
-    let cleaned = stripInvisible(process.env.CLOUDINARY_URL).trim();
-    if ((cleaned.startsWith('"') && cleaned.endsWith('"')) || (cleaned.startsWith("'") && cleaned.endsWith("'"))) {
-      cleaned = cleaned.slice(1, -1).trim();
-    }
-    // خطأ شائع: لصق السطر كاملاً "CLOUDINARY_URL=cloudinary://..." داخل حقل
-    // القيمة بلوحة Vercel بدل القيمة فقط بعد علامة =.
-    cleaned = cleaned.replace(/^CLOUDINARY_URL\s*=\s*/i, '');
-    cleaned = cleaned.replace(/\/+$/, '');
-    const m = cleaned.match(/^cloudinary:\/\/([^:@]+):([^@]+)@([^/?#]+)/i);
-    if (m) {
-      // Also strip stray angle brackets (< >) that sometimes get copied by
-      // mistake from documentation placeholders or Cloudinary's own error
-      // message format (e.g. "Invalid api_key <123...>" uses <> around the
-      // value, and it's an easy mix-up to paste that literally).
-      const clean2 = (s) => stripInvisible(s).trim().replace(/^[<>\s]+|[<>\s]+$/g, '');
-      const apiKey = clean2(m[1]);
-      const apiSecret = clean2(m[2]);
-      const cloudName = clean2(m[3]);
-      // Cloudinary api_key values are always purely numeric. If it's not,
-      // something got mangled (invisible char, wrong field copied, etc) —
-      // log a precise, secret-safe diagnostic so this is provable, not a guess.
-      if (!/^\d+$/.test(apiKey)) {
-        const codes = Array.from(apiKey).map(c => c.codePointAt(0).toString(16)).join(',');
-        console.error(
-          `⚠️ CLOUDINARY_URL: apiKey المستخرج "${apiKey}" ليس أرقاماً فقط كما هو متوقع من Cloudinary. ` +
-          `الطول: ${apiKey.length}. أكواد الأحرف (hex): ${codes}`
-        );
-      }
-      return { apiKey, apiSecret, cloudName };
-    }
-    // Diagnostics that don't leak the secret: length + masked preview only.
-    const masked = cleaned.length > 14
-      ? cleaned.slice(0, 12) + '…' + cleaned.slice(-2)
-      : '(قصيرة جداً / فارغة تقريباً)';
-    console.error(
-      '⚠️ CLOUDINARY_URL موجود لكن صيغته غير متوقعة (المتوقع: cloudinary://API_KEY:API_SECRET@CLOUD_NAME). ' +
-      'الطول الحالي: ' + cleaned.length + ' حرف. معاينة مموّهة: ' + masked
-    );
-  }
-  return {
-    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
-    apiKey: process.env.CLOUDINARY_API_KEY,
-    apiSecret: process.env.CLOUDINARY_API_SECRET,
-  };
-}
-
-app.post('/api/upload/video/signature', requireAuth, async (req, res) => {
-  try {
-    const { cloudName, apiKey, apiSecret } = getCloudinaryConfig();
-    if (!cloudName || !apiKey || !apiSecret) {
-      console.error('❌ إعدادات Cloudinary ناقصة: حدّد إما CLOUDINARY_URL، أو الثلاثة CLOUDINARY_CLOUD_NAME / CLOUDINARY_API_KEY / CLOUDINARY_API_SECRET');
-      return res.status(500).json({ error: 'إعدادات Cloudinary غير مكتملة على الخادم' });
-    }
-
-    const timestamp = Math.floor(Date.now() / 1000);
-    const folder = 'hostaka_videos';
-    const paramsToSign = `folder=${folder}&timestamp=${timestamp}`;
-    const signature = crypto.createHash('sha1').update(paramsToSign + apiSecret).digest('hex');
-
-    res.json({ cloudName, apiKey, timestamp, folder, signature });
-  } catch (e) {
-    console.error('❌ Cloudinary signature error:', e);
-    res.status(500).json({ error: 'تعذر تجهيز رفع الفيديو' });
-  }
+// Cloudinary is no longer used. Keep the old route so cached/old clients get
+// a clear response with the new bridge coordinates instead of failing silently.
+app.post('/api/upload/video/signature', requireAuth, (req, res) => {
+  res.status(410).json({
+    error: 'تم استبدال Cloudinary بجسر Panya. حدّث التطبيق لرفع الفيديو مباشرة عبر الجسر.',
+    code: 'UPLOAD_PROVIDER_CHANGED',
+    provider: 'panya',
+    apiBase: PANYA_API_BASE,
+    uploadUrl: PANYA_UPLOAD_URL,
+    maxUploadMb: UPLOAD_MAX_MB,
+    maxUploadBytes: UPLOAD_MAX_BYTES,
+  });
 });
 
 // ============================================================

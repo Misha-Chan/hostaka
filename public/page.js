@@ -4,14 +4,16 @@ const LANG = {
     editPage: 'تعديل الصفحة', following: 'متابَع', follow: 'متابعة', loginToFollow: 'تسجيل الدخول للمتابعة',
     noPostsYet: 'لا توجد منشورات بعد', followerWord: 'متابع', postWord: 'منشور', edited: 'معدّلة',
     coverChosen: 'تم اختيار الغلاف، اضغط حفظ لتطبيقه', pageNameRequired: 'اسم الصفحة مطلوب',
-    saveFail: 'فشل الحفظ', cantConnect: 'تعذر الاتصال'
+    saveFail: 'فشل الحفظ', cantConnect: 'تعذر الاتصال',
+    invalidFile: 'يُقبل أي نوع صورة فقط', fileTooLarge: 'حجم الملف يتجاوز 30 ميغابايت'
   },
   en: {
     pageNotSpecified: 'No page specified', cantLoadPage: 'Could not load the page',
     editPage: 'Edit page', following: 'Following', follow: 'Follow', loginToFollow: 'Log in to follow',
     noPostsYet: 'No posts yet', followerWord: 'followers', postWord: 'posts', edited: 'edited',
     coverChosen: 'Cover selected — press Save to apply it', pageNameRequired: 'Page name is required',
-    saveFail: 'Save failed', cantConnect: 'Could not connect'
+    saveFail: 'Save failed', cantConnect: 'Could not connect',
+    invalidFile: 'Only image files are allowed', fileTooLarge: 'File exceeds 30MB limit'
   }
 };
 let currentLang = localStorage.getItem('hostaka_lang') || 'en';
@@ -147,31 +149,39 @@ async function toggleFollow(){
   if (btn) btn.disabled = false;
 }
 
-let editAvatarBase64 = '';
-let editCoverBase64 = '';
+let editAvatarFile = null;
+let editCoverFile = null;
+const MAX_FILE_SIZE = 30 * 1024 * 1024;
 function openEditPage(){
   document.getElementById('epName').value = pageData.name || '';
   document.getElementById('epCategory').value = pageData.category || '';
   document.getElementById('epBio').value = pageData.bio || '';
   document.getElementById('editPageErr').style.display = 'none';
-  editAvatarBase64 = '';
-  editCoverBase64 = '';
+  editAvatarFile = null;
+  editCoverFile = null;
   document.getElementById('editPageModal').classList.add('show');
 }
 function closeEditPage(){ document.getElementById('editPageModal').classList.remove('show'); }
+function validatePageImage(f, e){
+  if (!f) return false;
+  if (f.size > MAX_FILE_SIZE) { showToast(t('fileTooLarge'), 'error'); e.target.value=''; return false; }
+  if ((window.HostakaUpload && HostakaUpload.mediaKind(f)) !== 'image') {
+    showToast(t('invalidFile'), 'error'); e.target.value=''; return false;
+  }
+  return true;
+}
 function onEditAvatar(e){
   const f = e.target.files[0];
-  if (!f) return;
-  const reader = new FileReader();
-  reader.onload = ev => { editAvatarBase64 = ev.target.result; };
-  reader.readAsDataURL(f);
+  if (!validatePageImage(f, e)) return;
+  editAvatarFile = f;
+  e.target.value = '';
 }
 function onEditCover(e){
   const f = e.target.files[0];
-  if (!f) return;
-  const reader = new FileReader();
-  reader.onload = ev => { editCoverBase64 = ev.target.result; showToast(t('coverChosen')); };
-  reader.readAsDataURL(f);
+  if (!validatePageImage(f, e)) return;
+  editCoverFile = f;
+  showToast(t('coverChosen'));
+  e.target.value = '';
 }
 async function savePageEdit(){
   const errEl = document.getElementById('editPageErr'); errEl.style.display = 'none';
@@ -180,14 +190,14 @@ async function savePageEdit(){
   const btn = document.getElementById('epSaveBtn'); btn.disabled = true;
   try {
     let avatarUrl = pageData.avatar;
-    if (editAvatarBase64) {
-      const up = await apiFetch('/api/upload', 'POST', { image: editAvatarBase64 });
-      if (up.url) avatarUrl = up.url;
+    if (editAvatarFile) {
+      const up = await HostakaUpload.uploadFile(editAvatarFile);
+      avatarUrl = up.url;
     }
     let coverUrl = pageData.cover;
-    if (editCoverBase64) {
-      const up = await apiFetch('/api/upload', 'POST', { image: editCoverBase64 });
-      if (up.url) coverUrl = up.url;
+    if (editCoverFile) {
+      const up = await HostakaUpload.uploadFile(editCoverFile);
+      coverUrl = up.url;
     }
     const d = await apiFetch('/api/pages/' + pageData.id, 'PUT', {
       name, avatar: avatarUrl, cover: coverUrl, bio: document.getElementById('epBio').value.trim(),
