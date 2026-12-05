@@ -15,8 +15,8 @@ body.page-login .back-link:hover { color:var(--primary); }
 body.page-login .logo {
     display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:26px;
   }
-body.page-login .logo img { width:42px; height:42px; border-radius:var(--radius-sm); object-fit:cover; }
-body.page-login .logo span { font-size:1.5rem; font-weight:900; }
+body.page-login .logo img { height:42px; width:auto; object-fit:contain; filter:invert(1); }
+html[data-theme="dark"] body.page-login .logo img { filter:none; }
 body.page-login .box {
     background:var(--card); border:1px solid var(--border); border-radius:var(--radius-xl);
     padding:28px 24px; box-shadow:var(--shadow);

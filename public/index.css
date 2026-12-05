@@ -77,6 +77,11 @@ body.page-index .topbar.scrolled {
 body.page-index .topbar-left {display:flex;align-items:center;gap:12px;}
 body.page-index .topbar-logo {width:36px;height:36px;border-radius:var(--radius-sm);object-fit:cover;transition:transform var(--transition-fast);}
 body.page-index .topbar-logo:hover {transform:scale(1.05);}
+/* New brand lockup: white artwork, inverted on light surfaces and left white on dark. */
+body.page-index .topbar-brand {height:24px;width:auto;display:block;filter:invert(1);transition:opacity var(--transition-fast);}
+body.page-index .topbar-brand:hover {opacity:.8;}
+html[data-theme="dark"] body.page-index .topbar-brand {filter:none;}
+@media (max-width:640px){body.page-index .topbar-brand {height:20px;}}
 body.page-index .topbar-title {font-weight:800;font-size:1rem;color:var(--text);white-space:nowrap;letter-spacing:-0.02em;}
 body.page-index .topbar-right {display:flex;align-items:center;gap:6px;}
 body.page-index .icon-btn {
