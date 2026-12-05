@@ -16,7 +16,7 @@ if(sessionStorage.getItem('hostaka_splash_seen')) document.documentElement.class
 const LANG = {
   ar: {
     title: 'Hostaka', subtitle: 'منصة تواصل اجتماعي مفتوحة للجميع',
-    search: 'ابحث في المنشورات...', newPost: 'منشور جديد', login: 'دخول / تسجيل',
+    search: 'ابحث عن منشورات، حسابات، صفحات...', newPost: 'منشور جديد', login: 'دخول / تسجيل',
     searchResultsFor: 'نتائج البحث عن "{q}"', searchCount: 'النتائج: {n}', searchCountMore: 'النتائج: {n}+',
     searchEmpty: 'لا توجد نتائج لـ "{q}"', clearSearch: 'مسح البحث', searching: 'جارٍ البحث...',
     allPosts: 'كل المنشورات', hashtagMeta: 'المنشورات: {n}', hashtagMetaMore: 'المنشورات: {n}+',
@@ -56,11 +56,16 @@ const LANG = {
     unblockedAt:'تم إلغاء حظر @{u}', blockedAt:'تم حظر @{u}', operationFailed:'فشلت العملية', requestFail:'فشل الطلب',
     pageWord:'صفحة', optionsWord:'خيارات', blockAtUser:'حظر @{u}', copyLinkPrompt:'انسخ الرابط:', myAccount:'حسابي',
     uploadFail:'فشل رفع الملف', videoUploadFail:'فشل رفع الفيديو', editFail:'فشل التعديل', postFail:'فشل النشر', moderationPending:'تم تعليق المنشور تلقائياً للمراجعة', cantDeleteStory:'تعذر حذف القصة',
-    unsave:'إلغاء الحفظ', save:'حفظ', reportPostMenu:'الإبلاغ عن المنشور', willPostAsVideo:'سيُنشر في Hostaka Video'
+    unsave:'إلغاء الحفظ', save:'حفظ', reportPostMenu:'الإبلاغ عن المنشور', willPostAsVideo:'سيُنشر في Hostaka Video',
+    filterAll:'الكل', filterPosts:'منشورات', filterAccounts:'حسابات', filterPages:'صفحات',
+    filterImages:'صور', filterVideos:'فيديوهات', filterReels:'ريلز',
+    sectionAccounts:'الحسابات', sectionPages:'الصفحات', seeAll:'عرض الكل',
+    noAccounts:'لا توجد حسابات مطابقة', noPages:'لا توجد صفحات مطابقة',
+    privateAccount:'حساب خاص', noPostsMatch:'لا توجد منشورات مطابقة — جرّب فلتراً آخر'
   },
   en: {
     title: 'Hostaka', subtitle: 'An open social platform for everyone',
-    search: 'Search posts...', newPost: 'New Post', login: 'Login / Register',
+    search: 'Search posts, people, pages...', newPost: 'New Post', login: 'Login / Register',
     searchResultsFor: 'Search results for "{q}"', searchCount: 'Results: {n}', searchCountMore: 'Results: {n}+',
     searchEmpty: 'No results for "{q}"', clearSearch: 'Clear search', searching: 'Searching...',
     allPosts: 'All posts', hashtagMeta: 'Posts: {n}', hashtagMetaMore: 'Posts: {n}+',
@@ -100,11 +105,16 @@ const LANG = {
     unblockedAt:'Unblocked @{u}', blockedAt:'Blocked @{u}', operationFailed:'Operation failed', requestFail:'Request failed',
     pageWord:'Page', optionsWord:'Options', blockAtUser:'Block @{u}', copyLinkPrompt:'Copy the link:', myAccount:'my account',
     uploadFail:'Failed to upload file', videoUploadFail:'Failed to upload video', editFail:'Edit failed', postFail:'Failed to post', moderationPending:'Your post was automatically held for review', cantDeleteStory:'Could not delete story',
-    unsave:'Unsave', save:'Save', reportPostMenu:'Report post', willPostAsVideo:'Will be posted to Hostaka Video'
+    unsave:'Unsave', save:'Save', reportPostMenu:'Report post', willPostAsVideo:'Will be posted to Hostaka Video',
+    filterAll:'All', filterPosts:'Posts', filterAccounts:'Accounts', filterPages:'Pages',
+    filterImages:'Images', filterVideos:'Videos', filterReels:'Reels',
+    sectionAccounts:'Accounts', sectionPages:'Pages', seeAll:'See all',
+    noAccounts:'No matching accounts', noPages:'No matching pages',
+    privateAccount:'Private account', noPostsMatch:'No matching posts — try another filter'
   },
   fr: {
     title: 'Hostaka', subtitle: 'Une plateforme sociale ouverte à tous',
-    search: 'Rechercher...', newPost: 'Nouvelle publication', login: 'Connexion / Inscription',
+    search: 'Rechercher des publications, comptes, pages...', newPost: 'Nouvelle publication', login: 'Connexion / Inscription',
     searchResultsFor: 'Résultats pour "{q}"', searchCount: 'Résultats : {n}', searchCountMore: 'Résultats : {n}+',
     searchEmpty: 'Aucun résultat pour "{q}"', clearSearch: 'Effacer la recherche', searching: 'Recherche...',
     allPosts: 'Toutes les publications', hashtagMeta: 'Publications : {n}', hashtagMetaMore: 'Publications : {n}+',
@@ -125,11 +135,16 @@ const LANG = {
     invalidFile: 'Tout format d\'image ou de vidéo est autorisé',
     splashWelcomeTitle: 'Bienvenue sur Hostaka', splashWelcomeSub: 'Connectez-vous ou créez un compte pour rejoindre la communauté',
     splashLoginBtn: 'Connexion', splashRegisterBtn: 'Créer un compte', splashSkip: 'Parcourir en invité',
-    splashSubLoggedIn: 'De nouvelles publications vous attendent', splashContinue: 'Continuer', splashTapHint: 'Touchez n\'importe où pour continuer'
+    splashSubLoggedIn: 'De nouvelles publications vous attendent', splashContinue: 'Continuer', splashTapHint: 'Touchez n\'importe où pour continuer',
+    filterAll:'Tout', filterPosts:'Publications', filterAccounts:'Comptes', filterPages:'Pages',
+    filterImages:'Images', filterVideos:'Vidéos', filterReels:'Reels',
+    sectionAccounts:'Comptes', sectionPages:'Pages', seeAll:'Tout voir',
+    noAccounts:'Aucun compte trouvé', noPages:'Aucune page trouvée',
+    privateAccount:'Compte privé', noPostsMatch:'Aucune publication trouvée — essayez un autre filtre'
   },
   ru: {
     title: 'Hostaka', subtitle: 'Открытая социальная платформа для всех',
-    search: 'Поиск...', newPost: 'Новый пост', login: 'Вход / Регистрация',
+    search: 'Поиск постов, аккаунтов, страниц...', newPost: 'Новый пост', login: 'Вход / Регистрация',
     searchResultsFor: 'Результаты по "{q}"', searchCount: 'Результатов: {n}', searchCountMore: 'Результатов: {n}+',
     searchEmpty: 'Нет результатов по "{q}"', clearSearch: 'Очистить поиск', searching: 'Поиск...',
     allPosts: 'Все посты', hashtagMeta: 'Постов: {n}', hashtagMetaMore: 'Постов: {n}+',
@@ -150,11 +165,16 @@ const LANG = {
     invalidFile: 'Разрешён любой формат изображения или видео',
     splashWelcomeTitle: 'Добро пожаловать в Hostaka', splashWelcomeSub: 'Войдите или создайте новый аккаунт, чтобы присоединиться',
     splashLoginBtn: 'Войти', splashRegisterBtn: 'Создать аккаунт', splashSkip: 'Смотреть как гость',
-    splashSubLoggedIn: 'Вас ждут новые посты', splashContinue: 'Продолжить', splashTapHint: 'Нажмите в любом месте, чтобы продолжить'
+    splashSubLoggedIn: 'Вас ждут новые посты', splashContinue: 'Продолжить', splashTapHint: 'Нажмите в любом месте, чтобы продолжить',
+    filterAll:'Все', filterPosts:'Посты', filterAccounts:'Аккаунты', filterPages:'Страницы',
+    filterImages:'Фото', filterVideos:'Видео', filterReels:'Рилзы',
+    sectionAccounts:'Аккаунты', sectionPages:'Страницы', seeAll:'Показать все',
+    noAccounts:'Аккаунты не найдены', noPages:'Страницы не найдены',
+    privateAccount:'Закрытый аккаунт', noPostsMatch:'Постов не найдено — попробуйте другой фильтр'
   },
   zh: {
     title: 'Hostaka', subtitle: '面向所有人的开放社交平台',
-    search: '搜索帖子...', newPost: '新帖子', login: '登录 / 注册',
+    search: '搜索帖子、账号、主页...', newPost: '新帖子', login: '登录 / 注册',
     searchResultsFor: '"{q}" 的搜索结果', searchCount: '结果：{n}', searchCountMore: '结果：{n}+',
     searchEmpty: '未找到 "{q}" 的结果', clearSearch: '清除搜索', searching: '搜索中...',
     allPosts: '所有帖子', hashtagMeta: '帖子：{n}', hashtagMetaMore: '帖子：{n}+',
@@ -175,11 +195,16 @@ const LANG = {
     invalidFile: '允许任何图片或视频格式',
     splashWelcomeTitle: '欢迎来到 Hostaka', splashWelcomeSub: '登录或创建新账户以加入社区',
     splashLoginBtn: '登录', splashRegisterBtn: '创建账户', splashSkip: '以访客身份浏览',
-    splashSubLoggedIn: '有新帖子在等着你', splashContinue: '继续', splashTapHint: '点击任意位置继续'
+    splashSubLoggedIn: '有新帖子在等着你', splashContinue: '继续', splashTapHint: '点击任意位置继续',
+    filterAll:'全部', filterPosts:'帖子', filterAccounts:'账号', filterPages:'主页',
+    filterImages:'图片', filterVideos:'视频', filterReels:'短视频',
+    sectionAccounts:'账号', sectionPages:'主页', seeAll:'查看全部',
+    noAccounts:'没有匹配的账号', noPages:'没有匹配的主页',
+    privateAccount:'私密账号', noPostsMatch:'没有匹配的帖子 — 试试其他筛选'
   },
   ja: {
     title: 'Hostaka', subtitle: '誰でも参加できるオープンソーシャルプラットフォーム',
-    search: '投稿を検索...', newPost: '新規投稿', login: 'ログイン / 登録',
+    search: '投稿・アカウント・ページを検索...', newPost: '新規投稿', login: 'ログイン / 登録',
     searchResultsFor: '"{q}" の検索結果', searchCount: '結果: {n}', searchCountMore: '結果: {n}+',
     searchEmpty: '"{q}" の結果はありません', clearSearch: '検索をクリア', searching: '検索中...',
     allPosts: 'すべての投稿', hashtagMeta: '投稿: {n}', hashtagMetaMore: '投稿: {n}+',
@@ -200,7 +225,12 @@ const LANG = {
     invalidFile: '任意の画像または動画形式を利用できます',
     splashWelcomeTitle: 'Hostakaへようこそ', splashWelcomeSub: 'ログインするか、新しいアカウントを作成してコミュニティに参加しましょう',
     splashLoginBtn: 'ログイン', splashRegisterBtn: 'アカウント作成', splashSkip: 'ゲストとして閲覧',
-    splashSubLoggedIn: '新しい投稿があなたを待っています', splashContinue: '続ける', splashTapHint: 'どこかをタップして続ける'
+    splashSubLoggedIn: '新しい投稿があなたを待っています', splashContinue: '続ける', splashTapHint: 'どこかをタップして続ける',
+    filterAll:'すべて', filterPosts:'投稿', filterAccounts:'アカウント', filterPages:'ページ',
+    filterImages:'画像', filterVideos:'動画', filterReels:'リール',
+    sectionAccounts:'アカウント', sectionPages:'ページ', seeAll:'すべて見る',
+    noAccounts:'一致するアカウントはありません', noPages:'一致するページはありません',
+    privateAccount:'非公開アカウント', noPostsMatch:'一致する投稿はありません — 別のフィルターを試してください'
   }
 };
 
@@ -364,6 +394,8 @@ function applyLang() {
   updateHashtagHero();
   updateSearchInfo();
   updateSearchClear();
+  renderSearchFilters();
+  if(searchQuery) runFeedSearch(searchQuery, {skipHistory:true, instant:true});
   if(activeHashtag) document.title = '#' + activeHashtag + ' | ' + t('title');
   else if(searchQuery) document.title = t('searchResultsFor',{q:searchQuery}) + ' | ' + t('title');
   else document.title = t('title');
@@ -1341,10 +1373,14 @@ async function openHashtag(tag, opts = {}){
   beginFeedLoad();
   activeHashtag = tag;
   searchQuery = ''; searchResultCount = 0; searchHasMore = false;
+  searchFilter = 'all';
   activeHashtagCount = 0; activeHashtagHasMore = false;
   const input = document.getElementById('searchInput'); if(input) input.value = '';
   document.body.classList.add('hashtag-mode');
-  updateSearchClear(); updateHashtagHero(); updateSearchInfo();
+  document.body.classList.remove('search-mode');
+  const sPanels = document.getElementById('searchPanels');
+  if(sPanels){ sPanels.hidden = true; sPanels.innerHTML = ''; }
+  updateSearchClear(); updateHashtagHero(); updateSearchInfo(); renderSearchFilters();
   document.title = '#' + tag + ' | ' + t('title');
   const feed = document.getElementById('feed');
   if(feed) feed.innerHTML = '<div class="loading"><div class="spinner"></div><div>'+esc(t('searching'))+'</div></div>';
@@ -1383,9 +1419,13 @@ async function openHashtag(tag, opts = {}){
 function resetFeedView(opts = {}){
   activeHashtag = ''; activeHashtagCount = 0; activeHashtagHasMore = false;
   searchQuery = ''; searchResultCount = 0; searchHasMore = false;
+  searchFilter = 'all';
   document.body.classList.remove('hashtag-mode');
+  document.body.classList.remove('search-mode');
+  const panels = document.getElementById('searchPanels');
+  if(panels){ panels.hidden = true; panels.innerHTML = ''; }
   const input = document.getElementById('searchInput'); if(input) input.value = '';
-  updateSearchClear(); updateHashtagHero(); updateSearchInfo();
+  updateSearchClear(); updateHashtagHero(); updateSearchInfo(); renderSearchFilters();
   document.title = t('title');
   if(!opts.skipHistory){
     if(opts.history === 'replace') history.replaceState({}, '', '/');
@@ -1508,6 +1548,9 @@ let feedSeed = 0;          // مفتاح تنويع ترتيب الفيد لهذ
 let searchQuery = '';
 let searchResultCount = 0;
 let searchHasMore = false;
+// فلتر البحث الحالي: all | posts | accounts | pages | images | videos | reels
+let searchFilter = 'all';
+const SEARCH_FILTERS = ['all', 'posts', 'accounts', 'pages', 'images', 'videos', 'reels'];
 let activeHashtag = '';
 let activeHashtagCount = 0;
 let activeHashtagHasMore = false;
@@ -1531,9 +1574,10 @@ function beginFeedLoad(){
 }
 
 // صفحة واحدة من السيرفر (تتوافق مع السيرفر القديم اللي يرجّع مصفوفة كاملة)
-async function fetchFeedPage(offset, search){
+async function fetchFeedPage(offset, search, kind){
   let url = '/api/records?limit=' + FEED_PAGE_SIZE + '&offset=' + offset + '&seed=' + feedSeed;
   if(search) url += '&q=' + encodeURIComponent(search);
+  if(kind) url += '&kind=' + encodeURIComponent(kind);
   const d = await apiFetch(url);
   if(d && d.error && !Array.isArray(d)) throw new Error(d.error);
   const list = Array.isArray(d) ? d : ((d && d.records) || []);
@@ -1562,12 +1606,20 @@ function contentHasHashtag(html, tag){
   return re.test(text);
 }
 function currentFeedQuery(){ return activeHashtag ? ('#' + activeHashtag) : (searchQuery || ''); }
+// نوع المنشورات المطلوب من الفلتر ('' = كل المنشورات)
+function searchFilterKind(){
+  if(searchFilter === 'images') return 'image';
+  if(searchFilter === 'videos') return 'video';
+  if(searchFilter === 'reels') return 'reel';
+  return '';
+}
 function hashtagEmptyHtml(tag){
   return '<div class="empty">'+SVG.empty+'<br>'+esc(t('hashtagEmpty'))+
     '<br><button class="load-more-btn" style="margin-top:14px;" onclick="closeHashtag()">'+esc(t('allPosts'))+'</button></div>';
 }
-function searchEmptyHtml(q){
-  return '<div class="empty">'+SVG.empty+'<br>'+esc(t('searchEmpty',{q:q}))+
+function searchEmptyHtml(q, soft){
+  const msg = soft ? t('noPostsMatch') : t('searchEmpty',{q:q});
+  return '<div class="empty">'+SVG.empty+'<br>'+esc(msg)+
     '<br><button class="load-more-btn" style="margin-top:14px;" onclick="clearSearch()">'+esc(t('clearSearch'))+'</button></div>';
 }
 function currentEmptyHtml(){
@@ -1648,7 +1700,7 @@ async function loadMoreFeed(){
   setFeedSentinel();
   let stale = false;
   try {
-    const pg = await fetchFeedPage(feedOffset, currentFeedQuery() || null);
+    const pg = await fetchFeedPage(feedOffset, currentFeedQuery() || null, activeHashtag ? '' : searchFilterKind());
     if(seq !== searchSeq){ stale = true; return; }
     feedOffset = pg.next;
     feedHasMore = pg.hasMore;
@@ -1877,6 +1929,110 @@ async function sharePost(id){
   else { await hostakaPrompt(t('copyLinkPrompt'),url); }
 }
 
+// ============================================================
+//  SEARCH FILTERS + ACCOUNTS / PAGES RESULTS
+// ============================================================
+const SEARCH_FILTER_ICONS = {
+  all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  posts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="13" y2="18"/></svg>',
+  accounts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  pages: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+  images: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-6 6"/></svg>',
+  videos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>',
+  reels: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><polygon points="10.5 9.5 15 12 10.5 14.5" fill="currentColor" stroke="none"/></svg>'
+};
+
+function searchFilterLabel(f){
+  return t('filter' + f.charAt(0).toUpperCase() + f.slice(1));
+}
+
+// شريط الفلاتر الاختيارية تحت البحث — يظهر فقط أثناء البحث
+function renderSearchFilters(){
+  const el = document.getElementById('searchFilters');
+  if(!el) return;
+  const active = !!searchQuery && !activeHashtag;
+  el.hidden = !active;
+  if(!active){ el.innerHTML = ''; return; }
+  el.innerHTML = SEARCH_FILTERS.map(f => {
+    const on = searchFilter === f;
+    return `<button type="button" class="sf-chip${on ? ' is-active' : ''}" data-sf="${f}" role="tab" aria-selected="${on}" onclick="setSearchFilter('${f}')">${SEARCH_FILTER_ICONS[f] || ''}<span>${esc(searchFilterLabel(f))}</span></button>`;
+  }).join('');
+}
+
+function setSearchFilter(f){
+  if(SEARCH_FILTERS.indexOf(f) < 0 || searchFilter === f) return;
+  searchFilter = f;
+  if(!searchQuery){ renderSearchFilters(); return; }
+  runFeedSearch(searchQuery, {skipHistory:true, instant:true});
+}
+
+function searchPersonRow(u){
+  const name = u.display_name || u.username || '';
+  const badge = Number(u.verified) ? verifiedBadge() : '';
+  const role = u.role === 'admin' ? `<span class="sr-role">${esc(t('adminRole'))}</span>` : '';
+  const priv = Number(u.is_private) ? `<span class="sr-lock">${esc(t('privateAccount'))}</span>` : '';
+  return `<a class="sr-person" href="/profile?u=${encodeURIComponent(u.username || '')}">
+    <span class="sr-av">${u.avatar ? `<img src="${esc(u.avatar)}" alt="" loading="lazy">` : `<img src="/default-avatar.jpg" alt="" loading="lazy">`}</span>
+    <span class="sr-meta">
+      <span class="sr-name"><span class="sr-name-text">${esc(name)}</span>${badge}${role}</span>
+      <span class="sr-sub">@${esc(u.username || '')}${priv}</span>
+    </span>
+    <span class="sr-go">${SVG.chevron}</span>
+  </a>`;
+}
+
+function searchPageRow(p){
+  const badge = Number(p.verified) ? verifiedBadge() : '';
+  const cat = p.category ? `<span class="sr-dot">·</span>${esc(p.category)}` : '';
+  return `<a class="sr-person sr-page" href="/page?u=${encodeURIComponent(p.username || '')}">
+    <span class="sr-av sr-av-square">${p.avatar ? `<img src="${esc(p.avatar)}" alt="" loading="lazy">` : `<img src="/default-avatar.jpg" alt="" loading="lazy">`}</span>
+    <span class="sr-meta">
+      <span class="sr-name"><span class="sr-name-text">${esc(p.name || p.username || '')}</span>${badge}</span>
+      <span class="sr-sub">@${esc(p.username || '')}${cat}</span>
+    </span>
+    <span class="sr-tag">${esc(t('pageWord'))}</span>
+  </a>`;
+}
+
+function searchPeopleSection(type, items, showMore){
+  const rows = items.map(type === 'accounts' ? searchPersonRow : searchPageRow).join('');
+  const title = type === 'accounts' ? t('sectionAccounts') : t('sectionPages');
+  const more = showMore
+    ? `<button type="button" class="sr-more" onclick="setSearchFilter('${type}')">${esc(t('seeAll'))}</button>`
+    : '';
+  return `<section class="sr-section">
+    <div class="sr-head"><h2>${esc(title)}</h2>${more}</div>
+    <div class="sr-list">${rows}</div>
+  </section>`;
+}
+
+async function fetchSearchPeople(q, type){
+  try {
+    const lim = type === 'all' ? 6 : 30;
+    const data = await apiFetch('/api/search?type=' + encodeURIComponent(type) + '&limit=' + lim + '&q=' + encodeURIComponent(q));
+    if(!data || data.error) return { accounts: [], pages: [], hasMore: false };
+    return data;
+  } catch(e){ return { accounts: [], pages: [], hasMore: false }; }
+}
+
+function renderSearchPeople(data, type){
+  const panels = document.getElementById('searchPanels');
+  if(!panels) return;
+  if(type === 'all'){
+    const acc = data.accounts || [], pgs = data.pages || [];
+    panels.innerHTML =
+      (acc.length ? searchPeopleSection('accounts', acc, true) : '') +
+      (pgs.length ? searchPeopleSection('pages', pgs, true) : '');
+    panels.hidden = !panels.innerHTML;
+    return;
+  }
+  const list = type === 'accounts' ? (data.accounts || []) : (data.pages || []);
+  panels.hidden = false;
+  panels.innerHTML = list.length
+    ? searchPeopleSection(type, list, false)
+    : `<div class="sr-empty">${esc(t(type === 'accounts' ? 'noAccounts' : 'noPages'))}</div>`;
+}
+
 let searchTimer = null, searchSeq = 0;
 async function runFeedSearch(raw, opts = {}){
   const q = String(raw || '').trim();
@@ -1884,28 +2040,63 @@ async function runFeedSearch(raw, opts = {}){
   beginFeedLoad();
   activeHashtag = ''; activeHashtagCount = 0; activeHashtagHasMore = false;
   document.body.classList.remove('hashtag-mode');
+  document.body.classList.add('search-mode');
   searchQuery = q;
   searchResultCount = 0; searchHasMore = false;
-  updateHashtagHero(); updateSearchInfo(); updateSearchClear();
+  updateHashtagHero(); updateSearchInfo(); updateSearchClear(); renderSearchFilters();
   document.title = t('searchResultsFor',{q:q}) + ' | ' + t('title');
   const feed = document.getElementById('feed');
-  if(feed) feed.innerHTML = '<div class="loading"><div class="spinner"></div><div>'+esc(t('searching'))+'</div></div>';
+  const panels = document.getElementById('searchPanels');
   const seq = ++searchSeq;
   if(!opts.skipHistory){
     const url = '/?q=' + encodeURIComponent(q);
     if(opts.history === 'replace') history.replaceState({q}, '', url);
     else history.pushState({q}, '', url);
   }
-  try {
-    const pg = await fetchFeedPage(0, q);
+
+  // حسابات / صفحات: عرض قائمة أشخاص فقط (بدون فيد منشورات)
+  if(searchFilter === 'accounts' || searchFilter === 'pages'){
+    feedHasMore = false;
+    if(feed) feed.innerHTML = '';
+    if(panels){
+      panels.hidden = false;
+      panels.innerHTML = '<div class="loading"><div class="spinner"></div><div>'+esc(t('searching'))+'</div></div>';
+    }
+    const data = await fetchSearchPeople(q, searchFilter);
     if(seq !== searchSeq) return;
+    renderSearchPeople(data, searchFilter);
+    const n = searchFilter === 'accounts' ? (data.accounts || []).length : (data.pages || []).length;
+    searchResultCount = n; searchHasMore = false;
+    updateSearchInfo();
+    if(!opts.instant) window.scrollTo({top:0, behavior:'smooth'});
+    return;
+  }
+
+  // منشورات / صور / فيديوهات / ريلز — ومع فلتر "الكل" نضيف لمحة عن الحسابات والصفحات
+  if(panels){ panels.hidden = true; panels.innerHTML = ''; }
+  if(feed) feed.innerHTML = '<div class="loading"><div class="spinner"></div><div>'+esc(t('searching'))+'</div></div>';
+  const kind = searchFilterKind();
+  try {
+    const jobs = [fetchFeedPage(0, q, kind)];
+    if(searchFilter === 'all') jobs.push(fetchSearchPeople(q, 'all'));
+    const res = await Promise.all(jobs);
+    if(seq !== searchSeq) return;
+    const pg = res[0];
     feedOrder = pg.posts;
     mergeIntoAll(pg.posts);
     feedOffset = pg.next;
     feedHasMore = pg.hasMore;
     searchResultCount = pg.posts.length;
     searchHasMore = pg.hasMore;
-    renderFeed(pg.posts, searchEmptyHtml(q));
+    let hasPeople = false;
+    if(res[1]){
+      renderSearchPeople(res[1], 'all');
+      hasPeople = !!((res[1].accounts || []).length || (res[1].pages || []).length);
+    }
+    renderFeed(pg.posts, searchEmptyHtml(q, hasPeople || searchFilter !== 'all'));
+    if(hasPeople && pg.posts.length && feed){
+      feed.insertAdjacentHTML('afterbegin', `<div class="sr-posts-head">${esc(t('filterPosts'))}</div>`);
+    }
     updateSearchInfo();
     if(!pg.posts.length && pg.hasMore) loadMoreFeed();
     if(!opts.instant) window.scrollTo({top:0, behavior:'smooth'});
@@ -1913,7 +2104,7 @@ async function runFeedSearch(raw, opts = {}){
     if(seq !== searchSeq) return;
     feedOrder = []; feedHasMore = false;
     searchResultCount = 0; searchHasMore = false;
-    renderFeed([], searchEmptyHtml(q));
+    renderFeed([], searchEmptyHtml(q, searchFilter !== 'all'));
     updateSearchInfo();
     showToast(t('requestFail'), 'error');
   }
@@ -2608,6 +2799,7 @@ try { window.filterByHashtag = filterByHashtag; } catch(e) {}
 try { window.openHashtag = openHashtag; } catch(e) {}
 try { window.closeHashtag = closeHashtag; } catch(e) {}
 try { window.clearSearch = clearSearch; } catch(e) {}
+try { window.setSearchFilter = setSearchFilter; } catch(e) {}
 try { window.runFeedSearch = runFeedSearch; } catch(e) {}
 try { window.loadBlockedSet = loadBlockedSet; } catch(e) {}
 try { window.togglePostOpts = togglePostOpts; } catch(e) {}

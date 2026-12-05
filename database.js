@@ -630,7 +630,7 @@ function stripRankingInternals(row) {
 //
 // Search and hashtag requests intentionally default to latest so an old viral
 // post does not bury a direct match. Callers can still force sort=for_you.
-function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', sort = '', reelsOnly = false, seed = 0 }) {
+function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', sort = '', reelsOnly = false, seed = 0, kind = '' }) {
   const viewer = Number(viewerId) || 0;
   const w = getRanking(reelsOnly ? 'reel' : 'post');
   // A positive seed adds a small deterministic jitter so a fresh feed load can
@@ -669,6 +669,15 @@ function buildRecordsQuery({ viewerId = 0, limit = 0, offset = 0, search = '', s
       )`;
 
   if (reelsOnly) {
+    whereSql += `\n      AND r.video IS NOT NULL AND r.video <> '' AND r.is_reel = 1`;
+  }
+
+  // فلاتر البحث بالنوع (صور / فيديوهات / ريلز)
+  if (kind === 'image') {
+    whereSql += `\n      AND r.image IS NOT NULL AND r.image <> ''`;
+  } else if (kind === 'video') {
+    whereSql += `\n      AND r.video IS NOT NULL AND r.video <> '' AND COALESCE(r.is_reel, 0) = 0`;
+  } else if (kind === 'reel') {
     whereSql += `\n      AND r.video IS NOT NULL AND r.video <> '' AND r.is_reel = 1`;
   }
 
@@ -930,15 +939,49 @@ const q = {
   ).then(rows),
   deleteUser:       (id) => db.execute({ sql:"DELETE FROM users WHERE id=? AND role!='admin'", args:[id] }),
   updateUserRole:   (role,id) => db.execute({ sql:'UPDATE users SET role=? WHERE id=?', args:[role,id] }),
-  searchUsers:      (q) => { const esc = String(q).replace(/[\\%_]/g, c => '\\' + c); return db.execute({ sql:"SELECT id,username,display_name,avatar,role,verified FROM users WHERE username LIKE ? ESCAPE '\\' OR display_name LIKE ? ESCAPE '\\' LIMIT 15", args:['%'+esc+'%','%'+esc+'%'] }).then(rows); },
+  // بحث الحسابات: يرجّع حتى limit+1 صف (للمعرفة إذا في صفحة تالية)
+  searchUsers: (q, limit, offset) => {
+    const esc = String(q).replace(/[\\%_]/g, c => '\\' + c);
+    const lim = Math.min(Math.max(parseInt(limit, 10) || 15, 1), 50);
+    const off = Math.max(parseInt(offset, 10) || 0, 0);
+    return db.execute({
+      sql: `SELECT id,username,display_name,avatar,role,verified,is_private,bio
+            FROM users
+            WHERE COALESCE(suspended,0) = 0
+              AND (username LIKE ? ESCAPE '\\' OR display_name LIKE ? ESCAPE '\\')
+            ORDER BY CASE WHEN LOWER(username) = LOWER(?) THEN 0 ELSE 1 END,
+                     verified DESC, LOWER(username) ASC
+            LIMIT ? OFFSET ?`,
+      args: ['%' + esc + '%', '%' + esc + '%', String(q), lim, off]
+    }).then(rows);
+  },
+  // بحث الصفحات/القنوات بالاسم أو المعرّف (يستخدمه بحث المنصة)
+  searchPages: (q, limit, offset) => {
+    const esc = String(q).replace(/[\\%_]/g, c => '\\' + c);
+    const lim = Math.min(Math.max(parseInt(limit, 10) || 15, 1), 50);
+    const off = Math.max(parseInt(offset, 10) || 0, 0);
+    return db.execute({
+      sql: `SELECT p.id, p.username, p.name, p.avatar, p.bio, p.category, p.verified,
+                   (SELECT COUNT(*) FROM page_follows pf WHERE pf.page_id = p.id) AS followers_count,
+                   (SELECT COUNT(*) FROM records rc WHERE rc.page_id = p.id AND COALESCE(rc.suspended,0) = 0) AS posts_count
+            FROM pages p
+            JOIN users o ON o.id = p.owner_id
+            WHERE COALESCE(o.suspended,0) = 0
+              AND (p.name LIKE ? ESCAPE '\\' OR p.username LIKE ? ESCAPE '\\')
+            ORDER BY CASE WHEN LOWER(p.username) = LOWER(?) OR LOWER(p.name) = LOWER(?) THEN 0 ELSE 1 END,
+                     p.verified DESC, (SELECT COUNT(*) FROM page_follows pf2 WHERE pf2.page_id = p.id) DESC, LOWER(p.name) ASC
+            LIMIT ? OFFSET ?`,
+      args: ['%' + esc + '%', '%' + esc + '%', String(q), String(q), lim, off]
+    }).then(rows);
+  },
   suspendUser:      (id,reason) => db.execute({ sql:"UPDATE users SET suspended=1,suspend_reason=? WHERE id=? AND role!='admin'", args:[reason||'',id] }),
   unsuspendUser:    (id) => db.execute({ sql:"UPDATE users SET suspended=0,suspend_reason='' WHERE id=?", args:[id] }),
   suspendRecord:    (id,reason) => db.execute({ sql:"UPDATE records SET suspended=1,suspend_reason=? WHERE id=?", args:[reason||'',id] }),
   unsuspendRecord:  (id) => db.execute({ sql:"UPDATE records SET suspended=0,suspend_reason='' WHERE id=?", args:[id] }),
 
   // ── Records ──
-  listRecords: (viewerId, limit, offset, search, sort, seed) => {
-    const { sql, args } = buildRecordsQuery({ viewerId, limit, offset, search, sort, seed });
+  listRecords: (viewerId, limit, offset, search, sort, seed, kind) => {
+    const { sql, args } = buildRecordsQuery({ viewerId, limit, offset, search, sort, seed, kind });
     return db.execute({ sql, args }).then(rows).then(rs => rs.map(stripRankingInternals));
   },
   // فحص المحتوى القديم تلقائياً دفعةً دفعة (يستخدمه مسار إدارة الفلترة).

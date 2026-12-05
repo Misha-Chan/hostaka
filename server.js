@@ -1336,6 +1336,40 @@ app.get('/api/users/search', requireAuth, async (req, res) => {
     res.status(500).json({ error: 'خطأ في الخادم' });
   }
 });
+
+// بحث موحّد للمنصة: حسابات + صفحات (+ يستخدم /api/records للمنشورات).
+// عام بدون تسجيل دخول، لأن أسماء الحسابات والصفحات عامة.
+// GET /api/search?q=...&type=all|accounts|pages&limit=&offset=
+app.get('/api/search', async (req, res) => {
+  try {
+    const query  = String(req.query.q || '').trim().slice(0, 100);
+    const type   = String(req.query.type || 'all').toLowerCase();
+    const limit  = Math.min(Math.max(parseInt(req.query.limit, 10) || 8, 1), 30);
+    const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
+    if (!query) return res.json({ q: '', type, accounts: [], pages: [], hasMore: false });
+
+    // في وضع "الكل" نرجّع لمحة سريعة من كل نوع (6 كحد أقصى) بدون ترقيم
+    const wantAccounts = type === 'all' || type === 'accounts';
+    const wantPages    = type === 'all' || type === 'pages';
+    const perType      = type === 'all' ? Math.min(limit, 6) : limit;
+    const off          = type === 'all' ? 0 : offset;
+
+    const [accountsRaw, pagesRaw] = await Promise.all([
+      wantAccounts ? q.searchUsers(query, type === 'all' ? perType : perType + 1, off) : Promise.resolve([]),
+      wantPages    ? q.searchPages(query,  type === 'all' ? perType : perType + 1, off) : Promise.resolve([])
+    ]);
+
+    const accounts = accountsRaw.slice(0, perType);
+    const pages    = pagesRaw.slice(0, perType);
+    const hasMore  = type === 'all' ? false
+      : (type === 'accounts' ? accountsRaw.length > perType : pagesRaw.length > perType);
+
+    res.json({ q: query, type, accounts, pages, hasMore });
+  } catch(e) {
+    console.error('❌ /api/search error:', e);
+    res.status(500).json({ error: 'خطأ في الخادم' });
+  }
+});
 app.get('/api/user/:username/posts', async (req, res) => {
   try {
     const u = await q.getPublicProfile(req.params.username);
@@ -1775,11 +1809,14 @@ app.get('/api/records', async (req, res) => {
     const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
     const search = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 100) : '';
     const sort   = typeof req.query.sort === 'string' ? req.query.sort.trim().toLowerCase() : '';
+    // فلتر نوع المنشور في البحث: image / video / reel
+    const kindRaw = typeof req.query.kind === 'string' ? req.query.kind.trim().toLowerCase() : '';
+    const kind   = (kindRaw === 'image' || kindRaw === 'video' || kindRaw === 'reel') ? kindRaw : '';
     // Per-refresh seed for a little exploration in the "for_you" order. The
     // client keeps it while paginating so pages do not overlap.
     const seed   = Math.max(0, Math.min(parseInt(req.query.seed, 10) || 0, 2147483647));
 
-    const rows = await q.listRecords(u ? u.id : 0, limit ? limit + 1 : 0, offset, search, sort, seed);
+    const rows = await q.listRecords(u ? u.id : 0, limit ? limit + 1 : 0, offset, search, sort, seed, kind);
     const hasMore = limit ? rows.length > limit : false;
     const records = limit ? rows.slice(0, limit) : rows;
     if (!records.length) return res.json(limit ? { records: [], hasMore: false, nextOffset: offset } : []);
